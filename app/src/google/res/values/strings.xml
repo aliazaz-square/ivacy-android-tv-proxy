@@ -1,0 +1,7 @@
+<resources>
+    <string name="sku" translatable="false">android.test.purchased</string>
+    <string name="sku_monthly" translatable="false">ivay_one_month</string>
+    <string name="sku_annually" translatable="false">pvpn.annually.v9</string>
+    <string name="sku_six_month" translatable="false">pvpn.semiannual.v10</string>
+    <string name="inapp_type" translatable="false">Google</string>
+</resources>

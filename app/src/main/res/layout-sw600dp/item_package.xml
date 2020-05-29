@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingTop="15dp">
+
+        <TextView
+            android:id="@+id/tvYearFree"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:background="@drawable/white_dashed_round_btn"
+            android:font='@{"Muli-Light"}'
+            android:gravity="top|center_horizontal"
+            android:paddingBottom="@dimen/medium_margin"
+            android:paddingLeft="@dimen/large_margin"
+            android:paddingRight="@dimen/large_margin"
+            android:paddingTop="@dimen/small_margin"
+            android:text="@string/one_year_free"
+            android:textColor="#fff"
+            android:textSize="@dimen/medium_font" />
+
+
+        <ImageView
+            android:id="@+id/slider_bg"
+            android:layout_width="450dp"
+            android:layout_height="90dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="35dp"
+            android:background="@drawable/img_bgpricing"
+            android:scaleType="fitXY"
+
+            />
+
+        <LinearLayout
+            android:id="@+id/priceLay"
+            android:layout_width="450dp"
+            android:layout_height="90dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="34dp"
+            android:layout_centerHorizontal="true"
+            android:paddingRight="40dp"
+            android:paddingLeft="40dp"
+            android:gravity="right">
+
+            <TextView
+                android:id="@+id/price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="$ 4.08"
+                android:font='@{"Muli-Regular"}'
+                android:layout_gravity="center_vertical"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/large_font"
+                android:textAllCaps="true"/>
+
+
+            <TextView
+                android:id="@+id/perMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/per_month"
+                android:textSize="@dimen/medium_font"
+                android:layout_marginLeft="5dp"
+                android:font='@{"Muli-Regular"}'
+                android:layout_gravity="center_vertical"/>
+
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/packageUnlockSeekBar"
+            android:layout_width="450dp"
+            android:layout_height="88dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="35dp"
+            android:progress="@integer/progress"
+            android:progressDrawable="@null"
+
+
+            />
+
+
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/packageUnlockSeekBar"
+            android:layout_centerHorizontal="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/lblBilled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:font='@{"Muli-Light"}'
+                android:text="@string/billed_usd"
+                android:textColor="#73ffffff"
+                android:textSize="@dimen/xm_medium_font" />
+
+
+            <TextView
+                android:id="@+id/billedAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="2dp"
+                android:layout_marginTop="5dp"
+                android:font='@{"Muli-Light"}'
+                android:text="49.0"
+                android:textColor="#73ffffff"
+                android:textSize="@dimen/xm_medium_font" />
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</layout>

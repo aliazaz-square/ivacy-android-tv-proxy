@@ -1,0 +1,409 @@
+package com.ivacy.uiTV.main;
+
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.MenuItem;
+import android.view.View;
+
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
+import androidx.databinding.DataBindingUtil;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.google.android.gms.analytics.HitBuilders;
+import com.google.android.gms.analytics.Tracker;
+import com.ivacy.AppController;
+import com.ivacy.R;
+import com.ivacy.common.Utilities;
+import com.ivacy.common.activities.BaseActionBarActivity;
+import com.ivacy.common.mixpanel.MixpanelValidator;
+import com.ivacy.data.source.IvacyRepository;
+import com.ivacy.databinding.TvActivityMainBinding;
+import com.ivacy.ui.ConnectionProfile;
+import com.ivacy.ui.Constants;
+import com.ivacy.ui.main.MainActivityContract;
+import com.ivacy.ui.main.MainActivityPresenter;
+import com.squareup.picasso.Picasso;
+
+import javax.inject.Inject;
+
+/**
+ * Created by asad on 1/23/18.
+ */
+
+public class MainTVActivity extends BaseActionBarActivity implements MainActivityContract.View, MainTVContract.View {
+
+
+    @Inject
+    Picasso picasso;
+
+    public static MainTVContract.Presenter mTvPresenter;
+
+    public static ConnectionButtonState connectionButtonState;
+
+    String MODELNAME = android.os.Build.MODEL;
+    boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
+    boolean ISFIRETVSTICK = MODELNAME.equalsIgnoreCase("AFTM");
+    boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
+
+    private Tracker mTracker;
+
+    @Override
+    public void onAutoConnect() {
+        mTvPresenter.onConnectClick();
+    }
+
+    @Override
+    public void initPurposeStreamingForTv() {
+        ConnectionProfile.getConnectingProfile().setPurposeName(getString(R.string.start_streaming));
+        ConnectionProfile.getConnectingProfile().setPurposeId(1);
+    }
+
+    public enum ConnectionButtonState {
+        CONNECTING,
+        CONNECTED,
+        DISCONNECT,
+        DISABLE
+    }
+
+    private MainActivityContract.Presenter mPresenter;
+    private static TvActivityMainBinding binding;
+
+    @Inject
+    public IvacyRepository ivacyRepository;
+
+    ActionBarDrawerToggle mDrawerToggle;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_main);
+
+        if (ISFIRETVSTICK || isAmazonDevice) {
+            binding.iAppBar.contentMain.rlBg.setBackgroundResource(R.drawable.bg_1080);
+            binding.iAppBar.contentMain.rlMapBg.setBackgroundResource(R.drawable.bg_map_1080);
+        } else if (ISSONY) {
+            binding.iAppBar.contentMain.rlBg.setBackgroundResource(R.drawable.bg_1080);
+            binding.iAppBar.contentMain.rlMapBg.setBackgroundResource(R.drawable.bg_map_1080);
+        } else {
+            binding.iAppBar.contentMain.rlBg.setBackgroundResource(R.drawable.bg_4k);
+            binding.iAppBar.contentMain.rlMapBg.setBackgroundResource(R.drawable.map_bg_4k);
+        }
+
+        MixpanelValidator.build();
+
+        binding.iAppBar.contentMain.tvChronometer.setVisibility(View.GONE);
+
+        AppController.get(this).getComponent().injectMainTVActivity(this);
+        AppController application = (AppController) getApplication();
+        mTracker = application.getDefaultTracker();
+
+        mPresenter = new MainActivityPresenter(this, this, ivacyRepository, binding);
+        showDrawerItems();
+
+        mPresenter.loadHelpContent(this);
+
+        mTvPresenter = new MainTVPresenter(this, this, ivacyRepository, binding);
+
+        if(Utilities.isVPNConnected(this)) {
+            mTvPresenter.setupConnectedButtonState();
+        }else if(Utilities.isVPNConnecting(this)) {
+            mTvPresenter.disconnectVPN();
+        }else{
+            mTvPresenter.setupConnectButton();
+        }
+
+        initPurposeStreamingForTv();
+
+        updateCountryInTvView(false);
+
+        onClickInit();
+
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //using tracker variable to set Screen Name
+        mTracker.setScreenName(getClass().getName());
+        //sending the screen to analytics using ScreenViewBuilder() method
+        mTracker.send(new HitBuilders.ScreenViewBuilder().build());
+    }
+
+    @Override
+    public void setPresenter(MainActivityContract.Presenter presenter) {
+
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if(Utilities.getSavedBoolean(this, Constants.LOGIN_CHK)){
+            Utilities.saveBoolean(getApplicationContext(), Constants.APP_OPEN,false);
+            Utilities.saveBoolean(getApplicationContext(), Constants.NO_THANKS_CHK, false);
+            Utilities.saveData(getApplicationContext(), Constants.APP_EXIT_TIME, Utilities.getCurrentAppTime());
+            Utilities.saveData(getApplicationContext(), Constants.PREVIOUS_LAUNCH_TIME, Utilities.getSaveData(this, Constants.LAUNCH_TIME));
+        }
+    }
+
+    @Override
+    public void showDrawerItems() {
+        try {
+            final Toolbar toolbar = findViewById(R.id.toolbar);
+            setSupportActionBar(toolbar);
+            ActionBar actionBar = getSupportActionBar();
+            if (actionBar != null) {
+                getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+                getSupportActionBar().setHomeButtonEnabled(true);
+                actionBar.setTitle("");
+            }
+            setupDrawerToggle();
+
+            binding.drawerLayout.addDrawerListener(mDrawerToggle);
+        }catch (Exception e){
+
+        }
+
+        try {
+            PackageManager manager = getPackageManager();
+            PackageInfo info = manager.getPackageInfo(
+                    getPackageName(), 0);
+            String version = getString(R.string.app_version)+" "+info.versionName;
+
+            binding.tvAppVersion.setText(version);
+
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    @Override
+    public void setupDrawerToggle() {
+
+        mDrawerToggle = new ActionBarDrawerToggle(this, binding.drawerLayout,binding.iAppBar.toolbar,
+                R.string.app_name, R.string.app_name) {
+            public void onDrawerClosed(View view) {
+                super.onDrawerClosed(view);
+
+            }
+            public void onDrawerOpened(View drawerView) {
+                super.onDrawerOpened(drawerView);
+                // Do whatever you want here
+                binding.drawerList.btQuickConnect.requestFocus();
+            }
+        };
+        //mDrawerToggle = new android.support.v7.app.ActionBarDrawerToggle(this, binding.drawerLayout, binding.iAppBar.toolbar, R.string.app_name, R.string.app_name);
+        //This is necessary to change the icon of the Drawer Toggle upon state change.
+        mDrawerToggle.setDrawerIndicatorEnabled(false);
+
+        //Drawable drawable = ResourcesCompat.getDrawable(getResources(), android.R.drawable.ic_menu_more, getTheme());
+        //mDrawerToggle.setHomeAsUpIndicator(drawable);
+        mDrawerToggle.setDrawerIndicatorEnabled(true);
+        mDrawerToggle.setToolbarNavigationClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (binding.drawerLayout.isDrawerVisible(GravityCompat.START)) {
+                    binding.drawerLayout.closeDrawer(GravityCompat.START);
+
+                } else {
+                    binding.drawerLayout.openDrawer(GravityCompat.START);
+
+                }
+
+            }
+        });
+        mDrawerToggle.syncState();
+    }
+
+    @Override
+    public void onClickInit() {
+        final DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
+
+        binding.drawerList.btQuickConnect.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                }
+            }
+        });
+
+        binding.drawerList.btMyAccount.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                }
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        mPresenter.gotoAccountTVActivity(MainTVActivity.this);
+                    }
+                }, 300);
+            }
+        });
+
+        binding.drawerList.btProtocol.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                }
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if(!Utilities.isVPNConnecting(MainTVActivity.this)
+                                && !Utilities.isVPNConnected(MainTVActivity.this)) {
+                            mPresenter.gotoProtocolsTVActivity(MainTVActivity.this);
+                        }else{
+                            Utilities.toast(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
+                        }
+                    }
+                }, 300);
+            }
+        });
+
+        binding.drawerList.btFeedback.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                }
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        mPresenter.gotoFeedbackTVActivity(MainTVActivity.this);
+                    }
+                }, 300);
+            }
+        });
+
+        binding.drawerList.btSupportTicket.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                }
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        mPresenter.gotoSupportTicketTVActivity(MainTVActivity.this);
+                    }
+                }, 300);
+            }
+        });
+
+        binding.drawerList.btAboutUs.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                }
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        mPresenter.gotoAboutIvacyTVActivity(MainTVActivity.this);
+                    }
+                }, 300);
+            }
+        });
+
+        binding.drawerList.btHelp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                }
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        mPresenter.gotoHelpTVActivity(MainTVActivity.this);
+                    }
+                }, 300);
+            }
+        });
+
+        binding.iAppBar.contentMain.llCountrySelection.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!Utilities.isVPNConnecting(MainTVActivity.this)
+                        && !Utilities.isVPNConnected(MainTVActivity.this)) {
+                    mPresenter.gotoLocationTVActivity(MainTVActivity.this);
+                }else{
+                    Utilities.showSnackBarSingleline(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
+                }
+            }
+        });
+
+        binding.iAppBar.contentMain.btConnect.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if(hasFocus){
+                    binding.iAppBar.contentMain.llConnect.setBackgroundResource(R.drawable.circle_gray_transparent);
+                }else{
+                    binding.iAppBar.contentMain.llConnect.setBackgroundResource(R.drawable.circle_white_transparent);
+                }
+            }
+        });
+
+        binding.iAppBar.contentMain.llCountrySelection.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if(hasFocus){
+                    binding.iAppBar.contentMain.llCountrySelection.setBackgroundResource(R.drawable.circle_gray);
+                }else{
+                    binding.iAppBar.contentMain.llCountrySelection.setBackgroundResource(R.drawable.blue_round_button);
+                }
+            }
+        });
+
+        binding.iAppBar.contentMain.btConnect.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                mTvPresenter.onConnectClick();
+            }
+        });
+
+        mTvPresenter.getSmartConnectServers();
+
+    }
+
+    public static void updateCountryInTvView(boolean makeConnection) {
+        if(ConnectionProfile.getConnectingProfile().isSmartConnectEnabled()){
+            binding.iAppBar.contentMain.btCountrySelection.setText(R.string.automatic);
+        }else{
+            binding.iAppBar.contentMain.btCountrySelection.setText(ConnectionProfile.getConnectingProfile().getCountryName());
+        }
+        if(makeConnection){
+            mTvPresenter.onConnectClick();
+        }
+    }
+
+    @Override
+    public void initTabLayout() {
+
+    }
+
+    @Override
+    public void onBackPressed() {
+        DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
+        if (drawer.isDrawerOpen(GravityCompat.START)) {
+            drawer.closeDrawer(GravityCompat.START);
+        } else {
+            super.onBackPressed();
+            if(!Utilities.isVPNConnected(this)) {
+                mTvPresenter.disconnectVPN();
+            }
+        }
+    }
+
+}

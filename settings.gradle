@@ -1,0 +1,3 @@
+include ':app', ':dataLayerModule'
+
+//, ':AtomSdk-1.0.5'

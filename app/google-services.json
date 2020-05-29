@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "38093177684",
+    "firebase_url": "https://ivacy-android-tv.firebaseio.com",
+    "project_id": "ivacy-android-tv",
+    "storage_bucket": "ivacy-android-tv.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:38093177684:android:fe2cc53c87efb3c8",
+        "android_client_info": {
+          "package_name": "com.ivacy.androidtv.vpn.proxy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "38093177684-12nnr6r28mg0r77i2au1g0vf54l2rdin.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ivacy.androidtv.vpn.proxy",
+            "certificate_hash": "7aa23f59ff6e7df8c37e28fe0a4e62973d806cf1"
+          }
+        },
+        {
+          "client_id": "38093177684-9fv8lmfjjmn2tvukak6i7jfb1at7p39o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1Ohm2mXlyhaAQw4Kv80bhCmZib2E8qfY"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "38093177684-9fv8lmfjjmn2tvukak6i7jfb1at7p39o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

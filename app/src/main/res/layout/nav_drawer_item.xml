@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/activatedBackgroundIndicator"
+        android:minHeight="?android:attr/listPreferredItemHeightSmall"
+        android:descendantFocusability="blocksDescendants">
+
+        <ImageView
+            android:id="@+id/ivItemIcon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_alignParentLeft="true"
+            android:layout_marginTop="@dimen/medium_margin"
+            android:layout_alignParentTop="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="@dimen/medium_margin"
+            android:src="@drawable/ic_menu_about" />
+
+        <TextView
+            android:id="@+id/tvItemName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@+id/ivItemIcon"
+            android:layout_marginLeft="@dimen/m_large_margin"
+            android:text="Item Name"
+            android:font='@{"Muli-Regular"}'
+            android:textColor="#000"
+            android:textSize="@dimen/small_font"
+            />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/scIKS"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/small_margin"
+            android:layout_centerVertical="true"
+            android:theme="@style/SCBSwitch"
+            android:layout_alignParentRight="true"/>
+
+        <TextView
+            android:id="@+id/tvArrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/large_font"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:visibility="gone"
+            android:padding="@dimen/medium_margin"
+            android:font='@{"Muli-Regular"}'
+            android:layout_marginBottom="@dimen/x_tiny_margin"
+            android:layout_marginLeft="@dimen/medium_margin"
+            android:textColor="#8c8f90"
+            android:text="@string/arrow" />
+
+    </RelativeLayout>
+</layout>

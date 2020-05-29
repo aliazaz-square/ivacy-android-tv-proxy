@@ -1,0 +1,42 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android" >
+
+    <RelativeLayout
+        android:id="@+id/ios_child"
+        android:layout_height="60dp"
+        android:layout_width="wrap_content"
+        android:gravity="center"
+        >
+
+        <ImageView
+            android:id="@+id/toggle"
+            android:layout_height="60dp"
+            android:layout_width="wrap_content"
+            android:scaleType="fitXY"
+            android:src="@drawable/img_orangepricing"
+            />
+
+        <TextView
+            android:id="@+id/packageValidity"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:textSize="@dimen/medium_font"
+            android:text="1 Year"
+            android:layout_centerInParent="true"
+            android:font='@{"Muli-Regular"}'
+            android:textColor="@android:color/white"
+            />
+
+        <TextView
+            android:id="@+id/isSelected"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:textSize="@dimen/x_small_font"
+            android:text="@string/text_selected"
+            android:textColor="@android:color/white"
+            android:layout_below="@id/packageValidity"
+            android:font='@{"Muli-Regular"}'
+            android:layout_centerHorizontal="true"
+            android:visibility="invisible"
+            />
+    </RelativeLayout>
+</layout>

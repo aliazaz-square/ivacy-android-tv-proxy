@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable name="context" type="android.content.Context"/>
+        <variable name="purposeList" type="com.ivacy.ui.main.purposes.purposesDataBinder.PurposesList"/>
+        <variable name="picasso" type="com.squareup.picasso.Picasso"/>
+    </data>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:background="#eef3f5"
+        android:layout_height="match_parent">
+
+        <ListView
+            android:id="@+id/lvPurposes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:scrollbars="none"
+            app:context="@{context}"
+            android:divider="@null"
+            android:layout_marginTop="@dimen/medium_margin"
+            android:dividerHeight="@dimen/small_margin"
+            android:layout_marginBottom="@dimen/medium_margin"
+            app:itemsPurpose="@{purposeList.purposes}"
+            app:picasso="@{picasso}"
+            android:listSelector="@android:color/transparent"
+            android:visibility="visible" />
+
+
+    </LinearLayout>
+
+</layout>

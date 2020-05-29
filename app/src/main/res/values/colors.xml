@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1C4866</color>
+    <color name="colorPrimaryDark">#073256</color>
+    <color name="colorAccent">#1C4866</color>
+
+    <color name="colorAccentGreen">#1C4866</color>
+    <color name="colorAccentRed">#1C4866</color>
+
+
+    <color name="colorDrawerBg">#0C1C2C</color>
+    <color name="colorDrawerTop">#0C1C2C</color>
+
+    <color name="colorTransparent">#30000000</color>
+
+
+    <color name="circleProgressCompleteStartGradient">@color/colorAccent</color>
+    <color name="circleProgressCompleteEndGradient">@color/colorAccent</color>
+    <color name="circleProgressIncompleteStartGradient">@color/colorTransparent</color>
+    <color name="circleProgressIncompleteEndGradient">@color/colorTransparent</color>
+
+    <color name="indexer_bar_bg_color">#40000000</color>
+    <color name="indexer_bar_selected_color">#00CCBF</color>
+    <color name="letter_bg_color">#00CCBF</color>
+
+    <color name="black">#000000</color>
+    <color name="white">#ffffff</color>
+
+
+    <color name="logo_light_blue_color">#29D9FF</color>
+    <color name="logo_mid_blue_color">#1FA7F3</color>
+    <color name="logo_dark_blue_color">#27ABF6</color>
+
+    <color name="light_grey_bg">#eef3f5</color>
+
+
+    <color name="divider_color">#80eef3f5</color>
+    <color name="orange_color">#F27624</color>
+    <color name="green_color">#007f00</color>
+
+
+
+
+</resources>

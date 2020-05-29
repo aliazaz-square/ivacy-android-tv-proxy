@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.ivacy">
+
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <uses-feature android:name="android.hardware.faketouch"
+        android:required="false"/>
+    <uses-feature android:name="android.hardware.telephony"
+        android:required="false"/>
+    <uses-feature android:name="android.hardware.camera"
+        android:required="false"/>
+    <uses-feature android:name="android.hardware.nfc"
+        android:required="false"/>
+    <uses-feature android:name="android.hardware.sensor"
+        android:required="false"/>
+    <uses-feature android:name="android.hardware.screen.portrait"
+        android:required="false"/>
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="com.android.vending.BILLING" />
+
+    <uses-sdk tools:overrideLibrary="com.thunderrise.animations"/>
+
+    <application
+        android:name="com.ivacy.AppController"
+        android:icon="@mipmap/ivacy_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:banner="@drawable/app_icon_tv_ivacy"
+        android:theme="@style/AppTheme"
+        tools:replace="allowBackup">
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:screenOrientation="portrait">
+
+        </activity>
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:theme="@style/AppThemeSecond"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".ui.splitTunneling.SplitTunnelingActivity"
+            android:theme="@style/AppThemeSplitTunneling"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.multiPort.MultiPortActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".ui.protocols.ProtocolsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.language.LanguageActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.aboutIvacy.AboutIvacyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.feedback.FeedbackActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity android:name=".ui.help.HelpActivity" />
+        <activity
+            android:name=".ui.supportTicket.SupportTicketActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden" />
+        <activity
+            android:name=".ui.profile.ProfileActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.purposeDetails.PurposeDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.popularChannels.PopularChannelsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.authentication.login.LoginActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".ui.authentication.AuthenticationActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.authentication.resetPassword.ResetPasswordActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".ui.authentication.signUp.SignUpActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".ui.pricing.PricingActivity"
+            android:screenOrientation="portrait">
+
+        </activity>
+
+        <activity
+            android:name=".ui.forceupdate.ForceUpdateActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Translucent">
+
+        </activity>
+
+<!--        <service-->
+<!--            android:name="com.purevpn.ikslibrary.SinkholeService"-->
+<!--            android:label="@string/app_name"-->
+<!--            android:permission="android.permission.BIND_VPN_SERVICE">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.net.VpnService" />-->
+<!--            </intent-filter>-->
+<!--        </service>-->
+
+        <service
+            android:name="com.ivacy.common.AppExitCheckService"
+            android:stopWithTask="false" />
+
+        <service android:name=".data.pushNotification.MessagingService">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+
+        </service>
+
+        <service android:name=".data.pushNotification.InstanceIdService">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+            </intent-filter>
+        </service>
+
+
+        <!-- Set custom default icon. This is used when no icon is set for incoming notification messages.
+     See README(https://goo.gl/l4GJaQ) for more. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/ivacy_launcher" />
+        <!-- Set color used with incoming notification messages. This is used when no color is set for the incoming
+             notification message. See README(https://goo.gl/6BKBk7) for more. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/colorAccent" />
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="b50d7d732fabe21a8eb40ef62e746ca64cc14f12" />
+
+        <receiver
+            android:name="com.google.android.gms.analytics.AnalyticsReceiver"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.analytics.ANALYTICS_DISPATCH" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.google.android.gms.analytics.AnalyticsService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- Used for install referrer tracking-->
+        <service android:name="com.google.android.gms.tagmanager.InstallReferrerService" />
+        <receiver
+            android:name="com.google.android.gms.tagmanager.InstallReferrerReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.vending.INSTALL_REFERRER" />
+            </intent-filter>
+        </receiver>
+
+
+        <!-- TV Activities -->
+
+        <activity
+            android:name=".uiTV.splash.SplashTVActivity"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+
+        <activity android:name=".uiTV.main.MainTVActivity"
+            android:theme="@style/AppThemeMainActivity"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity android:name=".uiTV.profile.ProfileTVActivity"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity
+            android:name=".uiTV.aboutivacy.AboutIvacyTVActivity"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity
+            android:name=".uiTV.protocols.ProtocolsTVActivity"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity android:name=".uiTV.help.HelpTVActivity"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity android:name=".uiTV.authentication.resetpassword.ResetPasswordTVActivity"
+            android:windowSoftInputMode="adjustPan|stateHidden"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity android:name=".uiTV.supportTicket.SupportTicketTVActivity"
+            android:windowSoftInputMode="adjustPan|stateHidden"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity android:name=".uiTV.feedback.FeedbackTVActivity"
+            android:windowSoftInputMode="adjustPan|stateHidden"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity android:name=".uiTV.authentication.login.LoginTVActivity"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:screenOrientation="landscape">
+
+        </activity>
+        <activity android:name=".uiTV.location.LocationTVActivity"
+            android:theme="@style/AppThemeTvLocation"
+            android:screenOrientation="landscape">
+
+        </activity>
+
+    </application>
+
+</manifest>

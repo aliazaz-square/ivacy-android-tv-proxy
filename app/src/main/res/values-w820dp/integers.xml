@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <integer name="thumb_text_size">30</integer>
+    <integer name="thumb_text_size_selected">30</integer>
+    <integer name="progress">20</integer>
+
+</resources>

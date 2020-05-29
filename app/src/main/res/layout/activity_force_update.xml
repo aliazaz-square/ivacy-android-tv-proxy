@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/colorAccent">
+
+       <ImageView
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:background="@drawable/img_mapdashboard"/>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        android:gravity="center"
+        android:layout_margin="10dp"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="5dp"
+        android:layout_gravity="center"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+        <TextView
+            android:id="@+id/tvHeading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:font='@{"Muli-Light"}'
+            android:text="@string/lbl_new_version"
+            android:textColor="#F27624"
+            android:layout_gravity="center_horizontal"
+            android:textSize="@dimen/medium_font" />
+
+            <TextView
+                android:id="@+id/tvDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:font='@{"Muli-Light"}'
+                android:text="@string/desc_new_version"
+                android:textColor="#575757"
+                android:gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:layout_gravity="center_horizontal"
+                android:textSize="@dimen/medium_font" />
+<!--
+            <TextView
+                android:id="@+id/tvWhatsNew"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:font='@{"Muli-Light"}'
+                android:text="@string/desc_whats_new"
+                android:layout_marginTop="20dp"
+                android:layout_marginLeft="20dp"
+                android:textSize="@dimen/medium_font" />
+-->
+
+            <TextView
+                android:id="@+id/tvWhatsNewDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:font='@{"Muli-Light"}'
+                android:layout_margin="10dp"
+                android:text="@string/desc_whats_new_release"
+                android:layout_gravity="center_horizontal"
+                android:textSize="@dimen/xm_medium_font" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:layout_gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:layout_marginTop="15dp">
+
+            <Button
+                android:id="@+id/noThanks"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_marginRight="@dimen/small_margin"
+                android:background="@drawable/orange_outline"
+                android:font='@{"Muli-Regular"}'
+                android:gravity="center"
+                android:stateListAnimator="@null"
+                android:text="@string/no_thanks"
+                android:textAllCaps="true"
+                android:textColor="#2b2e35"
+                android:textSize="@dimen/small_font" />
+
+
+            <Button
+                android:id="@+id/btnUpdateNow"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="@dimen/small_margin"
+                android:background="@drawable/orange_round_btn"
+                android:font='@{"Muli-Regular"}'
+                android:gravity="center"
+                android:stateListAnimator="@null"
+                android:text="@string/update_now"
+                android:textAllCaps="true"
+                android:textColor="#fff"
+                android:textSize="@dimen/small_font" />
+        </LinearLayout>
+
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+        </FrameLayout>
+    </RelativeLayout>
+</layout>

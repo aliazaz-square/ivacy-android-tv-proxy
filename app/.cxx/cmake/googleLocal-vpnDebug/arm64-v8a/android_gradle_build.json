@@ -1,0 +1,38 @@
+
+{
+	"buildFiles" : [ "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/CMakeLists.txt" ],
+	"cFileExtensions" : [ "c" ],
+	"cleanCommands" : 
+	[
+		"/home/muneeb/Android/Sdk/cmake/3.6.4111459/bin/cmake --build /home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleLocal-vpnDebug/arm64-v8a --target clean"
+	],
+	"libraries" : 
+	{
+		"StringsValues-Debug-arm64-v8a" : 
+		{
+			"abi" : "arm64-v8a",
+			"artifactName" : "StringsValues",
+			"buildCommand" : "/home/muneeb/Android/Sdk/cmake/3.6.4111459/bin/cmake --build /home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleLocal-vpnDebug/arm64-v8a --target StringsValues",
+			"buildType" : "debug",
+			"files" : 
+			[
+				
+				{
+					"flags" : "  --target=aarch64-none-linux-android21 --gcc-toolchain=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DStringsValues_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O0 -fno-limit-debug-info  -fPIC      -c ",
+					"src" : "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/StringsValues.c",
+					"workingDirectory" : "/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleLocal-vpnDebug/arm64-v8a"
+				}
+			],
+			"output" : "/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/googleLocal-vpnDebug/obj/arm64-v8a/libStringsValues.so",
+			"toolchain" : "17059430095530970919"
+		}
+	},
+	"toolchains" : 
+	{
+		"17059430095530970919" : 
+		{
+			"cCompilerExecutable" : "/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+			"cppCompilerExecutable" : "/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++"
+		}
+	}
+}

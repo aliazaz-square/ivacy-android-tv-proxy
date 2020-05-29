@@ -1,0 +1,64 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="nav_header_vertical_spacing">16dp</dimen>
+    <dimen name="nav_header_height">80dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <!--Margins-->
+    <dimen name="x_tiny_margin">1dp</dimen>
+    <dimen name="xm_tiny_margin">3dp</dimen>
+    <dimen name="tiny_margin">4dp</dimen>
+    <dimen name="small_margin">8dp</dimen>
+    <dimen name="medium_margin">16dp</dimen>
+    <dimen name="mid_margin">20dp</dimen>
+    <dimen name="m_large_margin">26dp</dimen>
+    <dimen name="m_medium_margin">32dp</dimen>
+    <dimen name="large_margin">48dp</dimen>
+    <dimen name="x_large_margin">50dp</dimen>
+    <!--Margins Ends-->
+
+    Add a comment to this line
+    <!--Font Size-->
+    <dimen name="tiny_font">10sp</dimen>
+    <dimen name="x_small_font">12sp</dimen>
+    <dimen name="xm_small_font">13sp</dimen>
+    <dimen name="small_font">14sp</dimen>
+    <dimen name="xm_medium_font">16sp</dimen>
+    <dimen name="medium_font">18sp</dimen>
+    <dimen name="large_font">20sp</dimen>
+    <dimen name="xm_large_font">22sp</dimen>
+    <dimen name="Xlarge_font">30sp</dimen>
+
+
+    <dimen name="circleProgressRadius">80dp</dimen>
+    <dimen name="circleProgressThickness">1dp</dimen>
+
+    <integer name="duration">30</integer>
+
+    <dimen name="intro_icon_size">190dp</dimen>
+    <dimen name="intro_font_size_heading">18sp</dimen>
+    <dimen name="intro_font_size_desc">14sp</dimen>
+
+    <dimen name="mood_circle_size">80dp</dimen>
+    <dimen name="mood_icon_size">35sp</dimen>
+    <dimen name="mood_font_size_heading">@dimen/medium_font</dimen>
+    <dimen name="mood_font_size_desc">@dimen/x_small_font</dimen>
+
+
+    <dimen name="ios_text_size">14sp</dimen>
+    <dimen name="ios_padding_right">1dp</dimen>
+
+    <dimen name="tab_text_size">11sp</dimen>
+
+    <dimen name="location_tab_height">38dp</dimen>
+    <dimen name="location_tab_text_size">16sp</dimen>
+
+
+    <dimen name="thumb_size">@dimen/_60sdp</dimen>
+
+
+</resources>

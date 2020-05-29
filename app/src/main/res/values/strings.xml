@@ -1,0 +1,266 @@
+<resources>
+    <string name="app_name" formatted="false">Ivacy</string>
+
+    <string name="dailerxn_base_url">http://dialerxn.dialertoserver.com/dialer/select-location/Dialer_XMLS/</string>
+    <string name="ivacy_base_url">http://34.228.84.34:8011/</string>
+
+    <!-- Splash Activity -->
+    <string name="ivacy">IVACY</string>
+    <string name="privacy_made_simple">Privacy Made Simple</string>
+    <string name="title_activity_main">IVACY</string>
+
+    <!-- Main Activity -->
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="goto_profile">Go to Profile</string>
+    <string name="app_version">VERSION</string>
+    <string name="arrow">&#8250;</string>
+    <string name="signin_signup">SIGN IN/ SIGN UP</string>
+    <string name="internet_kill_switch">Internet Kill Switch</string>
+    <string name="split_tunneling">Split Tunneling</string>
+    <string name="multi_port">Multi Port</string>
+    <string name="protocol">Protocols</string>
+    <string name="language">Language</string>
+    <string name="about">About</string>
+    <string name="sharenow">Share Now!</string>
+    <string name="app_feedback">App Feedback</string>
+    <string name="log_out">Log Out</string>
+    <string name="premium_server">Premium P2P Server</string>
+    <string name="profile">Profile</string>
+
+    <!-- Quick Connect -->
+    <string name="quick_connect">Smart Connect</string>
+    <string name="connect_to">Connect To</string>
+    <string name="your_location">YOUR LOCATION</string>
+    <string name="tap_to_connect">Tap To Connect</string>
+    <string name="finding_fastest_server">Finding Fastest Server...</string>
+
+    <!-- Purposes -->
+    <string name="purpose">Purposes</string>
+
+    <!-- Locations -->
+    <string name="locations">Locations</string>
+    <string name="country">Countries</string>
+    <string name="city">Cities</string>
+    <string name="no_results">No Result</string>
+    <string name="search">Search</string>
+
+    <!-- Split Tunneling -->
+    <string name="turn_on_desc">VPN is used for selected apps</string>
+    <string name="turn_on_split_tunneling">Turn ON Split Tunneling</string>
+    <string name="turn_off_split_tunneling">Turn OFF Split Tunneling</string>
+    <string name="split_tunneling_desc">Using Ivacy’s Split Tunneling feature, user can route the traffic coming from a specific application through a VPN tunnel. The rest of the applications will remain unaffected by the VPN</string>
+
+    <!-- Multi Port -->
+    <string name="turn_on_multi_port">Turn ON Multi-Port</string>
+    <string name="multi_port_desc">Ivacy’s Multiport is an automatic port selection feature that scans for open ports to quickly connect to. Multiport checks for closed or throttled ports and selects the best port for connectivity</string>
+    <string name="automatic_port">Automatic Port</string>
+    <string name="select_port_automatically">Select Port Automatically</string>
+    <string name="automatic_port_desc">Automatic port selection scans for open ports to bypass port blocking and connect you to the best port. Port range (5500 – 55000)</string>
+    <string name="manual">Manual</string>
+    <string name="enter_port_number">Enter Port Number</string>
+    <string name="enter_multi_port_number">Port ranges 5500 - 55000</string>
+    <string name="invalid_port">Invalid Port</string>
+
+    <string name="manual_port_desc">Manual port selection allows you to enter your desired port</string>
+
+    <!-- Log Out -->
+    <string name="logout_title">Log Out</string>
+    <string name="logout_message">Are you sure you want to log out?</string>
+    <string name="logout_positive">Yes</string>
+    <string name="logout_negative">No</string>
+
+    <!-- Share Now -->
+    <string name="share_message">Great Ivacy App</string>
+    <string name="share_subject">Ivacy App</string>
+    <string name="share_using">Share</string>
+
+    <string name="required_message">Required field</string>
+    <string name="feedback_success_message">Feedback submitted successfully</string>
+    <string name="feedback_error_message">Feedback not submitted, please try again</string>
+
+    <string name="no_record_found">No result found</string>
+
+
+    <!-- About Ivacy -->
+    <string name="about_desc">At Ivacy, ingenuity is engrained throughout our product development cycle. We believe in complete online freedom, with impenetrable security of our users.</string>
+    <string name="terms_and_condition">Terms And Conditions</string>
+    <string name="privacy_and_policy">Privacy And Policy</string>
+    <string name="about_ivacy">About Ivacy</string>
+
+    <!-- Feedback -->
+    <string name="feedback_desc">How Happy and satisfied are you with our services today?</string>
+    <string name="add_note">Add Note</string>
+    <string name="submit">Submit</string>
+
+    <!-- Help -->
+    <string name="help">Help</string>
+    <string name="open_support_ticket">Open Support Ticket</string>
+    <string name="contact_support_agent">Contact Support Agent</string>
+
+    <!-- Support Ticket -->
+    <string name="support_ticket">Support Ticket</string>
+    <string name="support_ticket_desc">Let us know your concerns and we will get back to you as soon as possible</string>
+    <string name="support_ticket_success_message">Your ticket has been successfully submitted</string>
+
+    <!-- Profile -->
+    <string name="show">SHOW</string>
+    <string name="hide">HIDE</string>
+    <string name="password">Password</string>
+    <string name="email_address">Email Address</string>
+    <string name="premium_user">Premium User</string>
+    <string name="non_premium_user">Non-Premium User</string>
+    <string name="account_status">Account Status</string>
+    <string name="years_plan">2 Years Plan</string>
+    <string name="lbl_plan">Plan</string>
+    <string name="expiry_date">Expiry Date</string>
+    <string name="upgrade_plan">UPGRADE CURRENT PLAN</string>
+
+    <!-- Purpose Details -->
+    <string name="download_torrent">Secure Downloading</string>
+    <string name="turn_on_torrenting">Turn ON Secure Downloading</string>
+    <string name="turn_off_torrenting">Turn OFF Secure Downloading</string>
+    <string name="download_torrent_desc">Download securely with the advanced server level virus &amp; malware protection</string>
+    <string name="stream_online">Stream Online</string>
+    <string name="view_channels">View Popular Channels &#x025B8;</string>
+    <string name="stream_online_desc">Stream channel with the best optimized server to get the best experience</string>
+    <string name="unblocking">Unblocking</string>
+
+    <!-- Popular Channel -->
+    <string name="popular_channel_desc">Choose your favorite channel, and we will connect you to the best server available</string>
+    <string name="popular_channel_bottom_desc">Didn’t find the channel you wish to watch? Request us to add it</string>
+    <string name="request_channel">REQUEST CHANNEL</string>
+    <string name="popular_channel">Popular Channels</string>
+    <string name="request_channel_dailog">Request Channel</string>
+    <string name="request_channel_dailog_desc">Request Optimized server for your favorite channel.</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="channel_name">Channel Name</string>
+    <string name="location">Location</string>
+    <string name="thank_you">Thank You</string>
+    <string name="confirmation">Confirmation</string>
+    <string name="success_text">Your Channel Request has been submitted. Keep using Ivacy for ultimate streaming experience and updates.</string>
+    <string name="fill_all_fields">All fields are required</string>
+    <string name="fill_channel_fields">Channel name is required</string>
+
+    <string name="please_login_first_request_channel">Please login to request channel</string>
+    <string name="please_login_first_submit_feedback">Please login to submit feedback</string>
+    <string name="please_login_first_submit_ticket">Please login to submit ticket</string>
+
+    <string name="label_notice">Notice!</string>
+    <string name="label_notice_desc">By selecting this plan your previous subscription will no longer be active.</string>
+
+
+    <!-- Authentication -->
+    <string name="authentication">Authentication</string>
+    <string name="login_now">Log In Now</string>
+    <string name="x">X</string>
+    <string name="buy_now">Buy Now</string>
+
+    <!-- Login -->
+    <string name="login">Login</string>
+    <string name="forget_password">Forgot Password?</string>
+    <string name="sign_in">Sign In</string>
+    <string name="username">Username</string>
+    <string name="field_required">Field Required</string>
+    <string name="password_error">Minimum 8 characters</string>
+    <string name="invalid_email">Invalid Email</string>
+    <string name="max_character_limit">Max limit 500</string>
+
+    <string name="update_now">UPDATE</string>
+    <string name="no_thanks">NO THANKS</string>
+    <string name="lbl_new_version">New version available</string>
+
+    <string name="desc_new_version">Please update app to new version to continue using</string>
+    <string name="desc_whats_new">What\'s New</string>
+    <string name="desc_whats_new_release">- Introducing new, user friendly version of app.\n- Performance improvements and bug fixes.\n- Expanded App optimization.</string>
+
+    <!-- Sign Up -->
+    <string name="sign_up">Sign Up</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="proceed_to_payment">Proceed To Payment</string>
+    <string name="password_not_match">Password does not match</string>
+
+    <!-- Reset Password -->
+    <string name="reset_password">Reset Password</string>
+    <string name="reset_password_desc">Don’t worry it happens!\nEnter the email you used,\nand we will send you the instructions\nto reset password</string>
+
+    <!-- Pricing -->
+    <string name="buy_hassle_free">Buy VPN with a hassle-free</string>
+    <string name="money_back">100% Money-Back Guarantee</string>
+    <string name="one_year_free">Get 1 Year for Free</string>
+    <string name="billed_usd">Billed USD</string>
+    <string name="month">/1 Month</string>
+    <string name="year">/1 Year</string>
+    <string name="six_months">/6 Months</string>
+
+    <!-- Network -->
+    <string name="connect_internet_message">Please check your internet connection.</string>
+    <string name="connect_ok">OK</string>
+    <string name="please_wait">Please wait</string>
+    <string name="login_first">Please login first to submit ticket</string>
+
+    <string name="lbl_connecting">Connecting...</string>
+    <string name="lbl_connected">Connected</string>
+
+    <string name="per_month">/month</string>
+    <string name="text_selected">selected</string>
+
+    <string name="msg_dimming" translatable="false">If you cannot press OK in the next dialog, another (screen dimming) application is likely manipulating the screen.</string>
+    <string name="msg_vpn" translatable="false">This application uses a local VPN to filter internet traffic.
+For this reason, please allow a VPN connection in the next dialog.
+Your internet traffic is not being sent to a remote VPN server.</string>
+
+    <string name="disconnect_vpn_first">Please disconnect VPN first</string>
+    <string name="automatic">Automatic</string>
+
+    <string name="share_message_content">I’m completely secure online thanks to Ivacy. Check it out:</string>
+
+    <string name="rating_heading">Enjoying Ivacy app?</string>
+    <string name="rating_heading_desc">Take a moment to rate us</string>
+
+    <string name="thank_rating">Thank you for the rating</string>
+    <string name="rate_high_message">Please rate us on Google Play to show support.</string>
+    <string name="rate_low_message">We’re sorry to hear that, let us know the issues you’re facing.</string>
+
+    <string name="multiport_select_error">Please select a Multiport option to continue</string>
+    <string name="ransomware_protection_enabled">Ransomware Protection Enabled</string>
+    <string name="_256_bit_encryption_for_ultimate_protection">256-bit Encryption for Ultimate Protection</string>
+    <string name="_250_servers_in_50_countries">250+ Servers in 50+ Countries</string>
+    <string name="tcp_and_udp_protocols_supported">TCP and UDP Protocols supported</string>
+    <string name="risk_free_7_days_money_back_guarantee">Risk-Free 7 Days Money Back Guarantee</string>
+    <string name="unlimited_bandwidth_server_switching"><![CDATA[Unlimited Bandwidth & Server Switching]]></string>
+    <string name="may_be_later">Maybe later</string>
+
+    <string name="notification_connected_body">You are connected to </string>
+    <string name="quick_connect_tv">Quick Connect</string>
+    <string name="my_account">My Account</string>
+    <string name="about_us">About Us</string>
+    <string name="your_location_colon">YOUR LOCATION:</string>
+    <string name="fast_unrestricted_access">Fast Unrestricted Access</string>
+
+    <string name="general_error_message">There’s a problem with the connection, please try again later.</string>
+
+    <string name="tv_reset_password_desc">Don’t worry it happens! Enter the email you used, and we will send\nyou the instructions to reset password</string>
+    <string name="colon">:</string>
+    <string name="user_id">User ID</string>
+    <string name="plan">Plan</string>
+    <string name="expires">Expires</string>
+    <string name="about_us_heading">All About Ivacy VPN and What We Stand For</string>
+    <string name="tv_about_desc">Ivacy is all about ingenuity, which is rooted throughout our product life cycle. We believe and support true internet freedom; while ensuring our existing and new users remain safe, secure and anonymous online, at all times.</string>
+
+    <string name="account">Account</string>
+    <string name="select_country">Select Country</string>
+    <string name="scan_qr_code">Open the Ivacy app on your phone and scan the QR code\n for quick access</string>
+    <string name="start_streaming">Start Streaming</string>
+    <string name="anonymous">Anonymous</string>
+    <string name="plan_upgrade_mesg">Kindly Upgrade Your VPN Plan</string>
+    <string name="after_connected_message">Secure Streaming Now Enabled</string>
+    <string name="copyright_tv">Copyright:</string>
+    <string name="ivacy_url_tv">www.ivacy.com</string>
+    <string name="non_premium_user_message">You must be a Premium user to use Ivacy TV app. Become a premium user www.ivacy.com/order</string>
+    <string name="regenerate_qr_code">Retry</string>
+    <string name="qr_code_expired">QR Code Expired</string>
+
+
+</resources>

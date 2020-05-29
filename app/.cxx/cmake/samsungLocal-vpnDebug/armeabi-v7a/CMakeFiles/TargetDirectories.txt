@@ -1,0 +1,3 @@
+/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnDebug/armeabi-v7a/CMakeFiles/edit_cache.dir
+/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnDebug/armeabi-v7a/CMakeFiles/rebuild_cache.dir
+/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnDebug/armeabi-v7a/CMakeFiles/StringsValues.dir

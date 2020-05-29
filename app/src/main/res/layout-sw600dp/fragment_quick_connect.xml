@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#043450">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/img_mapdashboard" />
+
+        <RelativeLayout
+            android:id="@+id/rlBottomWrarpper"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:layout_alignParentBottom="true"
+            android:background="#114460">
+
+            <RelativeLayout
+                android:id="@+id/rlBottom"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:visibility="invisible">
+
+                <TextView
+                    android:id="@+id/tvConnectTo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:font='@{"Muli-Light"}'
+                    android:text="@string/connect_to"
+                    android:textColor="#fff"
+                    android:textSize="@dimen/large_font" />
+
+                <LinearLayout
+                    android:id="@+id/llCountryBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/tvConnectTo"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="@dimen/medium_margin"
+                    android:background="@drawable/oval_white_btn"
+                    android:layout_marginBottom="@dimen/medium_margin"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/medium_margin">
+
+                    <ImageView
+                        android:id="@+id/ivCountryFlag"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:layout_marginLeft="@dimen/m_large_margin"
+                        android:src="@drawable/ic_globe" />
+
+                    <TextView
+                        android:id="@+id/tvCountryName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/medium_margin"
+                        android:font='@{"Muli-Light"}'
+                        android:gravity="center"
+                        android:layout_gravity="center_vertical"
+                        android:text="Automatic"
+                        android:textColor="#000"
+                        android:textSize="@dimen/large_font" />
+
+
+                    <TextView
+                        android:id="@+id/tvArrow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/x_tiny_margin"
+                        android:layout_marginLeft="@dimen/m_large_margin"
+                        android:layout_marginRight="@dimen/m_large_margin"
+                        android:font='@{"Muli-Regular"}'
+                        android:text="@string/arrow"
+                        android:layout_gravity="center_vertical"
+                        android:textColor="#f27624"
+                        android:textSize="30dp" />
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/rlBottomWrarpper"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/llText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/m_medium_margin"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvYourLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/medium_margin"
+                    android:font='@{"Muli-Regular"}'
+                    android:text="@string/your_location"
+                    android:textColor="#a1d0ff"
+                    android:textSize="@dimen/medium_font" />
+
+                <TextView
+                    android:id="@+id/tvLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:font='@{"Muli-Light"}'
+                    android:textColor="#fff"
+                    android:textSize="@dimen/medium_font" />
+
+                <TextView
+                    android:id="@+id/tvIpLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:font='@{"Muli-Light"}'
+                    android:textColor="#fff"
+                    android:textSize="@dimen/medium_font" />
+
+                <TextView
+                    android:id="@+id/tvChronometer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:font='@{"Muli-Light"}'
+                    android:textColor="#fff"
+                    android:textSize="@dimen/medium_font" />
+
+            </LinearLayout>
+
+
+            <FrameLayout
+                android:id="@+id/rlConnect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                >
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/animationView"
+                    android:layout_width="@dimen/_160sdp"
+                    android:layout_height="@dimen/_160sdp"
+                    android:layout_gravity="center" />
+
+                <TextView
+                    android:id="@+id/tvTapToConnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:font='@{"Muli-Light"}'
+                    android:gravity="center"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:text="@string/tap_to_connect"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/large_font"
+                    android:visibility="invisible"
+                    />
+
+            </FrameLayout>
+
+
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</layout>

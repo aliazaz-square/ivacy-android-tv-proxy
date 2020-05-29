@@ -1,0 +1,3 @@
+/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionRelease/x86_64/CMakeFiles/edit_cache.dir
+/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionRelease/x86_64/CMakeFiles/rebuild_cache.dir
+/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionRelease/x86_64/CMakeFiles/StringsValues.dir

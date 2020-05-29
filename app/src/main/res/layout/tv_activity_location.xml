@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable name="context" type="android.content.Context"/>
+        <variable name="countriesList" type="com.ivacy.ui.main.locations.countriesListBinder.CountriesBinder"/>
+    </data>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:background="#0c1c2d"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:elevation="0dp"
+            android:theme="@style/AppTheme.AppBarOverlay">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="#0c1c2d"
+                app:popupTheme="@style/AppTheme.PopupOverlay" />
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/rlBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            >
+
+            <TextView android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="@string/no_results"
+                android:gravity="center"
+                android:font='@{"Muli-Light"}'
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/medium_font"
+                android:visibility="gone"
+                android:layout_marginBottom="@dimen/large_margin"/>
+
+            <GridView
+                android:id="@+id/lvCountries"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:numColumns="5"
+                android:gravity="center"
+                android:verticalSpacing="10dp"
+                android:horizontalSpacing="10dp"
+                app:context="@{context}"
+                app:itemsTvCountry="@{countriesList.countries}"
+                android:scrollbars="none">
+            </GridView>
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</layout>
