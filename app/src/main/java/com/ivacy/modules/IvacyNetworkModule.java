@@ -9,8 +9,6 @@ import com.atom.sdk.android.common.ssl.Tls12SocketFactory;
 import com.ivacy.Singleton;
 
 import java.io.File;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -32,7 +30,6 @@ import timber.log.Timber;
 
 @Module(includes = ApplicationModule.class)
 public class IvacyNetworkModule {
-
 
     public static OkHttpClient okHttpClient;
 
@@ -71,12 +68,6 @@ public class IvacyNetworkModule {
     @Provides
     @Singleton
     OkHttpClient okHttpClient(HttpLoggingInterceptor loggingInterceptor, Cache cache) {
-
-        /*OkHttpClient.Builder builder = new OkHttpClient.Builder()
-                .readTimeout(60, TimeUnit.SECONDS)
-                .writeTimeout(60, TimeUnit.SECONDS)
-                .cache(cache)
-                .addInterceptor(loggingInterceptor);*/
 
         OkHttpClient.Builder client = new OkHttpClient.Builder()
                 .followRedirects(true)
@@ -126,7 +117,7 @@ public class IvacyNetworkModule {
         return cacheFile;
     }
 
-    public static OkHttpClient.Builder enableTls12OnPreLollipop(OkHttpClient.Builder client) {
+    private static OkHttpClient.Builder enableTls12OnPreLollipop(OkHttpClient.Builder client) {
         if (Build.VERSION.SDK_INT >= 16 && Build.VERSION.SDK_INT < 22) {
             try {
                 SSLContext sc = SSLContext.getInstance("TLSv1.2");

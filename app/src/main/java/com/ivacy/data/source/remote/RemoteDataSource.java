@@ -32,7 +32,6 @@ import com.ivacy.data.retrofitResponses.PskModel;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
 import com.ivacy.data.retrofitResponses.SmartConnectResponse;
 import com.ivacy.data.retrofitResponses.UserResponse;
-import com.ivacy.data.source.DailerXNApi;
 import com.ivacy.data.source.IvacyApi;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.ui.Constants;
@@ -115,14 +114,12 @@ public class RemoteDataSource implements RemoteDataInterface {
     private final String API_FAIL_ERROR = "Something went wrong, Please try again later!";
     public Context context;
     private IvacyApi mApi;
-    private DailerXNApi dailerxnApi;
     private ApiUrls mApiUrls;
 
     @Inject
-    public RemoteDataSource(Context context, IvacyApi mApi, DailerXNApi dailerxnApi) {
+    public RemoteDataSource(Context context, IvacyApi mApi) {
         this.mApi = mApi;
         this.context = context;
-        this.dailerxnApi = dailerxnApi;
         mApiUrls = ApiUrls.getInstance(context);
         ApiUrls.setInstance(context, mApiUrls);
     }
@@ -1159,21 +1156,6 @@ public class RemoteDataSource implements RemoteDataInterface {
             }
             return;
         }
-
-        dailerxnApi.getLocationFromIP(Constants.METHOD_TYPE, ip).enqueue(new Callback<IpToLocationResponse>() {
-            @Override
-            public void onResponse(Call<IpToLocationResponse> call, Response<IpToLocationResponse> response) {
-                if (response.isSuccessful())
-                    callback.onSuccess(response.body());
-                else
-                    callback.onError(response.message());
-            }
-
-            @Override
-            public void onFailure(Call<IpToLocationResponse> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
     }
 
     @Override

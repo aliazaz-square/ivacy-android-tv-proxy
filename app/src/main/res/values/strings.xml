@@ -1,9 +1,6 @@
 <resources>
     <string name="app_name" formatted="false">Ivacy</string>
 
-    <string name="dailerxn_base_url">http://dialerxn.dialertoserver.com/dialer/select-location/Dialer_XMLS/</string>
-    <string name="ivacy_base_url">http://34.228.84.34:8011/</string>
-
     <!-- Splash Activity -->
     <string name="ivacy">IVACY</string>
     <string name="privacy_made_simple">Privacy Made Simple</string>
