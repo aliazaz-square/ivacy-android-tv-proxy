@@ -35,7 +35,6 @@ import com.ivacy.ui.help.HelpActivity;
 import com.ivacy.ui.language.LanguageActivity;
 import com.ivacy.ui.multiPort.MultiPortActivity;
 import com.ivacy.ui.profile.ProfileActivity;
-import com.ivacy.ui.protocols.ProtocolsActivity;
 import com.ivacy.ui.splash.SplashActivity;
 import com.ivacy.ui.splitTunneling.SplitTunnelingActivity;
 import com.ivacy.uiTV.aboutivacy.AboutIvacyTVActivity;
@@ -44,7 +43,6 @@ import com.ivacy.uiTV.help.HelpTVActivity;
 import com.ivacy.uiTV.location.LocationTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.profile.ProfileTVActivity;
-import com.ivacy.uiTV.protocols.ProtocolsTVActivity;
 import com.ivacy.uiTV.supportTicket.SupportTicketTVActivity;
 
 import java.io.IOException;
@@ -98,7 +96,6 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
             drawerItem[0] = new DrawerItemModel(R.drawable.ic_menu_iks, context.getResources().getString(R.string.internet_kill_switch), true, false);
             drawerItem[1] = new DrawerItemModel(R.drawable.ic_menu_splittunneling, context.getResources().getString(R.string.split_tunneling), false, true);
             drawerItem[2] = new DrawerItemModel(R.drawable.ic_menu_mutliport, context.getResources().getString(R.string.multi_port), false, true);
-            drawerItem[3] = new DrawerItemModel(R.drawable.ic_menu_protocols, context.getResources().getString(R.string.protocol), false, true);
             // drawerItem[4] = new DrawerItemModel(R.drawable.ic_menu_language, context.getResources().getString(R.string.language), false, true);
             drawerItem[4] = new DrawerItemModel(R.drawable.ic_menu_about, context.getResources().getString(R.string.about), false, true);
             drawerItem[5] = new DrawerItemModel(R.drawable.ic_menu_feedback, context.getResources().getString(R.string.app_feedback), false, true);
@@ -111,7 +108,6 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
 
             drawerItem = new DrawerItemModel[6];
             drawerItem[0] = new DrawerItemModel(R.drawable.ic_menu_mutliport, context.getResources().getString(R.string.multi_port), false, true);
-            drawerItem[1] = new DrawerItemModel(R.drawable.ic_menu_protocols, context.getResources().getString(R.string.protocol), false, true);
             // drawerItem[4] = new DrawerItemModel(R.drawable.ic_menu_language, context.getResources().getString(R.string.language), false, true);
             drawerItem[2] = new DrawerItemModel(R.drawable.ic_menu_about, context.getResources().getString(R.string.about), false, true);
             drawerItem[3] = new DrawerItemModel(R.drawable.ic_menu_feedback, context.getResources().getString(R.string.app_feedback), false, true);
@@ -147,31 +143,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                         }, 250);
                     }
                     break;
-                case 1://protocols
-                    if(Utilities.isVPNConnecting(context)){
-                        Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
-                    }else {
-                        new Handler().postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                Intent intent = new Intent(context, ProtocolsActivity.class);
-                                context.startActivity(intent);
-                                ((Activity) context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                            }
-                        }, 250);
-                    }
-                    break;
-//            case 4://language
-//                new Handler().postDelayed(new Runnable() {
-//                    @Override
-//                    public void run() {
-//                        Intent intent = new Intent(context, LanguageActivity.class);
-//                        context.startActivity(intent);
-//                        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-//                    }
-//                }, 250);
-//                break;
-                case 2://about
+                case 1://about
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
@@ -181,7 +153,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                         }
                     }, 250);
                     break;
-                case 3://app feedback
+                case 2://app feedback
                     new Handler().postDelayed(new Runnable() {
                         @Override
                         public void run() {
@@ -191,7 +163,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                         }
                     }, 250);
                     break;
-                case 4://share now
+                case 3://share now
                     String shareBody = "http://play.google.com/store/apps/details?id="+context.getPackageName();
                     shareBody = mActivity.getString(R.string.share_message_content)+" "+shareBody;
                     Intent sharingIntent = new Intent(android.content.Intent.ACTION_SEND);
@@ -200,7 +172,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                     sharingIntent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody);
                     context.startActivity(Intent.createChooser(sharingIntent, context.getResources().getString(R.string.share_using)));
                     break;
-                case 5://logout
+                case 4://logout
 
                     if(Utilities.isVPNConnecting(context)){
                         Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
@@ -308,31 +280,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                     }, 250);
                 }
                 break;
-            case 3://protocols
-                if(Utilities.isVPNConnecting(context)){
-                    Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
-                }else {
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            Intent intent = new Intent(context, ProtocolsActivity.class);
-                            context.startActivity(intent);
-                            ((Activity) context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                        }
-                    }, 250);
-                }
-                break;
-//            case 4://language
-//                new Handler().postDelayed(new Runnable() {
-//                    @Override
-//                    public void run() {
-//                        Intent intent = new Intent(context, LanguageActivity.class);
-//                        context.startActivity(intent);
-//                        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-//                    }
-//                }, 250);
-//                break;
-            case 4://about
+            case 3://about
                 new Handler().postDelayed(new Runnable() {
                     @Override
                     public void run() {
@@ -342,7 +290,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                     }
                 }, 250);
                 break;
-            case 5://app feedback
+            case 4://app feedback
                 new Handler().postDelayed(new Runnable() {
                     @Override
                     public void run() {
@@ -352,7 +300,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                     }
                 }, 250);
                 break;
-            case 6://share now
+            case 5://share now
                 String shareBody = "http://play.google.com/store/apps/details?id="+context.getPackageName();
                 shareBody = mActivity.getString(R.string.share_message_content)+" "+shareBody;
                 Intent sharingIntent = new Intent(android.content.Intent.ACTION_SEND);
@@ -361,7 +309,7 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
                 sharingIntent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody);
                 context.startActivity(Intent.createChooser(sharingIntent, context.getResources().getString(R.string.share_using)));
                 break;
-            case 7://logout
+            case 6://logout
 
                 if(Utilities.isVPNConnecting(context)){
                     Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
@@ -514,12 +462,6 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
         ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
     }
 
-    @Override
-    public void gotoProtocolsTVActivity(Context context) {
-        Intent intent = new Intent(context, ProtocolsTVActivity.class);
-        context.startActivity(intent);
-        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-    }
 
     @Override
     public void gotoHelpTVActivity(Context context) {

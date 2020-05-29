@@ -37,19 +37,6 @@
             android:drawablePadding="@dimen/medium_margin"
             android:drawableLeft="@drawable/myaccount_selector"/>
 
-        <Button
-            android:id="@+id/btProtocol"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="@string/protocol"
-            android:textAllCaps="false"
-            android:textColor="@color/drawer_list_item_selector"
-            android:paddingLeft="@dimen/x_large_margin"
-            android:font='@{"Muli-Regular"}'
-            android:gravity="left|center_vertical"
-            android:background="@drawable/drawer_item_bg"
-            android:drawablePadding="@dimen/medium_margin"
-            android:drawableLeft="@drawable/protocols_selector"/>
 
         <Button
             android:id="@+id/btFeedback"

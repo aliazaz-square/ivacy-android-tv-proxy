@@ -23,7 +23,6 @@ import com.ivacy.ui.multiPort.MultiPortActivity;
 import com.ivacy.ui.popularChannels.PopularChannelsActivity;
 import com.ivacy.ui.pricing.PricingActivity;
 import com.ivacy.ui.profile.ProfileActivity;
-import com.ivacy.ui.protocols.ProtocolsActivity;
 import com.ivacy.ui.purposeDetails.PurposeDetailsActivity;
 import com.ivacy.ui.splash.SplashActivity;
 import com.ivacy.ui.splitTunneling.SplitTunnelingActivity;
@@ -35,7 +34,6 @@ import com.ivacy.uiTV.help.HelpTVActivity;
 import com.ivacy.uiTV.location.LocationTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.profile.ProfileTVActivity;
-import com.ivacy.uiTV.protocols.ProtocolsTVActivity;
 import com.ivacy.uiTV.splash.SplashTVActivity;
 import com.ivacy.uiTV.supportTicket.SupportTicketTVActivity;
 
@@ -62,8 +60,6 @@ public interface AppComponent {
     void injectSplitTunnelingActivity(SplitTunnelingActivity activity);
 
     void injectMultiPortActivity(MultiPortActivity activity);
-
-    void injectProtocolsActivity(ProtocolsActivity activity);
 
     void injectLanguageActivity(LanguageActivity activity);
 
@@ -101,7 +97,6 @@ public interface AppComponent {
     void injectMainTVActivity(MainTVActivity activity);
     void injectResetPasswordTVActivity(ResetPasswordTVActivity activity);
     void injectProfileTVActivity(ProfileTVActivity activity);
-    void injectProtocolsTVActivity(ProtocolsTVActivity activity);
     void injectHelpTVActivity(HelpTVActivity activity);
     void injectLocationTVActivity(LocationTVActivity activity);
     void injectSupportTicketTVActivity(SupportTicketTVActivity activity);

@@ -32,7 +32,6 @@ public class MainActivityContract {
         ///////////  TV MEHTODS ///////////////////////
         void gotoAccountTVActivity(Context context);
         void gotoAboutIvacyTVActivity(Context context);
-        void gotoProtocolsTVActivity(Context context);
         void gotoHelpTVActivity(Context context);
         void gotoLocationTVActivity(Context context);
         void gotoSupportTicketTVActivity(Context context);

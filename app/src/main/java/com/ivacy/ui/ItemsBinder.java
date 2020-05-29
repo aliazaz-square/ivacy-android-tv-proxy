@@ -18,11 +18,9 @@ import com.ivacy.ui.main.locations.countriesListBinder.CountriesListModel;
 import com.ivacy.ui.main.purposes.purposesDataBinder.PurposesAdapter;
 import com.ivacy.ui.popularChannels.popularChannelsListBinder.PopularChannelsAdapter;
 import com.ivacy.ui.popularChannels.popularChannelsListBinder.PopularChannelsModel;
-import com.ivacy.ui.protocols.ProtocolsBinder.ProtocolsAdapter;
 import com.ivacy.ui.purposeDetails.purposeDetailsBinderList.PurposeDetailsAdapter;
 import com.ivacy.ui.purposeDetails.purposeDetailsBinderList.PurposeDetailsModel;
 import com.ivacy.uiTV.location.CountriesTVAdapter;
-import com.ivacy.uiTV.protocols.ProtocolsTVAdapter;
 import com.squareup.picasso.Picasso;
 
 import java.util.List;
@@ -37,9 +35,7 @@ public class ItemsBinder {
     public static CitiesListAdapter citiesAdapter;
     public static PurposeDetailsAdapter purposeDetailsAdapter;
     public static PopularChannelsAdapter popularChannelsAdapter;
-    public static ProtocolsAdapter protocolsAdapter;
 
-    public static ProtocolsTVAdapter protocolsTvAdapter;
     public static CountriesTVAdapter countriesTVAdapter;
 
     @BindingAdapter("imageRes")
@@ -91,36 +87,6 @@ public class ItemsBinder {
         view.setAdapter(citiesAdapter);
     }
 
-    @BindingAdapter(value = {"context","itemsProtocols"})
-    public static void setItemsProtocols(ListView view, Context context, List<Protocol> list) {
-        protocolsAdapter = new ProtocolsAdapter(context, list);
-        view.setAdapter(protocolsAdapter);
-        view.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-    }
-
-    @BindingAdapter(value = {"context","tvItemsProtocols"})
-    public static void setTvItemsProtocols(ListView view, Context context, List<Protocol> list) {
-        protocolsTvAdapter = new ProtocolsTVAdapter(context, list);
-        view.setAdapter(protocolsTvAdapter);
-        view.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-    }
-
-
-//    @BindingAdapter(value = {"context","itemPackages"})
-//    public static void setItemsPackages(ListView view, Activity mActivity ,Context context, List<APackage> list) {
-//        PackagesAdapter adapter = new PackagesAdapter(mActivity,context, list);
-//        view.setAdapter(adapter);
-//    }
-
-/*
-
-
-    @BindingAdapter(value = {"context","itemsPayment"})
-    public static void setItemsPayment(ListView view, Context context, ArrayList<PaymentModel> list) {
-        PaymentAdapter adapter = new PaymentAdapter(context, list);
-        view.setAdapter(adapter);
-    }*/
-
     @BindingAdapter("textRes")
     public static void setTextRes(TextView view, String str) {
         view.setPaintFlags(view.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
@@ -131,24 +97,5 @@ public class ItemsBinder {
     public static void setTextList(TextView view, String str) {
         view.setText(str);
     }
-/*
-    @BindingAdapter(value = {"context","itemsHelp"})
-    public static void setItemsHelp(ListView view, Context context, ArrayList<HelpModel> list) {
-        HelpAdapter adapter = new HelpAdapter(context, list);
-        view.setAdapter(adapter);
-    }
 
-    @BindingAdapter(value = {"context","picasso","itemsMoods" })
-    public static void setItemsMoods(GridView view, Context context,Picasso picasso, List<Mode> list) {
-        MoodsAdapter adapter = new MoodsAdapter(context,picasso,list);
-        view.setAdapter(adapter);
-    }
-
-    @BindingAdapter(value = {"context","itemsProtocols"})
-    public static void setItemsProtocols(ListView view, Context context, List<Protocol> list) {
-        ProtocolsAdapter adapter = new ProtocolsAdapter(context, list);
-        view.setAdapter(adapter);
-        view.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-    }
-*/
 }

@@ -71,9 +71,6 @@
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
-            android:name=".ui.protocols.ProtocolsActivity"
-            android:screenOrientation="portrait" />
-        <activity
             android:name=".ui.language.LanguageActivity"
             android:screenOrientation="portrait" />
         <activity
@@ -229,11 +226,7 @@
             android:screenOrientation="landscape">
 
         </activity>
-        <activity
-            android:name=".uiTV.protocols.ProtocolsTVActivity"
-            android:screenOrientation="landscape">
 
-        </activity>
         <activity android:name=".uiTV.help.HelpTVActivity"
             android:screenOrientation="landscape">
 

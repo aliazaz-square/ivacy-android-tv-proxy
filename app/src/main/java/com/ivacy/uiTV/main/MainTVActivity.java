@@ -250,26 +250,6 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
             }
         });
 
-        binding.drawerList.btProtocol.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (drawer.isDrawerOpen(GravityCompat.START)) {
-                    drawer.closeDrawer(GravityCompat.START);
-                }
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        if(!Utilities.isVPNConnecting(MainTVActivity.this)
-                                && !Utilities.isVPNConnected(MainTVActivity.this)) {
-                            mPresenter.gotoProtocolsTVActivity(MainTVActivity.this);
-                        }else{
-                            Utilities.toast(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
-                        }
-                    }
-                }, 300);
-            }
-        });
-
         binding.drawerList.btFeedback.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
