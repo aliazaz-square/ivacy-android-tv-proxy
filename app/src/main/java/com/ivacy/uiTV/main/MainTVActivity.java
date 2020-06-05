@@ -95,7 +95,7 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
             binding.iAppBar.contentMain.rlMapBg.setBackgroundResource(R.drawable.map_bg_4k);
         }
 
-        MixpanelValidator.build();
+        MixpanelValidator.build(MainTVActivity.this);
 
         binding.iAppBar.contentMain.tvChronometer.setVisibility(View.GONE);
 
@@ -315,7 +315,11 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
             public void onClick(View view) {
                 if(!Utilities.isVPNConnecting(MainTVActivity.this)
                         && !Utilities.isVPNConnected(MainTVActivity.this)) {
-                    mPresenter.gotoLocationTVActivity(MainTVActivity.this);
+                    if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
+                        mPresenter.gotoChannelsTVActivity(MainTVActivity.this);
+                    }else{
+                        mPresenter.gotoCountryTVActivity(MainTVActivity.this);
+                    }
                 }else{
                     Utilities.showSnackBarSingleline(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
                 }

@@ -30,8 +30,8 @@ public class ConnectionProfile implements Serializable {
     private int purposeId;
     private String purposeName ="";
 
-    private String channelId;
-    private String channelName;
+    private String channelId="";
+    private String channelName="";
 
     private String moodNameDashboard ="";
     private int defaultProtocolId;
@@ -43,7 +43,7 @@ public class ConnectionProfile implements Serializable {
     private int itemId;
     private String itemName;
 
-    private int countryId;
+    private String countryId="";
     private String countryName ="";
     private int countryIcon;
     private int cityId;
@@ -198,11 +198,11 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public int getCountryId() {
+    public String getCountryId() {
         return countryId;
     }
 
-    public void setCountryId(int countryId) {
+    public void setCountryId(String countryId) {
         this.countryId = countryId;
         saveConnectionProfile();
     }

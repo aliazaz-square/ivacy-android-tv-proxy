@@ -35,9 +35,7 @@ import com.ivacy.ui.Constants;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
 
 import io.fabric.sdk.android.Fabric;
-import io.realm.Realm;
-import io.realm.RealmConfiguration;
-
+import timber.log.Timber;
 
 public class AppController extends MultiDexApplication {
 
@@ -113,22 +111,9 @@ public class AppController extends MultiDexApplication {
 
             FirebaseApp.initializeApp(this);
 
-            Realm.init(this);
-
-            Realm.setDefaultConfiguration(new RealmConfiguration.Builder()
-                    .deleteRealmIfMigrationNeeded()
-                    .build());
-
-            /*Stetho.initialize(
-                    Stetho.newInitializerBuilder(this)
-                            .enableDumpapp(Stetho.defaultDumperPluginsProvider(this))
-                            .enableWebKitInspector(RealmInspectorModulesProvider.builder(this).build())
-                            .build());*/
-
-
-//            if (BuildConfig.DEBUG) {
-//                Timber.plant(new Timber.DebugTree());
-//            }else{
+            if (BuildConfig.DEBUG) {
+                Timber.plant(new Timber.DebugTree());
+            }else{
                 Fabric.with(this, new Crashlytics());
 
                 if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
@@ -142,7 +127,7 @@ public class AppController extends MultiDexApplication {
                 if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getClientId())) {
                     Crashlytics.setUserIdentifier(ConnectionProfile.getConnectingProfile().getClientId());
                 }
-           // }
+            }
 
             FirebaseAnalytics.getInstance(this);
 

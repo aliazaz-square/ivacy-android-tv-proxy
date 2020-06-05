@@ -1,8 +1,9 @@
 package com.ivacy.common.mixpanel;
 
-import com.datalayermodule.db.callbacks.RealmResultCallback;
+import android.content.Context;
+
+import com.datalayermodule.db.callbacks.CollectionsCallback;
 import com.datalayermodule.db.dbModels.mixpanel.MixpanelRepository;
-import com.datalayermodule.db.dbModels.mixpanel.MixpanelTable;
 import com.ivacy.AppController;
 
 import org.json.JSONException;
@@ -11,22 +12,19 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.realm.RealmResults;
-
-
 public class MixpanelValidator {
     private static final String TAG = "MixpanelValidator";
     public static List<String> allowedEventList = new ArrayList<>();
 
-    public static void build() {
+    public static void build(Context context) {
 
-            MixpanelRepository mixpanelRepository = new MixpanelRepository();
-            mixpanelRepository.getAllMixpanels(new RealmResultCallback<MixpanelTable>() {
+            MixpanelRepository mixpanelRepository = new MixpanelRepository(context);
+            mixpanelRepository.getAllMixpanels(new CollectionsCallback<String>() {
                 @Override
-                public void onSuccess(RealmResults<MixpanelTable> list) {
+                public void onSuccess(List<String> list) {
                     allowedEventList = new ArrayList<>();
                     for (int i = 0; i < list.size(); i++)
-                        allowedEventList.add(list.get(i).getName());
+                        allowedEventList.add(list.get(i));
                 }
 
                 @Override

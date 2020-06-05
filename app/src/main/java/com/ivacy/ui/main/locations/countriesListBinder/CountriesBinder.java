@@ -31,7 +31,7 @@ public class CountriesBinder {
 
     private void listInitTv(){
 
-        final CountriesRepository countriesRepository = new CountriesRepository();
+        final CountriesRepository countriesRepository = new CountriesRepository(context);
         countriesRepository.getAllCountries(new CollectionsCallback<Country>() {
             @Override
             public void onSuccess(List<Country> list) {

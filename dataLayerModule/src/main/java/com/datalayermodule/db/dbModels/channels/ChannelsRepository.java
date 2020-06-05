@@ -20,7 +20,7 @@ import java.io.File;
 
 public class ChannelsRepository implements IChannelsRepository {
 
-    Context mContext;
+    private Context mContext;
 
     public ChannelsRepository(Context context) {
         mContext = context;
@@ -29,16 +29,17 @@ public class ChannelsRepository implements IChannelsRepository {
     @Override
     public void getChannels(CollectionsCallback<Channel> callback) {
 
-        Log.e("getFilesDir()",mContext.getFilesDir().getPath());
+        try {
             File channelsFile = new File(mContext.getFilesDir(), "channels.json");
             String content = Utilities.getStringFromFile(channelsFile, "channels.json");
-            Log.e("content",content);
-            if(!TextUtils.isEmpty(content)) {
+            if (!TextUtils.isEmpty(content)) {
                 Gson gson = new GsonBuilder().serializeNulls().create();
                 ChannelsBean response = gson.fromJson(content, ChannelsBean.class);
                 callback.onSuccess(response.getChannels());
             }
+        }catch (Exception e){
 
+        }
 
     }
 

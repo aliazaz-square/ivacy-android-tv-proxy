@@ -1,9 +1,7 @@
 package com.datalayermodule.db.dbModels.mixpanel;
 
-
-import com.datalayermodule.db.callbacks.CollectionCallback;
-import com.datalayermodule.db.callbacks.GeneralCallback;
-import com.datalayermodule.db.callbacks.RealmResultCallback;
+import com.datalayermodule.db.callbacks.CollectionsCallback;
+import com.datalayermodule.models.Channel;
 
 /**
  * Created by asad on 7/28/17.
@@ -11,14 +9,6 @@ import com.datalayermodule.db.callbacks.RealmResultCallback;
 
 interface IMixpanelRepository {
 
-    void addMixpanel(MixpanelTable mixpanel, GeneralCallback<MixpanelTable> callback);
-
-    void deleteMixpanelById(String Id, GeneralCallback<MixpanelTable> callback);
-
-    void deleteMixpanelByPosition(int position, RealmResultCallback<MixpanelTable> callback);
-
-    void getMixpanelById(String id, GeneralCallback<MixpanelTable> callback);
-
-    void getAllMixpanels(RealmResultCallback<MixpanelTable> callback);
+    void getAllMixpanels(CollectionsCallback<String> callback);
 
 }

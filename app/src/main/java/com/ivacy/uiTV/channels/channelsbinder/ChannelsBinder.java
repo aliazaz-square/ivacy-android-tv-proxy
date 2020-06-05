@@ -1,14 +1,10 @@
 package com.ivacy.uiTV.channels.channelsbinder;
 
 import android.content.Context;
-import android.content.res.Resources;
 
 import com.datalayermodule.db.callbacks.CollectionsCallback;
-import com.datalayermodule.db.callbacks.RealmResultCallback;
 import com.datalayermodule.db.dbModels.channels.ChannelsRepository;
-import com.datalayermodule.db.dbModels.channels.ChannelsTable;
 import com.datalayermodule.models.Channel;
-import com.ivacy.ui.ConnectionProfile;
 
 import java.util.ArrayList;
 import java.util.List;

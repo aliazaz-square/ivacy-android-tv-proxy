@@ -51,12 +51,12 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
         tvBinding.setContext(activity);
         tvBinding.setChannelsList(list);
 
-        new Handler().postDelayed(new Runnable(){
-            @Override
-            public void run() {
-                mView.initSelectedViewForChannel();
-            }
-        }, 1000);
+//        new Handler().postDelayed(new Runnable(){
+//            @Override
+//            public void run() {
+//                mView.initSelectedViewForChannel();
+//            }
+//        }, 1000);
     }
 
     @Override
@@ -68,14 +68,7 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
                 public void run() {
 
                     Channel channel = (Channel) tvBinding.lvChannels.getItemAtPosition(position);
-                    if (!TextUtils.isEmpty(channel.getName())) {
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
-                        ConnectionProfile.getConnectingProfile().setChannelId(channel.getCode());
-                        ConnectionProfile.getConnectingProfile().setPurposeName("Streaming");
-                        ConnectionProfile.getConnectingProfile().setChannelName(channel.getName());
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Channel");
-
-                    }
+                    setConnectionProfile(channel);
 
                     if (!Utilities.getSavedBoolean(activity, Constants.LOGIN_CHK)) {
                         Intent intent = new Intent(activity, LoginTVActivity.class);
@@ -98,29 +91,8 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
                 @Override
                 public void run() {
 
-                    CountriesListModel country = (CountriesListModel) tvBinding.lvChannels.getItemAtPosition(position);
-                    if (TextUtils.isEmpty(country.getCountryId())) {
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
-                        ConnectionProfile.getConnectingProfile().setCountryId(0);
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
-
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Smart Connect");
-
-                    } else {
-
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Country");
-
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(false);
-                        ConnectionProfile.getConnectingProfile().setCountryId(Integer.valueOf(country.getCountryId()));
-                        ConnectionProfile.getConnectingProfile().setCountryName(country.getCountryName());
-                        ConnectionProfile.getConnectingProfile().setCountryIcon(Integer.valueOf(country.getCountryIcon()));
-
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
-                    }
-
-                    ConnectionProfile.getConnectingProfile().setSmartTorrentingEnabled(false);
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureJSON("");
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureId("");
+                    Channel channel = (Channel) tvBinding.lvChannels.getItemAtPosition(position);
+                    setConnectionProfile(channel);
 
                     MainTVActivity.updateCountryInTvView(true);
 
@@ -129,7 +101,16 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
 
                 }
             }, 600);
-            // Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
+        }
+    }
+
+    private void setConnectionProfile(Channel channel) {
+        if (!TextUtils.isEmpty(channel.getName())) {
+            ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
+            ConnectionProfile.getConnectingProfile().setChannelId(channel.getCode());
+            ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_STREAMING_TYPE);
+            ConnectionProfile.getConnectingProfile().setChannelName(channel.getName());
+            ConnectionProfile.getConnectingProfile().setSelectedServerType(Constants.CHANNEL_TYPE);
         }
     }
 }

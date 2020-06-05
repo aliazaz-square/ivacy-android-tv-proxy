@@ -26,7 +26,8 @@ public class MainActivityContract {
         void gotoAccountTVActivity(Context context);
         void gotoAboutIvacyTVActivity(Context context);
         void gotoHelpTVActivity(Context context);
-        void gotoLocationTVActivity(Context context);
+        void gotoCountryTVActivity(Context context);
+        void gotoChannelsTVActivity(Context context);
         void gotoSupportTicketTVActivity(Context context);
         void gotoFeedbackTVActivity(Context context);
         //FailoverModel loadFailoverFromAsset(Context context);

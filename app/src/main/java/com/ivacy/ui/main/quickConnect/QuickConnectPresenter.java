@@ -29,16 +29,10 @@ import com.atom.sdk.android.VPNProperties;
 import com.atom.sdk.android.VPNStateListener;
 import com.atom.sdk.android.exceptions.AtomException;
 import com.atom.sdk.android.exceptions.AtomValidationException;
-import com.datalayermodule.db.callbacks.RealmResultCallback;
-import com.datalayermodule.db.dbModels.failovers.FailoversRepository;
-import com.datalayermodule.db.dbModels.failovers.FailoversTable;
-import com.datalayermodule.db.dbModels.protocol.ProtocolRepository;
-import com.datalayermodule.db.dbModels.protocol.ProtocolTable;
 import com.easyandroidanimations.library.FadeInAnimation;
 import com.fujiyuu75.sequent.Animation;
 import com.fujiyuu75.sequent.Sequent;
 import com.github.florent37.viewanimator.ViewAnimator;
-import com.google.gson.Gson;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.StopWatch;
@@ -70,7 +64,6 @@ import java.util.TimerTask;
 import java.util.UUID;
 
 import de.blinkt.openvpn.core.VpnStatus;
-import io.realm.RealmResults;
 
 import static android.content.Context.NOTIFICATION_SERVICE;
 
@@ -593,7 +586,7 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
             params.put(RemoteDataSource.PRM_PURPOSE_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getPurposeId()));
         }
 
-        if (ConnectionProfile.getConnectingProfile().getChannelId() > 0) {
+        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getChannelId())) {
             Log.e("PRM_CHANNEL_ID", ConnectionProfile.getConnectingProfile().getChannelId() + "");
             params.put(RemoteDataSource.PRM_CHANNEL_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getChannelId()));
         }
@@ -603,7 +596,7 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
             params.put(RemoteDataSource.PRM_CITY_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getCityId()));
         }
 
-        if (ConnectionProfile.getConnectingProfile().getCountryId() > 0) {
+        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getCountryId())) {
             Log.e("PRM_COUNTRY_ID", ConnectionProfile.getConnectingProfile().getCountryId() + "");
             params.put(RemoteDataSource.PRM_COUNTRY_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()));
         }
@@ -1536,436 +1529,200 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
 
     public void startDialingSmartConnect(SmartConnect smartConnect, int protocol_number) {
 
-        ProtocolRepository protocolRepository = new ProtocolRepository();
-        final SmartConnect finalSmartConnect = smartConnect;
-        protocolRepository.getProtocolByNumber(String.valueOf(protocol_number), new com.datalayermodule.db.callbacks.GeneralCallback<ProtocolTable>() {
-            @Override
-            public void onSuccess(ProtocolTable responseObject) {
-
-                Protocol protocol1 = new Protocol();
-                protocol1.setProtocol(responseObject.getName());
-                protocol1.setName(responseObject.getName());
-                boolean multiPortSupport = false;
-
-                if (finalSmartConnect.getMultiport() == 1) {
-                    multiPortSupport = true;
-                } else {
-                    multiPortSupport = false;
-                }
-                VPNProperties.Builder vpnPropertiesBuilder = null;
-                try {
-                    vpnPropertiesBuilder = new VPNProperties.Builder(finalSmartConnect.getDns(),protocol1);
-                } catch (AtomValidationException e) {
-                    e.printStackTrace();
-                }
-
-
-                if (multiPortSupport) {
-                    vpnPropertiesBuilder.withAutomaticPort();
-                }
-
-                if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName()) && !TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNPassword())) {
-                    AppController.getInstance().getAtomManager().setVPNCredentials(new VPNCredentials(ConnectionProfile.getConnectingProfile().getsVPNUserName(), ConnectionProfile.getConnectingProfile().getsVPNPassword()));
-                    AppController.getInstance().getAtomManager().connect(activity, vpnPropertiesBuilder.build());
-
-                    final Handler handler = new Handler();
-                    handler.postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            disableConnectButton = false;
-                        }
-                    }, 10000);
-                } else {
-
-                    try {
-                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                        MixPanelHelper.trackVpnErrorEvent(0, "VPN Credentials are empty", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-
-                    onDisconnected(false);
-
-                }
-            }
-
-            @Override
-            public void onError(String message) {
-
-                try {
-                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                    MixPanelHelper.trackVpnErrorEvent(0, "Exception getting fastest smart connect server", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-
-                onDisconnected(false);
-
-            }
-        });
+//        ProtocolRepository protocolRepository = new ProtocolRepository();
+//        final SmartConnect finalSmartConnect = smartConnect;
+//        protocolRepository.getProtocolByNumber(String.valueOf(protocol_number), new com.datalayermodule.db.callbacks.GeneralCallback<ProtocolTable>() {
+//            @Override
+//            public void onSuccess(ProtocolTable responseObject) {
+//
+//                Protocol protocol1 = new Protocol();
+//                protocol1.setProtocol(responseObject.getName());
+//                protocol1.setName(responseObject.getName());
+//                boolean multiPortSupport = false;
+//
+//                if (finalSmartConnect.getMultiport() == 1) {
+//                    multiPortSupport = true;
+//                } else {
+//                    multiPortSupport = false;
+//                }
+//                VPNProperties.Builder vpnPropertiesBuilder = null;
+//                try {
+//                    vpnPropertiesBuilder = new VPNProperties.Builder(finalSmartConnect.getDns(),protocol1);
+//                } catch (AtomValidationException e) {
+//                    e.printStackTrace();
+//                }
+//
+//
+//                if (multiPortSupport) {
+//                    vpnPropertiesBuilder.withAutomaticPort();
+//                }
+//
+//                if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName()) && !TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNPassword())) {
+//                    AppController.getInstance().getAtomManager().setVPNCredentials(new VPNCredentials(ConnectionProfile.getConnectingProfile().getsVPNUserName(), ConnectionProfile.getConnectingProfile().getsVPNPassword()));
+//                    AppController.getInstance().getAtomManager().connect(activity, vpnPropertiesBuilder.build());
+//
+//                    final Handler handler = new Handler();
+//                    handler.postDelayed(new Runnable() {
+//                        @Override
+//                        public void run() {
+//                            disableConnectButton = false;
+//                        }
+//                    }, 10000);
+//                } else {
+//
+//                    try {
+//                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                        MixPanelHelper.trackVpnErrorEvent(0, "VPN Credentials are empty", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                    } catch (JSONException e) {
+//                        e.printStackTrace();
+//                    }
+//
+//                    onDisconnected(false);
+//
+//                }
+//            }
+//
+//            @Override
+//            public void onError(String message) {
+//
+//                try {
+//                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                    MixPanelHelper.trackVpnErrorEvent(0, "Exception getting fastest smart connect server", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                } catch (JSONException e) {
+//                    e.printStackTrace();
+//                }
+//
+//                onDisconnected(false);
+//
+//            }
+//        });
 
     }
 
 
     public void startDialingWithFailOver(final String dns, int protocol_number) {
 
-        ProtocolRepository protocolRepository = new ProtocolRepository();
-        protocolRepository.getProtocolByNumber(String.valueOf(protocol_number), new com.datalayermodule.db.callbacks.GeneralCallback<ProtocolTable>() {
-            @Override
-            public void onSuccess(ProtocolTable responseObject) {
-
-                Protocol protocol1 = new Protocol();
-                protocol1.setProtocol(responseObject.getName());
-                protocol1.setName(responseObject.getName());
-                boolean multiPortSupport = false;
-
-                if (ConnectionProfile.getConnectingProfile().isMultiPortEnabled()) {
-                    multiPortSupport = true;
-                } else {
-                    multiPortSupport = false;
-                }
-                VPNProperties.Builder vpnPropertiesBuilder = null;
-                try {
-                    vpnPropertiesBuilder = new VPNProperties.Builder(dns,protocol1);
-                } catch (AtomValidationException e) {
-                    e.printStackTrace();
-                }
-                if (multiPortSupport) {
-                    vpnPropertiesBuilder.withAutomaticPort();
-                }
-
-                if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName()) && !TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNPassword())) {
-                    AppController.getInstance().getAtomManager().setVPNCredentials(new VPNCredentials(ConnectionProfile.getConnectingProfile().getsVPNUserName(), ConnectionProfile.getConnectingProfile().getsVPNPassword()));
-                    AppController.getInstance().getAtomManager().connect(activity, vpnPropertiesBuilder.build());
-
-                    isConnectedWithFailOver = true;
-                    isDialedWithFailOver = true;
-                    isFailOverExist = true;
-
-                    final Handler handler = new Handler();
-                    handler.postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            disableConnectButton = false;
-                        }
-                    }, 10000);
-                } else {
-                    try {
-                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                        MixPanelHelper.trackVpnErrorEvent(0, "VPN Credentials are empty", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-
-                    onDisconnected(false);
-
-                }
-            }
-
-            @Override
-            public void onError(String message) {
-                try {
-                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                    MixPanelHelper.trackVpnErrorEvent(0, "Exception getting fastest smart connect server", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-
-                onDisconnected(false);
-
-            }
-        });
+//        ProtocolRepository protocolRepository = new ProtocolRepository();
+//        protocolRepository.getProtocolByNumber(String.valueOf(protocol_number), new com.datalayermodule.db.callbacks.GeneralCallback<ProtocolTable>() {
+//            @Override
+//            public void onSuccess(ProtocolTable responseObject) {
+//
+//                Protocol protocol1 = new Protocol();
+//                protocol1.setProtocol(responseObject.getName());
+//                protocol1.setName(responseObject.getName());
+//                boolean multiPortSupport = false;
+//
+//                if (ConnectionProfile.getConnectingProfile().isMultiPortEnabled()) {
+//                    multiPortSupport = true;
+//                } else {
+//                    multiPortSupport = false;
+//                }
+//                VPNProperties.Builder vpnPropertiesBuilder = null;
+//                try {
+//                    vpnPropertiesBuilder = new VPNProperties.Builder(dns,protocol1);
+//                } catch (AtomValidationException e) {
+//                    e.printStackTrace();
+//                }
+//                if (multiPortSupport) {
+//                    vpnPropertiesBuilder.withAutomaticPort();
+//                }
+//
+//                if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName()) && !TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNPassword())) {
+//                    AppController.getInstance().getAtomManager().setVPNCredentials(new VPNCredentials(ConnectionProfile.getConnectingProfile().getsVPNUserName(), ConnectionProfile.getConnectingProfile().getsVPNPassword()));
+//                    AppController.getInstance().getAtomManager().connect(activity, vpnPropertiesBuilder.build());
+//
+//                    isConnectedWithFailOver = true;
+//                    isDialedWithFailOver = true;
+//                    isFailOverExist = true;
+//
+//                    final Handler handler = new Handler();
+//                    handler.postDelayed(new Runnable() {
+//                        @Override
+//                        public void run() {
+//                            disableConnectButton = false;
+//                        }
+//                    }, 10000);
+//                } else {
+//                    try {
+//                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                        MixPanelHelper.trackVpnErrorEvent(0, "VPN Credentials are empty", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//
+//                    } catch (JSONException e) {
+//                        e.printStackTrace();
+//                    }
+//
+//                    onDisconnected(false);
+//
+//                }
+//            }
+//
+//            @Override
+//            public void onError(String message) {
+//                try {
+//                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                    MixPanelHelper.trackVpnErrorEvent(0, "Exception getting fastest smart connect server", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                } catch (JSONException e) {
+//                    e.printStackTrace();
+//                }
+//
+//                onDisconnected(false);
+//
+//            }
+//        });
 
     }
 
 
     private void setupFailOverConnection() {
 
-        if (ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("City")) {
-            FailoversRepository failoversRepository = new FailoversRepository();
-            failoversRepository.getAllFailoversByCityAndProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getCityId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                @Override
-                public void onSuccess(RealmResults<FailoversTable> list) {
-
-                    if (list != null) {
-                        if (list.size() > 0) {
-                            if (list.get(0).getFailover() != null) {
-                                Log.e("failover", list.get(0).getFailover());
-
-                                startDialingWithFailOver(list.get(0).getFailover(), ConnectionProfile.getConnectingProfile().getProtocolNumber1());
-                            }
-                        } else {
-
-                            activity.runOnUiThread(new Runnable() {
-                                @Override
-                                public void run() {
-                                    startIKSIfEnable();
-                                    activity.runOnUiThread(new Runnable() {
-                                        @Override
-                                        public void run() {
-
-
-                                            showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                                            showLocalLocation();
-                                            onDisconnected(false);
-                                        }
-                                    });
-                                }
-                            });
-                        }
-
-                    }
-
-                }
-
-                @Override
-                public void onError(String message) {
-                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                    showLocalLocation();
-                    onDisconnected(false);
-
-                }
-            });
-
-
-        } else if (ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Country")) {
-            FailoversRepository failoversRepository = new FailoversRepository();
-            failoversRepository.getAllFailoversByCountryIdAndProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                @Override
-                public void onSuccess(RealmResults<FailoversTable> list) {
-
-                    if (list != null) {
-                        if (list.size() > 0) {
-                            if (list.get(0).getFailover() != null) {
-                                Log.e("failover", list.get(0).getFailover());
-
-                                startDialingWithFailOver(list.get(0).getFailover(), ConnectionProfile.getConnectingProfile().getProtocolNumber1());
-                            }
-                        } else {
-                            activity.runOnUiThread(new Runnable() {
-                                @Override
-                                public void run() {
-                                    startIKSIfEnable();
-                                    activity.runOnUiThread(new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                                            showLocalLocation();
-                                            onDisconnected(false);
-                                        }
-                                    });
-                                }
-                            });
-                        }
-                    }
-
-                }
-
-                @Override
-                public void onError(String message) {
-                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                    showLocalLocation();
-                    onDisconnected(false);
-
-                }
-            });
-        } else if (ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Purpose")) {
-
-
-            if (ConnectionProfile.getConnectingProfile().isSmartTorrentingEnabled()) {
-
-
-                FailoversRepository failoversRepository = new FailoversRepository();
-                failoversRepository.getAllFailoversByAdvanceFeaturePurposeCountryProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getPurposeId()), String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()), String.valueOf(ConnectionProfile.getConnectingProfile().getAdvanceFeatureId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                    @Override
-                    public void onSuccess(RealmResults<FailoversTable> list) {
-
-                        if (list != null) {
-                            if (list.size() > 0) {
-                                if (list.get(0).getFailover() != null) {
-                                    Log.e("failover", list.get(0).getFailover());
-
-                                    startDialingWithFailOver(list.get(0).getFailover(), ConnectionProfile.getConnectingProfile().getProtocolNumber1());
-                                }
-                            } else {
-                                activity.runOnUiThread(new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        startIKSIfEnable();
-                                        activity.runOnUiThread(new Runnable() {
-                                            @Override
-                                            public void run() {
-                                                showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                                                showLocalLocation();
-                                                onDisconnected(false);
-
-                                            }
-                                        });
-                                    }
-                                });
-                            }
-                        }
-
-                    }
-
-                    @Override
-                    public void onError(String message) {
-                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                        showLocalLocation();
-                        onDisconnected(false);
-
-                    }
-                });
-            } else {
-
-                FailoversRepository failoversRepository = new FailoversRepository();
-                failoversRepository.getAllFailoversByPurposeAndProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                    @Override
-                    public void onSuccess(RealmResults<FailoversTable> list) {
-                        if (list != null) {
-                            if (list.size() > 0) {
-                                if (list.get(0).getFailover() != null) {
-                                    Log.e("failover", list.get(0).getFailover());
-
-                                    startDialingWithFailOver(list.get(0).getFailover(), ConnectionProfile.getConnectingProfile().getProtocolNumber1());
-                                }
-                            } else {
-                                activity.runOnUiThread(new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        startIKSIfEnable();
-                                        activity.runOnUiThread(new Runnable() {
-                                            @Override
-                                            public void run() {
-                                                showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                                                showLocalLocation();
-                                                onDisconnected(false);
-
-                                            }
-                                        });
-                                    }
-                                });
-                            }
-                        }
-
-                    }
-
-                    @Override
-                    public void onError(String message) {
-                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                        showLocalLocation();
-                        onDisconnected(false);
-
-                    }
-                });
-            }
-        }
+//         if (ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Country")) {
+//            FailoversRepository failoversRepository = new FailoversRepository();
+//            failoversRepository.getAllFailoversByCountryIdAndProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
+//                @Override
+//                public void onSuccess(RealmResults<FailoversTable> list) {
+//
+//                    if (list != null) {
+//                        if (list.size() > 0) {
+//                            if (list.get(0).getFailover() != null) {
+//                                Log.e("failover", list.get(0).getFailover());
+//
+//                                startDialingWithFailOver(list.get(0).getFailover(), ConnectionProfile.getConnectingProfile().getProtocolNumber1());
+//                            }
+//                        } else {
+//                            activity.runOnUiThread(new Runnable() {
+//                                @Override
+//                                public void run() {
+//                                    startIKSIfEnable();
+//                                    activity.runOnUiThread(new Runnable() {
+//                                        @Override
+//                                        public void run() {
+//                                            showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                                            showLocalLocation();
+//                                            onDisconnected(false);
+//                                        }
+//                                    });
+//                                }
+//                            });
+//                        }
+//                    }
+//
+//                }
+//
+//                @Override
+//                public void onError(String message) {
+//                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                    showLocalLocation();
+//                    onDisconnected(false);
+//
+//                }
+//            });
+//        }
 
     }
 
 
     private boolean isFailOverExist() {
         isFailOverExist = false;
-        if (ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("City")) {
-            FailoversRepository failoversRepository = new FailoversRepository();
-            failoversRepository.getAllFailoversByCityAndProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getCityId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                @Override
-                public void onSuccess(RealmResults<FailoversTable> list) {
-
-                    if (list != null) {
-                        if (list.size() > 0) {
-                            if (list.get(0).getFailover() != null) {
-                                Log.e("failover", list.get(0).getFailover());
-
-                                isFailOverExist = true;
-                            }
-                        }
-
-                    }
-
-                }
-
-                @Override
-                public void onError(String message) {
-                }
-            });
-
-
-        } else if (ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Country")) {
-            FailoversRepository failoversRepository = new FailoversRepository();
-            failoversRepository.getAllFailoversByCountryIdAndProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                @Override
-                public void onSuccess(RealmResults<FailoversTable> list) {
-
-                    if (list != null) {
-                        if (list.size() > 0) {
-                            if (list.get(0).getFailover() != null) {
-                                Log.e("failover", list.get(0).getFailover());
-
-                            }
-                        }
-                    }
-
-                }
-
-                @Override
-                public void onError(String message) {
-                }
-            });
-        } else if (ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Purpose")) {
-
-
-            if (ConnectionProfile.getConnectingProfile().isSmartTorrentingEnabled()) {
-
-
-                FailoversRepository failoversRepository = new FailoversRepository();
-                failoversRepository.getAllFailoversByAdvanceFeaturePurposeCountryProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getPurposeId()), String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()), String.valueOf(ConnectionProfile.getConnectingProfile().getAdvanceFeatureId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                    @Override
-                    public void onSuccess(RealmResults<FailoversTable> list) {
-
-                        if (list != null) {
-                            if (list.size() > 0) {
-                                if (list.get(0).getFailover() != null) {
-                                    Log.e("failover", list.get(0).getFailover());
-
-                                    isFailOverExist = true;
-                                }
-                            }
-                        }
-
-                    }
-
-                    @Override
-                    public void onError(String message) {
-
-                    }
-                });
-            } else {
-
-                FailoversRepository failoversRepository = new FailoversRepository();
-                failoversRepository.getAllFailoversByPurposeAndProtocol(String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()), String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolId()), new RealmResultCallback<FailoversTable>() {
-                    @Override
-                    public void onSuccess(RealmResults<FailoversTable> list) {
-                        if (list != null) {
-                            if (list.size() > 0) {
-                                if (list.get(0).getFailover() != null) {
-                                    Log.e("failover", list.get(0).getFailover());
-
-                                    isFailOverExist = true;
-                                }
-                            }
-                        }
-
-                    }
-
-                    @Override
-                    public void onError(String message) {
-
-                    }
-                });
-            }
-        }
 
         return isFailOverExist;
     }

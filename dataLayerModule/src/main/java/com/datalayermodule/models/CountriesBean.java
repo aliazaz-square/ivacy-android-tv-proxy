@@ -16,7 +16,7 @@ public class CountriesBean implements Parcelable {
     private Header header;
     @Json(name = "body")
     @Expose
-    private List<Country> countries;
+    private List<Country> body;
     public final static Creator<CountriesBean> CREATOR = new Creator<CountriesBean>() {
 
 
@@ -35,7 +35,7 @@ public class CountriesBean implements Parcelable {
 
     private CountriesBean(Parcel in) {
         this.header = ((Header) in.readValue((Header.class.getClassLoader())));
-        in.readList(this.countries, (Country.class.getClassLoader()));
+        in.readList(this.body, (Country.class.getClassLoader()));
     }
 
     public CountriesBean() {
@@ -51,11 +51,14 @@ public class CountriesBean implements Parcelable {
 
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeValue(header);
-        dest.writeList(countries);
+        dest.writeList(body);
     }
 
     public int describeContents() {
         return 0;
     }
 
+    public List<Country> getCountries() {
+        return body;
+    }
 }

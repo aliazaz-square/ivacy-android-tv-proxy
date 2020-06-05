@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.os.Handler;
 import android.text.TextUtils;
 
+import com.datalayermodule.models.Channel;
+import com.datalayermodule.models.Country;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
@@ -49,12 +51,12 @@ public class LocationsPresenter implements LocationsContract.Presenter {
         tvBinding.setContext(activity);
         tvBinding.setCountriesList(list);
 
-        new Handler().postDelayed(new Runnable(){
-            @Override
-            public void run() {
-                mView.initSelectedViewForCountry();
-            }
-        }, 1000);
+//        new Handler().postDelayed(new Runnable(){
+//            @Override
+//            public void run() {
+//                mView.initSelectedViewForCountry();
+//            }
+//        }, 1000);
     }
 
     @Override
@@ -65,43 +67,14 @@ public class LocationsPresenter implements LocationsContract.Presenter {
                 @Override
                 public void run() {
 
-                    CountriesListModel country = (CountriesListModel) tvBinding.lvCountries.getItemAtPosition(position);
-                    if (TextUtils.isEmpty(country.getCountryId())) {
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
-                        ConnectionProfile.getConnectingProfile().setCountryId(0);
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
-
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Smart Connect");
-
-                    } else {
-
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Country");
-
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(false);
-                        ConnectionProfile.getConnectingProfile().setCountryId(Integer.valueOf(country.getCountryId()));
-                        ConnectionProfile.getConnectingProfile().setCountryName(country.getCountryName());
-                        ConnectionProfile.getConnectingProfile().setCountryIcon(Integer.valueOf(country.getCountryIcon()));
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
-                    }
-
-                    ConnectionProfile.getConnectingProfile().setSmartTorrentingEnabled(false);
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureJSON("");
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureId("");
-
+                    Country country = (Country) tvBinding.lvCountries.getItemAtPosition(position);
+                    setConnectionProfile(country);
 
                     if (!Utilities.getSavedBoolean(activity, Constants.LOGIN_CHK)) {
                         Intent intent = new Intent(activity, LoginTVActivity.class);
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         activity.startActivity(intent);
                         activity.overridePendingTransition(R.anim.enter, R.anim.exit);
-                        //MainTVActivity.updateCountryInTvView(false);
-
-/*                    } else if (ConnectionProfile.getConnectingProfile().getiIsPremium() < 1) {
-                        Intent intent = new Intent(activity, PricingActivity.class);
-                        activity.startActivity(intent);
-                        ((Activity)activity).overridePendingTransition(R.anim.enter, R.anim.exit);
-                        MainTVActivity.updateCountryInTvView();
-*/
                     }else{
                         MainTVActivity.updateCountryInTvView(true);
                         activity.finish();
@@ -118,29 +91,8 @@ public class LocationsPresenter implements LocationsContract.Presenter {
                 @Override
                 public void run() {
 
-                    CountriesListModel country = (CountriesListModel) tvBinding.lvCountries.getItemAtPosition(position);
-                    if (TextUtils.isEmpty(country.getCountryId())) {
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
-                        ConnectionProfile.getConnectingProfile().setCountryId(0);
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
-
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Smart Connect");
-
-                    } else {
-
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Country");
-
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(false);
-                        ConnectionProfile.getConnectingProfile().setCountryId(Integer.valueOf(country.getCountryId()));
-                        ConnectionProfile.getConnectingProfile().setCountryName(country.getCountryName());
-                        ConnectionProfile.getConnectingProfile().setCountryIcon(Integer.valueOf(country.getCountryIcon()));
-
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
-                    }
-
-                    ConnectionProfile.getConnectingProfile().setSmartTorrentingEnabled(false);
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureJSON("");
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureId("");
+                    Country country = (Country) tvBinding.lvCountries.getItemAtPosition(position);
+                    setConnectionProfile(country);
 
                     MainTVActivity.updateCountryInTvView(true);
 
@@ -149,6 +101,17 @@ public class LocationsPresenter implements LocationsContract.Presenter {
 
                 }
             }, 600);
+        }
+    }
+
+
+    private void setConnectionProfile(Country country) {
+        if (!TextUtils.isEmpty(country.getName())) {
+            ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
+            ConnectionProfile.getConnectingProfile().setCountryId(country.getCode());
+            ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_LOCATION_TYPE);
+            ConnectionProfile.getConnectingProfile().setCountryName(country.getName());
+            ConnectionProfile.getConnectingProfile().setSelectedServerType(Constants.COUNTRY_TYPE);
         }
     }
 }

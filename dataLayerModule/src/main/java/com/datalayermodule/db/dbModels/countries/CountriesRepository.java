@@ -1,10 +1,16 @@
 package com.datalayermodule.db.dbModels.countries;
 
-import com.datalayermodule.db.callbacks.CollectionsCallback;
-import com.datalayermodule.models.Country;
+import android.content.Context;
+import android.text.TextUtils;
 
-import java.util.ArrayList;
-import java.util.List;
+import com.datalayermodule.common.Utilities;
+import com.datalayermodule.db.callbacks.CollectionsCallback;
+import com.datalayermodule.models.CountriesBean;
+import com.datalayermodule.models.Country;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import java.io.File;
 
 /**
  * Created by asad on 7/28/17.
@@ -12,17 +18,26 @@ import java.util.List;
 
 public class CountriesRepository implements ICountriesRepository {
 
+    private Context mContext;
+
+    public CountriesRepository(Context context) {
+        mContext = context;
+    }
+
     @Override
     public void getAllCountries(CollectionsCallback<Country> callback) {
 
-        List<Country> list = new ArrayList<>();
-        Country c1 = new Country();
-        c1.setName("United States");
-        c1.setCode("US");
-        c1.setFailoverHost("prox-usla.pointtoserver.com");
-        c1.setFailoverPort("10799");
-        list.add(c1);
-        callback.onSuccess(list);
+        try {
+            File channelsFile = new File(mContext.getFilesDir(), "countries.json");
+            String content = Utilities.getStringFromFile(channelsFile, "countries.json");
+            if (!TextUtils.isEmpty(content)) {
+                Gson gson = new GsonBuilder().serializeNulls().create();
+                CountriesBean response = gson.fromJson(content, CountriesBean.class);
+                callback.onSuccess(response.getCountries());
+            }
+        }catch (Exception e){
+
+        }
 
     }
 

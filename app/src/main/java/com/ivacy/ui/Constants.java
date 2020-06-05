@@ -119,5 +119,10 @@ public final class Constants {
 
     public final static String NO_THANKS_CHK = "no_thanks_chk";
 
+    public final static String COUNTRY_TYPE = "Country";
+    public final static String CHANNEL_TYPE = "Channel";
+
+    public final static String PURPOSE_STREAMING_TYPE = "Streaming";
+    public final static String PURPOSE_LOCATION_TYPE = "Location";
 
 }

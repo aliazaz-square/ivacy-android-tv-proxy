@@ -130,10 +130,14 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
     }
 
     @Override
-    public void gotoLocationTVActivity(Context context) {
+    public void gotoCountryTVActivity(Context context) {
+       Intent intent = new Intent(context, LocationTVActivity.class);
+       context.startActivity(intent);
+       ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
+    }
 
-       // Intent intent = new Intent(context, LocationTVActivity.class);
-
+    @Override
+    public void gotoChannelsTVActivity(Context context) {
         Intent intent = new Intent(context, ChannelsTVActivity.class);
         context.startActivity(intent);
         ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
