@@ -31,7 +31,6 @@ import com.ivacy.databinding.FragmentHelpBrowserBinding;
 import com.ivacy.databinding.TvActivityHelpBinding;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.supportTicket.SupportTicketActivity;
 import com.ivacy.uiTV.help.HelpTVActivity;
 
 import java.util.Collections;
@@ -50,13 +49,6 @@ public class HelpPresenter implements HelpContract.Presenter {
     String[] descriptions;
 
     TvActivityHelpBinding tvBinding;
-
-    public HelpPresenter(HelpContract.View mView, HelpActivity mActivity,  ActivityHelpBinding binding) {
-        this.mView = mView;
-        this.mActivity = mActivity;
-        this.binding = binding;
-        ivacyRepository = mActivity.ivacyRepository;
-    }
 
     public HelpPresenter(HelpContract.View mView, HelpTVActivity mActivity, TvActivityHelpBinding tvBinding) {
         this.mView = mView;
@@ -189,9 +181,9 @@ public class HelpPresenter implements HelpContract.Presenter {
 
     @Override
     public void gotoSupportTicketAct() {
-        Intent intent = new Intent(mActivity, SupportTicketActivity.class);
-        mActivity.startActivity(intent);
-        mActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
+//        Intent intent = new Intent(mActivity, SupportTicketActivity.class);
+//        mActivity.startActivity(intent);
+//        mActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
     }
 
     @Override

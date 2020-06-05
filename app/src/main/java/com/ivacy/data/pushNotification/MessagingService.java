@@ -29,9 +29,7 @@ import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.data.source.remote.RemoteDataSource;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.splash.SplashActivity;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
-import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.splash.SplashTVActivity;
 
 
@@ -187,54 +185,6 @@ public class MessagingService extends FirebaseMessagingService {
             Utilities.saveBoolean(getApplicationContext(), Constants.FORCE_UPDATE, false);
         }
 
-    }
-
-    private void updateGetAllData(){
-        ivacyRepository.getAllData( new GeneralCallback<AllJsonModel>() {
-            @Override
-            public void onSuccess(final AllJsonModel responseObject) {
-
-                new Handler().post(new Runnable() {
-                    @Override
-                    public void run() {
-                        ivacyRepository.refreshLocalDataSource(responseObject);
-                    }
-                });
-
-                if (responseObject.getBody().getExternal_link() != null) {
-                    Utilities.saveData(getApplicationContext(), Constants.SHARE_LINK, responseObject.getBody().getExternal_link().getShare_link());
-                    Utilities.saveData(getApplicationContext(), Constants.TERMS_CONDITION, responseObject.getBody().getExternal_link().getTerms_conditions());
-                    Utilities.saveData(getApplicationContext(), Constants.PRIVACY_POLICY, responseObject.getBody().getExternal_link().getPrivacy_policy());
-                    Utilities.saveData(getApplicationContext(), Constants.SUPPORT, responseObject.getBody().getExternal_link().getSupport());
-                    Utilities.saveData(getApplicationContext(), Constants.DOWNLOAD_LINK, responseObject.getBody().getExternal_link().getDownload_link());
-                    Utilities.saveData(getApplicationContext(), Constants.DOWNLOAD_IOS_LINK, responseObject.getBody().getExternal_link().getIos_download_link());
-                    Utilities.saveData(getApplicationContext(), Constants.DOWNLOAD_ANDROID_LINK, responseObject.getBody().getExternal_link().getAndroid_download_link());
-                    Utilities.saveData(getApplicationContext(), Constants.DOWNLOAD_WINDOWS_LINK, responseObject.getBody().getExternal_link().getWindows_download_link());
-                    Utilities.saveData(getApplicationContext(), Constants.DOWNLOAD_MAC_LINK, responseObject.getBody().getExternal_link().getMac_download_link());
-
-                }
-
-                if (responseObject.getBody().getProperty() != null) {
-                    Utilities.saveData(getApplicationContext(), RemoteDataSource.PRM_TIME_STAMP, responseObject.getBody().getProperty().getSTimeStamp());
-                }
-
-            }
-
-            @Override
-            public void onError(String message) {
-                updateGetAllData();
-            }
-
-            @Override
-            public void onError(int code, String message) {
-
-            }
-
-            @Override
-            public void onNetworkError(String message) {
-                updateGetAllData();
-            }
-        });
     }
 
     private void logOutUser(){

@@ -1,6 +1,5 @@
 package com.ivacy.ui.authentication.resetPassword;
 
-import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Menu;
@@ -17,7 +16,6 @@ import com.ivacy.common.Utilities;
 import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.databinding.ActivityResetPasswordBinding;
-import com.ivacy.ui.main.MainActivity;
 
 import javax.inject.Inject;
 
@@ -130,12 +128,6 @@ public class ResetPasswordActivity extends BaseActionBarActivity implements Rese
             case android.R.id.home:
                 onBackPressed();
                 return true;
-
-            case R.id.id_close:
-                Intent intent = new Intent(this, MainActivity.class);
-                startActivity(intent);
-                return true;
-
 
             default:
                 return super.onOptionsItemSelected(item);

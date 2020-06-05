@@ -32,7 +32,9 @@ public interface RemoteDataInterface {
 
     void login(String userName, String password, ProgressDialog progressDialog, @NonNull GeneralCallback<UserModel> callback);
 
-    void getAllData(@NonNull GeneralCallback<AllJsonModel> callback);
+    void getAllChannels(@NonNull GeneralCallback<AllJsonModel> callback);
+
+    void getAllCountries(@NonNull GeneralCallback<AllJsonModel> callback);
 
     void appFeedBack(int iRating, String feedback, String clientId, ProgressDialog progress, @NonNull GeneralCallback<Header> callback);
 

@@ -122,10 +122,6 @@ public class LocationTVActivity extends BaseActionBarActivity implements Locatio
 
     }
 
-    @Override
-    public void initSelectedViewForCity() {
-
-    }
 
     @Override
     public void onBackPressed() {

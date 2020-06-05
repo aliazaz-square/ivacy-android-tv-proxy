@@ -20,7 +20,6 @@ import com.ivacy.databinding.ActivityProfileBinding;
 import com.ivacy.databinding.TvActivityProfileBinding;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.pricing.PricingActivity;
 import com.ivacy.uiTV.profile.ProfileTVActivity;
 import com.ivacy.uiTV.splash.SplashTVActivity;
 
@@ -38,12 +37,6 @@ public class ProfilePresenter implements ProfileContract.Presenter {
     IvacyRepository repository;
 
 
-    public ProfilePresenter(ProfileContract.View mView, ProfileActivity mActivity, IvacyRepository repository,  ActivityProfileBinding binding) {
-        this.mView = mView;
-        this.mActivity = mActivity;
-        this.repository = repository;
-        this.binding = binding;
-    }
 
     public ProfilePresenter(ProfileContract.View mView, ProfileTVActivity mActivity, IvacyRepository repository,  TvActivityProfileBinding tvBinding) {
         this.mView = mView;
@@ -72,9 +65,9 @@ public class ProfilePresenter implements ProfileContract.Presenter {
 
     @Override
     public void upgAccountOnClick() {
-            Intent intent = new Intent(mActivity, PricingActivity.class);
-            mActivity.startActivity(intent);
-            mActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
+//            Intent intent = new Intent(mActivity, PricingActivity.class);
+//            mActivity.startActivity(intent);
+//            mActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
 
     }
 

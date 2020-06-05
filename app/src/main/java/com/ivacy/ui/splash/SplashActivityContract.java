@@ -3,8 +3,6 @@ package com.ivacy.ui.splash;
 import android.content.Context;
 
 import com.datalayermodule.models.AllJsonModel;
-import com.ivacy.databinding.ActivitySplashBinding;
-import com.ivacy.databinding.TvActivitySplashBinding;
 import com.ivacy.ui.BasePresenter;
 import com.ivacy.ui.BaseView;
 
@@ -20,17 +18,12 @@ public class SplashActivityContract {
     }
 
     public interface Presenter extends BasePresenter {
-        void launchActivityAfterSometime(SplashActivity context);
-        AllJsonModel loadJSONFromAsset(Context context);
+        AllJsonModel loadJSONFromAsset(Context context, String fileName);
         void getAllDataDBPopulate(Context context, boolean tv);
-        void getFailOversPopulate(Context context, boolean tv);
-        void getIp2Location();
-        void getDataFromLocal(Context context, boolean tv);
-        void getFailOverDataFromLocal(Context context, boolean tv);
-        void getPreviousVersionData(Context context);
+        void copyAssetFileIfExist(Context context, String fileName);
         void checkForUpdate();
         void logOutUser();
-        void manageVersionsHistoryUpdates();
+        void getPreviousVersionData(Context context);
 
         ////////////////////////////////////// TV METHODS //////////////////////////////////////
         void launchTvActivityAfterSometime();

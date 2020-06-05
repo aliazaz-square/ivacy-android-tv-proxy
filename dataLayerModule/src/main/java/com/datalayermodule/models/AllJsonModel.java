@@ -6,8 +6,7 @@ import android.os.Parcelable;
 import com.google.gson.annotations.Expose;
 import com.squareup.moshi.Json;
 
-public class AllJsonModel implements Parcelable
-{
+public class AllJsonModel implements Parcelable {
 
     @Json(name = "header")
     @Expose

@@ -20,13 +20,6 @@ public class MainActivityContract {
     }
 
     public interface Presenter extends BasePresenter {
-        void addDrawerItems(MainActivity context);
-        DrawerItemModel[] getDrawerItems();
-        void onClickDrawerItems(int version,int position, Context context);
-        void onClickDrawerItems(int position, Context context);
-        void onClickHelpMenu(Context context);
-        void onClickProfile(Context context);
-        void onClickSignInOrSignUp(Context context);
         void loadHelpContent(Context context);
 
         ///////////  TV MEHTODS ///////////////////////

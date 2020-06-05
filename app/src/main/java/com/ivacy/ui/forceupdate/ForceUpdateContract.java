@@ -17,6 +17,5 @@ public class ForceUpdateContract {
 
     public interface Presenter extends BasePresenter {
         void onClickUpdate();
-        void onClickNoThanks();
     }
 }

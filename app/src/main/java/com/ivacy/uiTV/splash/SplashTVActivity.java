@@ -34,10 +34,10 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
     @Inject
     public IvacyRepository ivacyRepository;
 
-    String MODELNAME = android.os.Build.MODEL;
+    String MODEL_NAME = android.os.Build.MODEL;
     boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
-    boolean ISFIRETVSTICK = MODELNAME.equalsIgnoreCase("AFTM");
-    boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
+    boolean IS_FIRE_TV_STICK = MODEL_NAME.equalsIgnoreCase("AFTM");
+    boolean IS_SONY = MODEL_NAME.equalsIgnoreCase("BRAVIA*");
 
     private Tracker mTracker;
 
@@ -47,9 +47,9 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_splash);
 
-        if (ISFIRETVSTICK || isAmazonDevice) {
+        if (IS_FIRE_TV_STICK || isAmazonDevice) {
             binding.llBg.setBackgroundResource(R.drawable.bg_map_1080);
-        } else if (ISSONY) {
+        } else if (IS_SONY) {
             binding.llBg.setBackgroundResource(R.drawable.bg_map_1080);
         } else {
             binding.llBg.setBackgroundResource(R.drawable.map_bg_4k);
@@ -70,12 +70,6 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
                 mPresenter.launchTvActivityAfterSometime();
             }
         }, 1);
-
-        //FirebaseMessaging.getInstance().subscribeToTopic(Constants.IVACY_FORCE_UPDATED);
-
-        FirebaseMessaging.getInstance().subscribeToTopic(Constants.IVACY_TV_DATA_UPDATED);
-
-        //FirebaseMessaging.getInstance().subscribeToTopic(Constants.IVACY_ASSET_UPDATED);
 
         startService(new Intent(getBaseContext(), AppExitCheckService.class));
 

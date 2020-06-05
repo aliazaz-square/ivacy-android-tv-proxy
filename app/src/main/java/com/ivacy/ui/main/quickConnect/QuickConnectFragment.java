@@ -16,7 +16,6 @@ import com.ivacy.common.Utilities;
 import com.ivacy.common.fragments.BaseFragment;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.databinding.FragmentQuickConnectBinding;
-import com.ivacy.ui.main.MainActivity;
 
 import com.squareup.picasso.Picasso;
 
@@ -97,15 +96,6 @@ public class QuickConnectFragment extends BaseFragment implements QuickConnectCo
 
     @Override
     public void onClickInit() {
-
-        binding.llCountryBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                MainActivity.viewPager.setCurrentItem(2);
-
-            }
-        });
 
         binding.animationView.setOnClickListener(new View.OnClickListener() {
             @Override

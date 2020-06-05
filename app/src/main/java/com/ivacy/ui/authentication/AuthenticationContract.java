@@ -13,7 +13,6 @@ public class AuthenticationContract {
     }
 
     public interface Presenter extends BasePresenter {
-        void onClickLoginNow();
         void onClickX();
         void onClickBuyNow();
     }

@@ -1,4 +1,3 @@
-
 package com.datalayermodule.models;
 
 import android.os.Parcel;
@@ -7,32 +6,34 @@ import android.os.Parcelable;
 import com.google.gson.annotations.Expose;
 import com.squareup.moshi.Json;
 
-public class Channel implements Parcelable
-{
+public class Channel implements Parcelable {
 
-    @Json(name = "id")
+    @Json(name = "name")
     @Expose
-    private Integer id;
-    @Json(name = "title")
+    private String name;
+    @Json(name = "code")
     @Expose
-    private String title;
-    @Json(name = "purpose_id")
+    private String code;
+    @Json(name = "icon")
     @Expose
-    private Integer purpose_id;
-    @Json(name = "recommend_protocol")
+    private String icon;
+    @Json(name = "site_url")
     @Expose
-    private Integer recommend_protocol;
-    @Json(name = "is_updated")
+    private String siteUrl;
+    @Json(name = "allowed_to_free")
     @Expose
-    private Integer is_updated;
-    @Json(name = "is_deleted")
+    private String allowedToFree;
+    @Json(name = "package_name")
     @Expose
-    private Integer is_deleted;
-    @Json(name = "status")
+    private String packageName;
+    @Json(name = "failover_host")
     @Expose
-    private Integer status;
+    private String failoverHost;
+    @Json(name = "failover_port")
+    @Expose
+    private String failoverPort;
+
     public final static Creator<Channel> CREATOR = new Creator<Channel>() {
-
 
         @SuppressWarnings({
             "unchecked"
@@ -49,83 +50,32 @@ public class Channel implements Parcelable
     ;
 
     protected Channel(Parcel in) {
-        this.id = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.title = ((String) in.readValue((String.class.getClassLoader())));
-        this.purpose_id = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.recommend_protocol = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.is_updated = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.is_deleted = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.status = ((Integer) in.readValue((Integer.class.getClassLoader())));
+
+        this.name = ((String) in.readValue((String.class.getClassLoader())));
+        this.code = ((String) in.readValue((String.class.getClassLoader())));
+        this.icon = ((String) in.readValue((String.class.getClassLoader())));
+        this.siteUrl = ((String) in.readValue((String.class.getClassLoader())));
+        this.allowedToFree = ((String) in.readValue((String.class.getClassLoader())));
+        this.packageName = ((String) in.readValue((String.class.getClassLoader())));
+        this.failoverHost = ((String) in.readValue((String.class.getClassLoader())));
+        this.failoverPort = ((String) in.readValue((String.class.getClassLoader())));
 
     }
 
     public Channel() {
     }
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public Integer getPurpose_id() {
-        return purpose_id;
-    }
-
-    public void setPurpose_id(Integer purpose_id) {
-        this.purpose_id = purpose_id;
-    }
-
-    public Integer getIs_updated() {
-        return is_updated;
-    }
-
-    public void setIs_updated(Integer is_updated) {
-        this.is_updated = is_updated;
-    }
-
-    public Integer getIs_deleted() {
-        return is_deleted;
-    }
-
-    public void setIs_deleted(Integer is_deleted) {
-        this.is_deleted = is_deleted;
-    }
-
-    public Integer getRecommend_protocol() {
-        return recommend_protocol;
-    }
-
-    public void setRecommend_protocol(Integer recommend_protocol) {
-        this.recommend_protocol = recommend_protocol;
-    }
-
-    public Integer getStatus() {
-        return status;
-    }
-
-    public void setStatus(Integer status) {
-        this.status = status;
-    }
 
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeValue(id);
-        dest.writeValue(title);
-        dest.writeValue(purpose_id);
-        dest.writeValue(recommend_protocol);
-        dest.writeValue(is_updated);
-        dest.writeValue(is_deleted);
-        dest.writeValue(status);
+        dest.writeValue(name);
+        dest.writeValue(code);
+        dest.writeValue(icon);
+        dest.writeValue(siteUrl);
+        dest.writeValue(allowedToFree);
+        dest.writeValue(packageName);
+        dest.writeValue(failoverHost);
+        dest.writeValue(failoverHost);
+        dest.writeValue(failoverPort);
 
     }
 
@@ -133,4 +83,67 @@ public class Channel implements Parcelable
         return  0;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getIcon() {
+        return icon;
+    }
+
+    public void setIcon(String icon) {
+        this.icon = icon;
+    }
+
+    public String getSiteUrl() {
+        return siteUrl;
+    }
+
+    public void setSiteUrl(String siteUrl) {
+        this.siteUrl = siteUrl;
+    }
+
+    public String getAllowedToFree() {
+        return allowedToFree;
+    }
+
+    public void setAllowedToFree(String allowedToFree) {
+        this.allowedToFree = allowedToFree;
+    }
+
+    public String getPackageName() {
+        return packageName;
+    }
+
+    public void setPackageName(String packageName) {
+        this.packageName = packageName;
+    }
+
+    public String getFailoverHost() {
+        return failoverHost;
+    }
+
+    public void setFailoverHost(String failoverHost) {
+        this.failoverHost = failoverHost;
+    }
+
+    public String getFailoverPort() {
+        return failoverPort;
+    }
+
+    public void setFailoverPort(String failoverPort) {
+        this.failoverPort = failoverPort;
+    }
 }

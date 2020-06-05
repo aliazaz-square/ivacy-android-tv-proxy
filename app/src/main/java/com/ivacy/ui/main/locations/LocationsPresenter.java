@@ -4,25 +4,15 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Handler;
 import android.text.TextUtils;
-import android.view.View;
 
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
-import com.ivacy.databinding.FragmentLocationsBinding;
 import com.ivacy.databinding.TvActivityLocationBinding;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.authentication.login.LoginActivity;
-import com.ivacy.ui.main.MainActivity;
-import com.ivacy.ui.main.locations.citiesListBinder.CitiesBinder;
-import com.ivacy.ui.main.locations.citiesListBinder.CitiesListModel;
 import com.ivacy.ui.main.locations.countriesListBinder.CountriesBinder;
 import com.ivacy.ui.main.locations.countriesListBinder.CountriesListModel;
-import com.ivacy.ui.main.purposes.purposesDataBinder.PurposesList;
-import com.ivacy.ui.main.quickConnect.QuickConnectPresenter;
-import com.ivacy.ui.pricing.PricingActivity;
-import com.ivacy.ui.profile.ProfileActivity;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
 
@@ -34,15 +24,10 @@ public class LocationsPresenter implements LocationsContract.Presenter {
 
     private final LocationsContract.View mView;
 
-    FragmentLocationsBinding binding;
     TvActivityLocationBinding tvBinding;
     Activity activity;
 
-    public LocationsPresenter(LocationsContract.View mView, Activity activity, FragmentLocationsBinding binding) {
-        this.mView = mView;
-        this.binding = binding;
-        this.activity = activity;
-    }
+
 
     public LocationsPresenter(LocationsContract.View mView, Activity activity, TvActivityLocationBinding tvBinding) {
         this.mView = mView;
@@ -53,114 +38,6 @@ public class LocationsPresenter implements LocationsContract.Presenter {
     @Override
     public void start() {
 
-    }
-
-    @Override
-    public void listViewInit() {
-        binding.lvCountries.setEmptyView(binding.empty);
-        CountriesBinder list = new CountriesBinder(activity, false);
-        binding.setContext(activity);
-        binding.setCountriesList(list);
-
-        binding.lvCities.setEmptyView(binding.empty);
-        CitiesBinder list1 = new CitiesBinder(activity);
-        binding.setContext(activity);
-        binding.setCitiesList(list1);
-
-        LocationsFragment.protocolChange = false;
-
-        new Handler().postDelayed(new Runnable(){
-            @Override
-            public void run() {
-                mView.initSelectedViewForCountry();
-            }
-        }, 1000);
-
-    }
-
-    @Override
-    public void citiesListItemClick(int pos) {
-
-//        if (!Utilities.getSavedBoolean(activity, Constants.LOGIN_CHK)) {
-//            Intent intent = new Intent(activity, LoginActivity.class);
-//            activity.startActivity(intent);
-//            ((Activity)activity).overridePendingTransition(R.anim.enter, R.anim.exit);
-//            return;
-//        }
-//
-//        if (ConnectionProfile.getConnectingProfile().getiIsPremium() < 1) {
-//            Intent intent = new Intent(activity, PricingActivity.class);
-//            activity.startActivity(intent);
-//            ((Activity)activity).overridePendingTransition(R.anim.enter, R.anim.exit);
-//            return;
-//        }
-//
-//        CitiesListModel cities = (CitiesListModel)binding.lvCities.getItemAtPosition(pos);
-//
-//        if(TextUtils.isEmpty(cities.getCity_id())){
-//            ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
-//        }else{
-//            ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(false);
-//            ConnectionProfile.getConnectingProfile().setCountry_id(Integer.valueOf(cities.getCountry_id()));
-//            ConnectionProfile.getConnectingProfile().setCountryName(cities.getCountryName());
-//            ConnectionProfile.getConnectingProfile().setCountryIcon(Integer.valueOf(cities.getCountryIcon()));
-//
-//            ConnectionProfile.getConnectingProfile().setCity_id(Integer.valueOf(cities.getCity_id()));
-//            ConnectionProfile.getConnectingProfile().setCityName(cities.getCityName());
-//        }
-//
-//        MainActivity.viewPager.setCurrentItem(1);
-//        QuickConnectPresenter.updateBottomView(activity, true);
-    }
-
-    @Override
-    public void countriesListItemClick(int pos) {
-
-//        if (!Utilities.getSavedBoolean(activity, Constants.LOGIN_CHK)) {
-//            Intent intent = new Intent(activity, LoginActivity.class);
-//            activity.startActivity(intent);
-//            ((Activity)activity).overridePendingTransition(R.anim.enter, R.anim.exit);
-//            return;
-//        }
-//
-//        if (ConnectionProfile.getConnectingProfile().getiIsPremium() < 1) {
-//            Intent intent = new Intent(activity, PricingActivity.class);
-//            activity.startActivity(intent);
-//            ((Activity)activity).overridePendingTransition(R.anim.enter, R.anim.exit);
-//            return;
-//        }
-//
-//        CountriesListModel country = (CountriesListModel)binding.lvCountries.getItemAtPosition(pos);
-//        if(TextUtils.isEmpty(country.getCountry_id())){
-//            ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
-//        }else{
-//            ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(false);
-//            ConnectionProfile.getConnectingProfile().setCountry_id(Integer.valueOf(country.getCountry_id()));
-//            ConnectionProfile.getConnectingProfile().setCountryName(country.getCountryName());
-//            ConnectionProfile.getConnectingProfile().setCountryIcon(Integer.valueOf(country.getCountryIcon()));
-//            ConnectionProfile.getConnectingProfile().setCity_id(0);
-//            ConnectionProfile.getConnectingProfile().setCityName("");
-//
-//        }
-//
-//        MainActivity.viewPager.setCurrentItem(1);
-//        QuickConnectPresenter.updateBottomView(activity, true);
-    }
-
-    @Override
-    public void citiesOnClick() {
-        binding.lvCountries.setVisibility(View.GONE);
-        binding.lvCities.setVisibility(View.VISIBLE);
-        binding.etSearch.setText("");
-        mView.initSelectedViewForCity();
-    }
-
-    @Override
-    public void countriesOnClick() {
-        binding.lvCountries.setVisibility(View.VISIBLE);
-        binding.lvCities.setVisibility(View.GONE);
-        binding.etSearch.setText("");
-        mView.initSelectedViewForCountry();
     }
 
     /////////////////////// TV METHODS //////////////////////////////

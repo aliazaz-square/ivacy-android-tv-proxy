@@ -69,7 +69,7 @@ public class ForceUpdateActivity extends BaseActionBarActivity implements ForceU
         binding.noThanks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                mPresenter.onClickNoThanks();
+                //mPresenter.onClickNoThanks();
             }
         });
     }

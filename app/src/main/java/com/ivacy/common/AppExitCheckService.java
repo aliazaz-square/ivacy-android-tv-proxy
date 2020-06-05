@@ -5,9 +5,6 @@ import android.content.Intent;
 import android.os.IBinder;
 import android.util.Log;
 
-import com.ivacy.ui.Constants;
-import com.ivacy.ui.splash.SplashActivity;
-
 /**
  * Created by munib on 10/14/17.
  */

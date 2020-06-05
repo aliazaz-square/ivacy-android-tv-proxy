@@ -57,9 +57,6 @@ import com.ivacy.databinding.FragmentQuickConnectBinding;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.authentication.AuthenticationActivity;
-import com.ivacy.ui.main.MainActivity;
-import com.ivacy.ui.pricing.PricingActivity;
-import com.ivacy.ui.splash.SplashActivity;
 
 
 import org.json.JSONException;
@@ -519,10 +516,6 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
                             disconnectButton();
                         }
                     }
-                } else {
-                    Intent intent = new Intent(activity, PricingActivity.class);
-                    activity.startActivity(intent);
-                    activity.overridePendingTransition(R.anim.enter, R.anim.exit);
                 }
             } else {
                 Intent intent = new Intent(activity, AuthenticationActivity.class);
@@ -649,14 +642,6 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
                     try {
                             vpnPropertiesBuilder = new VPNProperties.Builder(responseObject.getPsk());
 
-                        if (ConnectionProfile.getConnectingProfile().isSplitTunnelingEnabled()) {
-                            if (MainActivity.selectedApps.size() > 0) {
-                                String[] packagesArray = new String[MainActivity.selectedApps.size()];
-                                packagesArray = MainActivity.selectedApps.toArray(packagesArray);
-
-                                vpnPropertiesBuilder.withSplitTunneling(packagesArray);
-                            }
-                        }
 
                         if (ConnectionProfile.getConnectingProfile().isMultiPortEnabled()) {
                             if (ConnectionProfile.getConnectingProfile().isAutomaticPortEnabled()) {
@@ -1030,9 +1015,6 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
                 }
             }
 
-            if (Utilities.getSavedBoolean(activity, Constants.LOG_OUT_USER_FROM_APP)) {
-                logOutUser();
-            }
 
         } catch (Exception e) {
 
@@ -1128,10 +1110,10 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
 
                                             }
 
-                                            Intent acc = new Intent(activity, SplashActivity.class);
-                                            activity.startActivity(acc);
-                                            activity.overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit);
-                                            activity.finish();
+//                                            Intent acc = new Intent(activity, SplashActivity.class);
+//                                            activity.startActivity(acc);
+//                                            activity.overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit);
+//                                            activity.finish();
                                         }
                                     }
 
@@ -1446,45 +1428,6 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
         }, 20);
     }
 
-    @Override
-    public void logOutUser() {
-        Utilities.saveBoolean(activity
-                , Constants.LOG_OUT_USER_FROM_APP
-                , false);
-
-        Utilities.saveBoolean(activity
-                , Constants.LOGIN_CHK
-                , false);
-
-        try {
-            SharedPreferences sp = activity.getSharedPreferences(activity.getPackageName(),
-                    Context.MODE_PRIVATE);
-            sp.edit().remove(Constants.CLIENT_ID).apply();
-
-            ConnectionProfile.getConnectingProfile().setEmail("");
-            ConnectionProfile.getConnectingProfile().setClientId("");
-            ConnectionProfile.getConnectingProfile().setUuid("");
-            ConnectionProfile.getConnectingProfile().setUsername("");
-            ConnectionProfile.getConnectingProfile().setFirstname("");
-            ConnectionProfile.getConnectingProfile().setLastname("");
-            ConnectionProfile.getConnectingProfile().setPlan("");
-            ConnectionProfile.getConnectingProfile().setExpiry("");
-            ConnectionProfile.getConnectingProfile().setiIsPremium(-1);
-            ConnectionProfile.getConnectingProfile().setsVPNUserName("");
-            ConnectionProfile.getConnectingProfile().setsVPNPassword("");
-            ConnectionProfile.getConnectingProfile().setsSKU("");
-            ConnectionProfile.getConnectingProfile().setsGUID("");
-
-        } catch (Exception e) {
-            com.ivacy.common.logger.Log.e("exception", e.toString());
-        }
-
-        Intent login = new Intent(activity, SplashActivity.class);
-        login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        activity.startActivity(login);
-
-    }
-
     private void connectedButtonAnimation() {
         try {
             if (vpnStatus == QuickConnectFragment.ConnectionButtonState.CONNECTED) {
@@ -1615,14 +1558,7 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
                 } catch (AtomValidationException e) {
                     e.printStackTrace();
                 }
-                if (ConnectionProfile.getConnectingProfile().isSplitTunnelingEnabled()) {
-                    if (MainActivity.selectedApps.size() > 0) {
-                        String[] packagesArray = new String[MainActivity.selectedApps.size()];
-                        packagesArray = MainActivity.selectedApps.toArray(packagesArray);
 
-                        vpnPropertiesBuilder.withSplitTunneling(packagesArray);
-                    }
-                }
 
                 if (multiPortSupport) {
                     vpnPropertiesBuilder.withAutomaticPort();
@@ -1694,15 +1630,6 @@ public class QuickConnectPresenter implements QuickConnectContract.Presenter, VP
                 } catch (AtomValidationException e) {
                     e.printStackTrace();
                 }
-                if (ConnectionProfile.getConnectingProfile().isSplitTunnelingEnabled()) {
-                    if (MainActivity.selectedApps.size() > 0) {
-                        String[] packagesArray = new String[MainActivity.selectedApps.size()];
-                        packagesArray = MainActivity.selectedApps.toArray(packagesArray);
-
-                        vpnPropertiesBuilder.withSplitTunneling(packagesArray);
-                    }
-                }
-
                 if (multiPortSupport) {
                     vpnPropertiesBuilder.withAutomaticPort();
                 }

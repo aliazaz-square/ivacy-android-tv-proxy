@@ -15,7 +15,6 @@ import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.main.MainActivity;
 
 import javax.inject.Inject;
 

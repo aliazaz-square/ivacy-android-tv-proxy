@@ -7,15 +7,8 @@ import android.net.Uri;
 
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
-import com.ivacy.common.mixpanel.MixPanelHelper;
-import com.ivacy.databinding.ActivityAboutIvacyBinding;
 import com.ivacy.databinding.ActivityForceUpdateBinding;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.aboutIvacy.AboutIvacyActivity;
-import com.ivacy.ui.aboutIvacy.AboutIvacyContract;
-import com.ivacy.ui.splash.SplashActivity;
-
-import org.json.JSONException;
 
 /**
  * Created by munib on 10/14/17.
@@ -59,13 +52,6 @@ public class ForceUpdatePresenter implements ForceUpdateContract.Presenter {
 //        }
     }
 
-    @Override
-    public void onClickNoThanks() {
-        Utilities.saveBoolean(mActivity, Constants.NO_THANKS_CHK, true);
-        Intent login = new Intent(mActivity, SplashActivity.class);
-        login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        mActivity.startActivity(login);
-    }
 
 
     public String getCurrentVersion(){

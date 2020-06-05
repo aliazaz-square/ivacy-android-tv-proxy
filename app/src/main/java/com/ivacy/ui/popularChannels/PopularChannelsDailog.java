@@ -19,9 +19,6 @@ import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.databinding.DailogPopularChannelsBinding;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.ItemsBinder;
-import com.ivacy.ui.popularChannels.popularChannelsListBinder.PopularChannelsAdapter;
-import com.ivacy.ui.popularChannels.popularChannelsListBinder.PopularChannelsModel;
 
 /**
  * Created by asad on 9/8/17.

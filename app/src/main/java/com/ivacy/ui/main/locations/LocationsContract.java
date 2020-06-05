@@ -14,15 +14,9 @@ public class LocationsContract {
     public interface View extends BaseView<QuickConnectContract.Presenter> {
         void onClickInit();
         void initSelectedViewForCountry();
-        void initSelectedViewForCity();
     }
 
     public interface Presenter extends BasePresenter {
-        void listViewInit();
-        void citiesListItemClick(int pos);
-        void countriesListItemClick(int pos);
-        void citiesOnClick();
-        void countriesOnClick();
 
         /////////////////////// TV METHODS //////////////////////////////
         void listViewTVInit();

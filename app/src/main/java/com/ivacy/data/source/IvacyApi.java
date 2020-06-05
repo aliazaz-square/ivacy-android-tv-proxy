@@ -25,9 +25,14 @@ import retrofit2.http.Url;
  */
 
 public interface IvacyApi {
+
     @FormUrlEncoded
     @POST
-    Call<AllJsonModel> getAllData(@Url String url, @FieldMap Map<String, String> params);
+    Call<AllJsonModel> getAllChannels(@Url String url, @FieldMap Map<String, String> params);
+
+    @FormUrlEncoded
+    @POST
+    Call<AllJsonModel> getAllCountries(@Url String url, @FieldMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST

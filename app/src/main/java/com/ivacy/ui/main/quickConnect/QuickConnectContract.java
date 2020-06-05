@@ -32,6 +32,5 @@ public class QuickConnectContract {
         void getSmartConnectServers();
         void showLocalLocation();
         void showConnectedLocation();
-        void logOutUser();
     }
 }

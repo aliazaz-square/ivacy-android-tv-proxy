@@ -7,8 +7,7 @@ import android.os.Parcelable;
 import com.google.gson.annotations.Expose;
 import com.squareup.moshi.Json;
 
-public class Country implements Parcelable
-{
+public class Country implements Parcelable {
 
     @Json(name = "id")
     @Expose

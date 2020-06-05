@@ -2,9 +2,11 @@ package com.ivacy.ui.popularChannels.popularChannelsListBinder;
 
 import android.content.Context;
 
+import com.datalayermodule.db.callbacks.CollectionsCallback;
 import com.datalayermodule.db.callbacks.RealmResultCallback;
 import com.datalayermodule.db.dbModels.channels.ChannelsRepository;
 import com.datalayermodule.db.dbModels.channels.ChannelsTable;
+import com.datalayermodule.models.Channel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,8 +18,8 @@ import io.realm.RealmResults;
  */
 
 public class PopularChannelsBinder {
-    public List<PopularChannelsModel> channels;
-    List<PopularChannelsModel> channelsList = new ArrayList<>();
+    public List<Channel> channels;
+    List<Channel> channelsList = new ArrayList<>();
     Context context;
 
     public PopularChannelsBinder(Context context) {
@@ -29,20 +31,13 @@ public class PopularChannelsBinder {
 
     private void listInit(){
 
-        ChannelsRepository channelsRepository = new ChannelsRepository();
-        channelsRepository.getAllChannels(new RealmResultCallback<ChannelsTable>() {
+        ChannelsRepository channelsRepository = new ChannelsRepository(context);
+        channelsRepository.getChannels(new CollectionsCallback<Channel>() {
             @Override
-            public void onSuccess(RealmResults<ChannelsTable> list) {
+            public void onSuccess(List<Channel> list) {
 
                 if(list != null){
-                    for(int i=0; i<list.size(); i++){
-                        PopularChannelsModel channel = new PopularChannelsModel();
-
-                        channel.setChannelName(list.get(i).getTitle());
-                        channel.setChannelId(list.get(i).getId());
-
-                        channelsList.add(channel);
-                    }
+                    channelsList =  list;
                 }
 
             }

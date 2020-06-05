@@ -31,13 +31,6 @@ public class FeedbackPresenter implements FeedbackContract.Presenter {
 
     public static int rating = 4;
 
-    public FeedbackPresenter(FeedbackContract.View mView, FeedbackActivity mActivity, IvacyRepository repository,  ActivityFeedbackBinding binding) {
-        this.mView = mView;
-        this.mActivity = mActivity;
-        this.repository = repository;
-        this.binding = binding;
-    }
-
     public FeedbackPresenter(FeedbackContract.View mView, FeedbackTVActivity mActivity, IvacyRepository repository, TvActivityFeedbackBinding tvBinding) {
         this.mView = mView;
         this.mActivity = mActivity;

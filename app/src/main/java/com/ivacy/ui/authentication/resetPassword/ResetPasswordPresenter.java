@@ -10,11 +10,7 @@ import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.databinding.ActivityResetPasswordBinding;
 import com.ivacy.databinding.TvActivityResetPasswordBinding;
-import com.ivacy.ui.Constants;
-import com.ivacy.ui.main.MainActivity;
 import com.ivacy.uiTV.authentication.resetpassword.ResetPasswordTVActivity;
-import com.nispok.snackbar.Snackbar;
-import com.nispok.snackbar.listeners.ActionClickListener;
 
 /**
  * Created by asad on 9/11/17.

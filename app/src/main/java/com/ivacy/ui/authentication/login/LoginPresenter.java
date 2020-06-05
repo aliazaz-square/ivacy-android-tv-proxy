@@ -37,22 +37,15 @@ import com.ivacy.databinding.TvActivityLoginBinding;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.authentication.resetPassword.ResetPasswordActivity;
-import com.ivacy.ui.authentication.signUp.SignUpActivity;
-import com.ivacy.ui.main.MainActivity;
 import com.ivacy.uiTV.authentication.resetpassword.ResetPasswordTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
-import com.ivacy.ui.pricing.PricingActivity;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 
 import org.json.JSONException;
-
-import java.io.File;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-import io.fabric.sdk.android.Fabric;
 import jp.wasabeef.blurry.Blurry;
-import timber.log.Timber;
 
 import static com.ivacy.data.source.remote.RemoteDataSource.getDateTime;
 
@@ -63,7 +56,6 @@ import static com.ivacy.data.source.remote.RemoteDataSource.getDateTime;
 public class LoginPresenter implements LoginContract.Presenter {
 
     private final LoginContract.View mView;
-    LoginActivity mActivity;
     LoginTVActivity mTvActivity;
     ActivityLoginBinding binding;
     IvacyRepository ivacyRepository;
@@ -82,13 +74,6 @@ public class LoginPresenter implements LoginContract.Presenter {
 
     private boolean successfulLogin = false;
 
-    public LoginPresenter(LoginContract.View mView, LoginActivity mActivity, IvacyRepository ivacyRepository, ActivityLoginBinding binding) {
-        this.mView = mView;
-        this.mActivity = mActivity;
-        this.ivacyRepository = ivacyRepository;
-        this.binding = binding;
-    }
-
     public LoginPresenter(LoginContract.View mView, LoginTVActivity mTvActivity, IvacyRepository ivacyRepository, TvActivityLoginBinding tvBinding) {
         this.mView = mView;
         this.mTvActivity = mTvActivity;
@@ -99,144 +84,6 @@ public class LoginPresenter implements LoginContract.Presenter {
     @Override
     public void start() {
 
-    }
-
-    @Override
-    public void onClickSignIn() {
-        mView.resetEdittextBottomView();
-
-        Utilities.hideKeyboard(mActivity);
-
-        final String email = mView.getUsername();
-        final String password = mView.getPassword();
-
-        if (email.trim().length() > 0 &&
-                password.trim().length() > 0) {
-
-            mView.removeErrors();
-
-            if (!Utilities.connection(mActivity) || !Utilities.isNetworkConnected()) {
-                Utilities.toast(mActivity, mActivity.getString(R.string.connect_internet_message));
-                return;
-            }else {
-                if (mActivity.progressDailog != null && !mActivity.isFinishing()) {
-                    mActivity.progressDailog.show();
-                }
-            }
-
-            ivacyRepository.login(email, password, mActivity.progressDailog, new GeneralCallback<UserModel>() {
-                @Override
-                public void onSuccess(final UserModel userResponseObject) {
-
-                    Utilities.saveData(mActivity
-                            , Constants.EMAIL_ID
-                            , email);
-
-                    Utilities.saveData(mActivity
-                            , Constants.PASSWORD
-                            , password);
-
-                    if(userResponseObject!=null) {
-                        Utilities.saveData(mActivity
-                                , Constants.CLIENT_ID
-                                , userResponseObject.getClientId());
-
-                        Utilities.saveData(mActivity
-                                , Constants.LOGIN_RESPONSE
-                                , Utilities.getJSON(userResponseObject));
-
-                        ConnectionProfile.getConnectingProfile().setEmail(userResponseObject.getEmail());
-                        ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
-                        ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
-                        ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstname());
-                        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastname());
-                        ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
-                        ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getiIsPremium());
-                        ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
-                        ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
-                        ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());
-                        ConnectionProfile.getConnectingProfile().setsGUID(userResponseObject.getsGUID());
-
-                        registerUserDevice(userResponseObject.getClientId(), mActivity.getApplicationContext());
-
-                    }
-                    Utilities.saveBoolean(mActivity
-                            , Constants.LOGIN_CHK
-                            , true);
-
-
-                    MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
-
-                    try {
-                        MixPanelHelper.trackLoginEvent(qrCode, false);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-
-                    if (mActivity.progressDailog != null) {
-                        if (mActivity.progressDailog.isShowing()) {
-                            mActivity.progressDailog.dismiss();
-                        }
-                    }
-
-
-                    Intent intent = new Intent(mActivity, MainActivity.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    mActivity.startActivity(intent);
-                    mActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
-                    MainActivity.updateDrawerHeader(mActivity);
-
-                }
-
-                @Override
-                public void onError(String message) {
-                    if (mActivity.progressDailog.isShowing()) {
-                        mActivity.progressDailog.dismiss();
-                    }
-                    mView.showLoginError(message);
-                    MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
-
-                    try {
-                        MixPanelHelper.trackLoginFailedEvent(message, email, qrCode, false);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                }
-
-                @Override
-                public void onError(int code, String message) {
-
-                }
-
-                @Override
-                public void onNetworkError(String message) {
-                    if (mActivity.progressDailog.isShowing()) {
-                        mActivity.progressDailog.dismiss();
-                    }
-                    mView.showNetworkError(mActivity.getString(R.string.connect_internet_message));
-                    MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
-
-                    try {
-                        MixPanelHelper.trackLoginFailedEvent(message, email, qrCode, false);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                }
-            });
-
-        } else {
-            if (email.trim().length() <= 0) {
-                mView.showUsernameError(R.string.field_required);
-            }
-
-            if (password.trim().length() <= 0) {
-                mView.showPasswordError(R.string.field_required);
-            } else if (password.trim().length() < 8) {
-                mView.showPasswordError(R.string.password_error);
-            }
-        }
     }
 
     private void registerUserDevice(final String ClientId, final Context context) {
@@ -262,22 +109,6 @@ public class LoginPresenter implements LoginContract.Presenter {
             }
         });
     }
-
-    @Override
-    public void onClickForgotPass() {
-        Intent intent = new Intent(mActivity, ResetPasswordActivity.class);
-        mActivity.startActivity(intent);
-        mActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
-    }
-
-    @Override
-    public void onClickBuyNow() {
-        Intent intent = new Intent(mActivity, PricingActivity.class);
-        mActivity.startActivity(intent);
-        mActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
-    }
-
-
 
     ////////////////////////////////////// TV METHODS //////////////////////////////////////
 

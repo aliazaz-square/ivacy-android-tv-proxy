@@ -22,7 +22,6 @@ import com.ivacy.databinding.TvActivityHelpBinding;
 import com.ivacy.ui.feedback.FeedbackContract;
 import com.ivacy.ui.help.HelpContract;
 import com.ivacy.ui.help.HelpPresenter;
-import com.ivacy.ui.main.MainActivity;
 
 import javax.inject.Inject;
 

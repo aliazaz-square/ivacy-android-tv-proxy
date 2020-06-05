@@ -160,11 +160,6 @@ public class LoginTVActivity extends BaseActionBarActivity implements LoginContr
     }
 
     @Override
-    public void resetEdittextBottomView() {
-
-    }
-
-    @Override
     public void removeErrors() {
         binding.etUsername.setError(null);
         binding.etPassword.setError(null);

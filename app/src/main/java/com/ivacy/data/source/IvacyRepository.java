@@ -48,19 +48,9 @@ public class IvacyRepository implements RemoteDataInterface {
         this.mLocalDataSource = mLocalDataSource;
     }
 
-    public void refreshLocalDataSource(AllJsonModel responseObject) {
-        //TODO parse data and INSERT into database
+    public void refreshLocalDataSource(String fileName, AllJsonModel responseObject) {
         try {
-            mLocalDataSource.saveAllData(responseObject);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void refreshFailOverLocalDataSource(FailoverModel failoverModel) {
-        //TODO parse data and INSERT into database
-        try {
-            mLocalDataSource.saveAllFailovers(failoverModel);
+            mLocalDataSource.saveJson(fileName,responseObject);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -77,8 +67,13 @@ public class IvacyRepository implements RemoteDataInterface {
     }
 
     @Override
-    public void getAllData(@NonNull GeneralCallback<AllJsonModel> callback) {
-        mRemoteDataSource.getAllData(callback);
+    public void getAllChannels(@NonNull GeneralCallback<AllJsonModel> callback) {
+        mRemoteDataSource.getAllChannels(callback);
+    }
+
+    @Override
+    public void getAllCountries(@NonNull GeneralCallback<AllJsonModel> callback) {
+        mRemoteDataSource.getAllCountries(callback);
     }
 
     @Override

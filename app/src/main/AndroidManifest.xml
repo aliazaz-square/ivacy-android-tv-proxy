@@ -52,52 +52,11 @@
         android:theme="@style/AppTheme"
         tools:replace="allowBackup">
         <activity
-            android:name=".ui.splash.SplashActivity"
-            android:screenOrientation="portrait">
-
-        </activity>
-        <activity
-            android:name=".ui.main.MainActivity"
-            android:theme="@style/AppThemeSecond"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize|stateHidden" />
-        <activity
-            android:name=".ui.splitTunneling.SplitTunnelingActivity"
-            android:theme="@style/AppThemeSplitTunneling"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.multiPort.MultiPortActivity"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize|stateHidden" />
-        <activity
             android:name=".ui.language.LanguageActivity"
             android:screenOrientation="portrait" />
         <activity
             android:name=".ui.aboutIvacy.AboutIvacyActivity"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.feedback.FeedbackActivity"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-        <activity android:name=".ui.help.HelpActivity" />
-        <activity
-            android:name=".ui.supportTicket.SupportTicketActivity"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="stateHidden" />
-        <activity
-            android:name=".ui.profile.ProfileActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.purposeDetails.PurposeDetailsActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.popularChannels.PopularChannelsActivity"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name=".ui.authentication.login.LoginActivity"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
             android:name=".ui.authentication.AuthenticationActivity"
             android:screenOrientation="portrait" />
@@ -105,15 +64,6 @@
             android:name=".ui.authentication.resetPassword.ResetPasswordActivity"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize|stateHidden" />
-        <activity
-            android:name=".ui.authentication.signUp.SignUpActivity"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize|stateHidden" />
-        <activity
-            android:name=".ui.pricing.PricingActivity"
-            android:screenOrientation="portrait">
-
-        </activity>
 
         <activity
             android:name=".ui.forceupdate.ForceUpdateActivity"
@@ -256,6 +206,7 @@
             android:screenOrientation="landscape">
 
         </activity>
+        <activity android:name=".uiTV.channels.ChannelsTVActivity" />
 
     </application>
 

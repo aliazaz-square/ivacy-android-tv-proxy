@@ -49,7 +49,4 @@ public class CountriesListModel {
         }
         return result;
     }
-
-
-
 }

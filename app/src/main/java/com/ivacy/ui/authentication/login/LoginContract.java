@@ -16,7 +16,6 @@ public class LoginContract {
         String getPassword();
         void showUsernameError(int resId);
         void showPasswordError(int resId);
-        void resetEdittextBottomView();
         void removeErrors();
         void showLoginError(String message);
         void showNetworkError(String message);
@@ -26,12 +25,6 @@ public class LoginContract {
     }
 
     public interface Presenter extends BasePresenter {
-        void onClickSignIn();
-        void onClickForgotPass();
-        void onClickBuyNow();
-
-        ////////////////////////////////////// TV METHODS //////////////////////////////////////
-
         void onClickTvSignIn();
         void onClickTvForgotPass();
         void generateQRCode();

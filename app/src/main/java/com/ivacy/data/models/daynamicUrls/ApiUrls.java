@@ -35,7 +35,10 @@ public class ApiUrls {
             insertEmailForVerification =   "insertEmailForVerification",
             getVerificationStatus =   "getVerificationStatus",
             verify_email =   "verifyEmail",
-            getQRCodeVerificationStatus =   "getQRCodeVerificationStatus";
+            getQRCodeVerificationStatus =   "getQRCodeVerificationStatus",
+            home_getAllChannels =  "proxy/v1/channels",
+            home_getAllCountries =  "proxy/v1/countries";
+
 
     private static ApiUrls instance;
 
@@ -67,200 +70,87 @@ public class ApiUrls {
         return base_url;
     }
 
-    public void setBase_url(String base_url) {
-        this.base_url = base_url;
-    }
-
     public String getUser_registerDevice() {
         return user_registerDevice;
-    }
-
-    public void setUser_registerDevice(String user_registerDevice) {
-        this.user_registerDevice = user_registerDevice;
     }
 
     public String getUser_login() {
         return user_login;
     }
 
-    public void setUser_login(String user_login) {
-        this.user_login = user_login;
-    }
-
     public String getUser_signup() {
         return user_signup;
-    }
-
-    public void setUser_signup(String user_signup) {
-        this.user_signup = user_signup;
     }
 
     public String getUser_getProfile() {
         return user_getProfile;
     }
 
-    public void setUser_getProfile(String user_getProfile) {
-        this.user_getProfile = user_getProfile;
-    }
-
     public String getUser_verifyGUID() {
         return user_verifyGUID;
-    }
-
-    public void setUser_verifyGUID(String user_verifyGUID) {
-        this.user_verifyGUID = user_verifyGUID;
     }
 
     public String getProduct_getProductPlans() {
         return product_getProductPlans;
     }
 
-    public void setProduct_getProductPlans(String product_getProductPlans) {
-        this.product_getProductPlans = product_getProductPlans;
-    }
-
-    public String getPayment_addPayment() {
+    public String getAddPayment() {
         return payment_addPayment;
     }
 
-    public void setPayment_addPayment(String payment_addPayment) {
-        this.payment_addPayment = payment_addPayment;
-    }
-
-    public String getPassword_forgotPassword() {
+    public String getForgotPassword() {
         return password_forgotPassword;
     }
 
-    public void setPassword_forgotPassword(String password_forgotPassword) {
-        this.password_forgotPassword = password_forgotPassword;
-    }
-
-    public String getNotification_getJson() {
-        return notification_getJson;
-    }
-
-    public void setNotification_getJson(String notification_getJson) {
-        this.notification_getJson = notification_getJson;
-    }
-
-    public String getNotification_checkForUpdate() {
+    public String getNotificationCheckForUpdate() {
         return notification_checkForUpdate;
     }
 
-    public void setNotification_checkForUpdate(String notification_checkForUpdate) {
-        this.notification_checkForUpdate = notification_checkForUpdate;
-    }
-
-    public String getHome_getAllData() {
+    public String getAllData() {
         return home_getAllData;
     }
 
-    public void setHome_getAllData(String home_getAllData) {
-        this.home_getAllData = home_getAllData;
-    }
-
-    public String getHome_createTicketInZendesk() {
+    public String getCreateTicketInZendesk() {
         return home_createTicketInZendesk;
     }
 
-    public void setHome_createTicketInZendesk(String home_createTicketInZendesk) {
-        this.home_createTicketInZendesk = home_createTicketInZendesk;
-    }
-
-    public String getHome_generatePsk() {
+    public String getGeneratePsk() {
         return home_generatePsk;
     }
 
-    public void setHome_generatePsk(String home_generatePsk) {
-        this.home_generatePsk = home_generatePsk;
-    }
-
-    public String getHome_getHelpContent() {
+    public String getHelpContent() {
         return home_getHelpContent;
     }
 
-    public void setHome_getHelpContent(String home_getHelpContent) {
-        this.home_getHelpContent = home_getHelpContent;
-    }
-
-    public String getFeedback_requestChannel() {
+    public String getFeedbackRequestChannel() {
         return feedback_requestChannel;
     }
 
-    public void setFeedback_requestChannel(String feedback_requestChannel) {
-        this.feedback_requestChannel = feedback_requestChannel;
-    }
-
-    public String getFeedback_appFeedback() {
+    public String getAppFeedback() {
         return feedback_appFeedback;
     }
 
-    public void setFeedback_appFeedback(String feedback_appFeedback) {
-        this.feedback_appFeedback = feedback_appFeedback;
-    }
-
-    public String getHome_smartConnect() {
+    public String getSmartConnect() {
         return home_smartConnect;
     }
 
-    public void setHome_smartConnect(String home_smartConnect) {
-        this.home_smartConnect = home_smartConnect;
-    }
-
-    public String getGet_failover() {
+    public String getFailover() {
         return get_failover;
     }
 
-    public void setGet_failover(String get_failover) {
-        this.get_failover = get_failover;
-    }
-
-
-    public String getCapture_qrcode() {
+    public String getCaptureQrCode() {
         return capture_qrcode;
-    }
-
-    public void setCapture_qrcode(String capture_qrcode) {
-        this.capture_qrcode = capture_qrcode;
-    }
-
-    public String getVerify_qrcode() {
-        return verify_qrcode;
-    }
-
-    public void setVerify_qrcode(String verify_qrcode) {
-        this.verify_qrcode = verify_qrcode;
-    }
-
-    public String getInsertEmailForVerification() {
-        return insertEmailForVerification;
-    }
-
-    public void setInsertEmailForVerification(String insertEmailForVerification) {
-        this.insertEmailForVerification = insertEmailForVerification;
-    }
-
-    public String getGetVerificationStatus() {
-        return getVerificationStatus;
-    }
-
-    public void setGetVerificationStatus(String getVerificationStatus) {
-        this.getVerificationStatus = getVerificationStatus;
-    }
-
-    public String getVerify_email() {
-        return verify_email;
-    }
-
-    public void setVerify_email(String verify_email) {
-        this.verify_email = verify_email;
     }
 
     public String getGetQRCodeVerificationStatus() {
         return getQRCodeVerificationStatus;
     }
 
-    public void setGetQRCodeVerificationStatus(String getQRCodeVerificationStatus) {
-        this.getQRCodeVerificationStatus = getQRCodeVerificationStatus;
+    public String getAllChannels() {
+        return home_getAllChannels;
+    }
+
+    public String getAllCountries() {
+        return home_getAllCountries;
     }
 }

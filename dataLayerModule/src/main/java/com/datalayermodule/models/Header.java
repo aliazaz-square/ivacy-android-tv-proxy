@@ -16,6 +16,10 @@ public class Header implements Parcelable
     @Json(name = "message")
     @Expose
     private String message;
+    @Json(name = "response_code")
+    @Expose
+    private Integer responseCode;
+
     public final static Creator<Header> CREATOR = new Creator<Header>() {
 
 
@@ -36,6 +40,8 @@ public class Header implements Parcelable
     protected Header(Parcel in) {
         this.code = ((Integer) in.readValue((Integer.class.getClassLoader())));
         this.message = ((String) in.readValue((String.class.getClassLoader())));
+        this.responseCode = ((Integer) in.readValue((Integer.class.getClassLoader())));
+
     }
 
     public Header() {
@@ -57,9 +63,18 @@ public class Header implements Parcelable
         this.message = message;
     }
 
+    public Integer getResponseCode() {
+        return responseCode;
+    }
+
+    public void setResponseCode(Integer responseCode) {
+        this.responseCode = responseCode;
+    }
+
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeValue(code);
         dest.writeValue(message);
+        dest.writeValue(responseCode);
     }
 
     public int describeContents() {

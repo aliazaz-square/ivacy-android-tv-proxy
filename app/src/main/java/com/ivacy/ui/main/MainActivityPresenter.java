@@ -25,18 +25,6 @@ import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.databinding.ActivityMainBinding;
 import com.ivacy.databinding.TvActivityMainBinding;
-import com.ivacy.ui.ConnectionProfile;
-import com.ivacy.ui.Constants;
-import com.ivacy.ui.aboutIvacy.AboutIvacyActivity;
-import com.ivacy.ui.authentication.AuthenticationActivity;
-import com.ivacy.ui.authentication.login.LoginActivity;
-import com.ivacy.ui.feedback.FeedbackActivity;
-import com.ivacy.ui.help.HelpActivity;
-import com.ivacy.ui.language.LanguageActivity;
-import com.ivacy.ui.multiPort.MultiPortActivity;
-import com.ivacy.ui.profile.ProfileActivity;
-import com.ivacy.ui.splash.SplashActivity;
-import com.ivacy.ui.splitTunneling.SplitTunnelingActivity;
 import com.ivacy.uiTV.aboutivacy.AboutIvacyTVActivity;
 import com.ivacy.uiTV.feedback.FeedbackTVActivity;
 import com.ivacy.uiTV.help.HelpTVActivity;
@@ -45,8 +33,6 @@ import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.profile.ProfileTVActivity;
 import com.ivacy.uiTV.supportTicket.SupportTicketTVActivity;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.Collections;
 
 /**
@@ -58,21 +44,12 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
     private final MainActivityContract.View mView;
     DrawerItemModel[] drawerItem;
 
-    MainActivity mActivity;
-
     ActivityMainBinding binding;
     IvacyRepository ivacyRepository;
 
     MainTVActivity mTvActivity;
 
     TvActivityMainBinding tvBinding;
-
-    public MainActivityPresenter(MainActivityContract.View mView, MainActivity mActivity, IvacyRepository ivacyRepository, ActivityMainBinding binding) {
-        this.mView = mView;
-        this.mActivity = mActivity;
-        this.binding = binding;
-        this.ivacyRepository = ivacyRepository;
-    }
 
     public MainActivityPresenter(MainActivityContract.View mView, MainTVActivity mTvActivity, IvacyRepository ivacyRepository, TvActivityMainBinding tvBinding) {
         this.mView = mView;
@@ -86,305 +63,6 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
 
     }
 
-    @Override
-    public void addDrawerItems(MainActivity context) {
-
-        if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            // only for gingerbread and newer versions
-
-            drawerItem = new DrawerItemModel[8];
-            drawerItem[0] = new DrawerItemModel(R.drawable.ic_menu_iks, context.getResources().getString(R.string.internet_kill_switch), true, false);
-            drawerItem[1] = new DrawerItemModel(R.drawable.ic_menu_splittunneling, context.getResources().getString(R.string.split_tunneling), false, true);
-            drawerItem[2] = new DrawerItemModel(R.drawable.ic_menu_mutliport, context.getResources().getString(R.string.multi_port), false, true);
-            // drawerItem[4] = new DrawerItemModel(R.drawable.ic_menu_language, context.getResources().getString(R.string.language), false, true);
-            drawerItem[4] = new DrawerItemModel(R.drawable.ic_menu_about, context.getResources().getString(R.string.about), false, true);
-            drawerItem[5] = new DrawerItemModel(R.drawable.ic_menu_feedback, context.getResources().getString(R.string.app_feedback), false, true);
-            drawerItem[6] = new DrawerItemModel(R.drawable.ic_menu_share, context.getResources().getString(R.string.sharenow), false, false);
-            drawerItem[7] = new DrawerItemModel(R.drawable.ic_menu_logout, context.getResources().getString(R.string.log_out), false, false);
-
-            mView.showDrawerItems();
-
-        }else{
-
-            drawerItem = new DrawerItemModel[6];
-            drawerItem[0] = new DrawerItemModel(R.drawable.ic_menu_mutliport, context.getResources().getString(R.string.multi_port), false, true);
-            // drawerItem[4] = new DrawerItemModel(R.drawable.ic_menu_language, context.getResources().getString(R.string.language), false, true);
-            drawerItem[2] = new DrawerItemModel(R.drawable.ic_menu_about, context.getResources().getString(R.string.about), false, true);
-            drawerItem[3] = new DrawerItemModel(R.drawable.ic_menu_feedback, context.getResources().getString(R.string.app_feedback), false, true);
-            drawerItem[4] = new DrawerItemModel(R.drawable.ic_menu_share, context.getResources().getString(R.string.sharenow), false, false);
-            drawerItem[5] = new DrawerItemModel(R.drawable.ic_menu_logout, context.getResources().getString(R.string.log_out), false, false);
-
-            mView.showDrawerItems();
-
-        }
-    }
-
-    @Override
-    public DrawerItemModel[] getDrawerItems() {
-        return drawerItem;
-    }
-
-    @Override
-    public void onClickDrawerItems(int version, int position,final Context context) {
-
-            switch (position) {
-                case 0://iks
-
-                    if(Utilities.isVPNConnecting(context)){
-                        Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
-                    }else {
-                        new Handler().postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                Intent intent = new Intent(context, MultiPortActivity.class);
-                                context.startActivity(intent);
-                                ((Activity) context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                            }
-                        }, 250);
-                    }
-                    break;
-                case 1://about
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            Intent intent = new Intent(context, AboutIvacyActivity.class);
-                            context.startActivity(intent);
-                            ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                        }
-                    }, 250);
-                    break;
-                case 2://app feedback
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            Intent intent = new Intent(context, FeedbackActivity.class);
-                            context.startActivity(intent);
-                            ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                        }
-                    }, 250);
-                    break;
-                case 3://share now
-                    String shareBody = "http://play.google.com/store/apps/details?id="+context.getPackageName();
-                    shareBody = mActivity.getString(R.string.share_message_content)+" "+shareBody;
-                    Intent sharingIntent = new Intent(android.content.Intent.ACTION_SEND);
-                    sharingIntent.setType("text/plain");
-                    sharingIntent.putExtra(android.content.Intent.EXTRA_SUBJECT, "Ivacy");
-                    sharingIntent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody);
-                    context.startActivity(Intent.createChooser(sharingIntent, context.getResources().getString(R.string.share_using)));
-                    break;
-                case 4://logout
-
-                    if(Utilities.isVPNConnecting(context)){
-                        Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
-                    }else {
-                        new Handler().postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                final BaseActionBarActivity activity = (BaseActionBarActivity) context;
-                                activity.showDialog(
-                                        context.getString(R.string.logout_title)
-                                        , context.getString(R.string.logout_message)
-                                        , context.getString(R.string.logout_positive)
-                                        , context.getString(R.string.logout_negative)
-                                        , new DialogListener() {
-                                            @Override
-                                            public void onPositiveButtonClick() {
-
-                                                Utilities.saveBoolean(mActivity
-                                                        , Constants.LOGIN_CHK
-                                                        , false);
-
-                                                try {
-                                                    SharedPreferences sp = context.getApplicationContext().getSharedPreferences(context.getPackageName(),
-                                                            Context.MODE_PRIVATE);
-                                                    sp.edit().remove(Constants.CLIENT_ID).apply();
-
-                                                    ConnectionProfile.getConnectingProfile().setEmail("");
-                                                    ConnectionProfile.getConnectingProfile().setClientId("");
-                                                    ConnectionProfile.getConnectingProfile().setUuid("");
-                                                    ConnectionProfile.getConnectingProfile().setUsername("");
-                                                    ConnectionProfile.getConnectingProfile().setFirstname("");
-                                                    ConnectionProfile.getConnectingProfile().setLastname("");
-                                                    ConnectionProfile.getConnectingProfile().setPlan("");
-                                                    ConnectionProfile.getConnectingProfile().setExpiry("");
-                                                    ConnectionProfile.getConnectingProfile().setiIsPremium(-1);
-                                                    ConnectionProfile.getConnectingProfile().setsVPNUserName("");
-                                                    ConnectionProfile.getConnectingProfile().setsVPNPassword("");
-                                                    ConnectionProfile.getConnectingProfile().setsSKU("");
-                                                    ConnectionProfile.getConnectingProfile().setsGUID("");
-
-                                                } catch (Exception e) {
-                                                    Log.e("exception",e.toString());
-                                                }
-
-                                                binding.header.llLogoutLayout.setVisibility(View.VISIBLE);
-                                                binding.header.llLoginLayout.setVisibility(View.GONE);
-                                                Intent acc = new Intent(mActivity, SplashActivity.class);
-                                                mActivity.startActivity(acc);
-                                                mActivity.overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit);
-                                                mActivity.finish();
-                                            }
-
-                                            @Override
-                                            public void onNegativeButtonClick() {
-
-                                            }
-                                        });
-                            }
-                        }, 250);
-                    }
-                    break;
-
-                default:
-                    break;
-            }
-
-    }
-
-    @Override
-    public void onClickDrawerItems(int position, final Context context) {
-        switch (position) {
-            case 0://iks
-
-                if(Utilities.isVPNConnecting(mActivity)){
-                    Log.e("connected","connected");
-                    Utilities.showSnackBarSingleline(mActivity,mActivity.getString(R.string.disconnect_vpn_first));
-                }
-
-                break;
-            case 1://split tunneling
-                if(Utilities.isVPNConnecting(context)){
-                        Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
-                }else {
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            Intent intent = new Intent(context, SplitTunnelingActivity.class);
-                            context.startActivity(intent);
-                            ((Activity) context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                        }
-                    }, 250);
-                }
-                break;
-            case 2://multi port
-                if(Utilities.isVPNConnecting(context)){
-                    Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
-                }else {
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            Intent intent = new Intent(context, MultiPortActivity.class);
-                            context.startActivity(intent);
-                            ((Activity) context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                        }
-                    }, 250);
-                }
-                break;
-            case 3://about
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        Intent intent = new Intent(context, AboutIvacyActivity.class);
-                        context.startActivity(intent);
-                        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                    }
-                }, 250);
-                break;
-            case 4://app feedback
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        Intent intent = new Intent(context, FeedbackActivity.class);
-                        context.startActivity(intent);
-                        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-                    }
-                }, 250);
-                break;
-            case 5://share now
-                String shareBody = "http://play.google.com/store/apps/details?id="+context.getPackageName();
-                shareBody = mActivity.getString(R.string.share_message_content)+" "+shareBody;
-                Intent sharingIntent = new Intent(android.content.Intent.ACTION_SEND);
-                sharingIntent.setType("text/plain");
-                sharingIntent.putExtra(android.content.Intent.EXTRA_SUBJECT, "Ivacy");
-                sharingIntent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody);
-                context.startActivity(Intent.createChooser(sharingIntent, context.getResources().getString(R.string.share_using)));
-                break;
-            case 6://logout
-
-                if(Utilities.isVPNConnecting(context)){
-                    Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
-                }else {
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            final BaseActionBarActivity activity = (BaseActionBarActivity) context;
-                            activity.showDialog(
-                                    context.getString(R.string.logout_title)
-                                    , context.getString(R.string.logout_message)
-                                    , context.getString(R.string.logout_positive)
-                                    , context.getString(R.string.logout_negative)
-                                    , new DialogListener() {
-                                        @Override
-                                        public void onPositiveButtonClick() {
-
-                                            Utilities.saveBoolean(mActivity
-                                                    , Constants.LOGIN_CHK
-                                                    , false);
-
-                                            try {
-                                                SharedPreferences sp = context.getApplicationContext().getSharedPreferences(context.getPackageName(),
-                                                        Context.MODE_PRIVATE);
-                                                sp.edit().remove(Constants.CLIENT_ID).apply();
-
-                                                ConnectionProfile.getConnectingProfile().setEmail("");
-                                                ConnectionProfile.getConnectingProfile().setClientId("");
-                                                ConnectionProfile.getConnectingProfile().setUuid("");
-                                                ConnectionProfile.getConnectingProfile().setUsername("");
-                                                ConnectionProfile.getConnectingProfile().setFirstname("");
-                                                ConnectionProfile.getConnectingProfile().setLastname("");
-                                                ConnectionProfile.getConnectingProfile().setPlan("");
-                                                ConnectionProfile.getConnectingProfile().setExpiry("");
-                                                ConnectionProfile.getConnectingProfile().setiIsPremium(-1);
-                                                ConnectionProfile.getConnectingProfile().setsVPNUserName("");
-                                                ConnectionProfile.getConnectingProfile().setsVPNPassword("");
-                                                ConnectionProfile.getConnectingProfile().setsSKU("");
-                                                ConnectionProfile.getConnectingProfile().setsGUID("");
-
-                                            } catch (Exception e) {
-                                                Log.e("exception",e.toString());
-                                            }
-
-                                            binding.header.llLogoutLayout.setVisibility(View.VISIBLE);
-                                            binding.header.llLoginLayout.setVisibility(View.GONE);
-                                            Intent acc = new Intent(mActivity, SplashActivity.class);
-                                            mActivity.startActivity(acc);
-                                            mActivity.overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit);
-                                            mActivity.finish();
-                                        }
-
-                                        @Override
-                                        public void onNegativeButtonClick() {
-
-                                        }
-                                    });
-                        }
-                    }, 250);
-                }
-                break;
-
-            default:
-                break;
-        }
-    }
-
-    @Override
-    public void onClickHelpMenu(Context context) {
-        Intent intent = new Intent(context, HelpActivity.class);
-        context.startActivity(intent);
-        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-    }
-
-
     private boolean isNetworkConnected() {
         ConnectivityManager cm = (ConnectivityManager) AppController.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         if(cm!=null && cm.getActiveNetworkInfo()!=null) {
@@ -392,26 +70,6 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
         }else{
             return false;
         }
-    }
-
-    @Override
-    public void onClickProfile(Context context) {
-
-        if(!Utilities.connection(context) || !isNetworkConnected()){
-            Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        Intent intent = new Intent(context, ProfileActivity.class);
-        context.startActivity(intent);
-        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
-    }
-
-    @Override
-    public void onClickSignInOrSignUp(Context context) {
-        Intent intent = new Intent(context, LoginActivity.class);
-        context.startActivity(intent);
-        ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
     }
 
     @Override

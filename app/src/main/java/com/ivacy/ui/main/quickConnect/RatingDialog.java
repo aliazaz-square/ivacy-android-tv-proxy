@@ -20,8 +20,6 @@ import com.ivacy.common.Utilities;
 import com.ivacy.databinding.DialogRatingBinding;
 
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.feedback.FeedbackActivity;
-import com.ivacy.ui.main.MainActivity;
 
 
 /**
@@ -108,9 +106,9 @@ public class RatingDialog extends Dialog implements
                 @Override
                 public void run() {
 
-                    Intent intent = new Intent(mainActivity, FeedbackActivity.class);
-                    mainActivity.startActivity(intent);
-                    mainActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
+//                    Intent intent = new Intent(mainActivity, FeedbackActivity.class);
+//                    mainActivity.startActivity(intent);
+//                    mainActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
 
                     dismiss();
                 }

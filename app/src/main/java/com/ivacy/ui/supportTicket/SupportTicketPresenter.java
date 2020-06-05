@@ -27,13 +27,6 @@ public class SupportTicketPresenter implements SupportTicketContract.Presenter {
     TvActivitySupportTicketBinding tvBinding;
     IvacyRepository repository;
 
-    public SupportTicketPresenter(SupportTicketContract.View mView, SupportTicketActivity mActivity, IvacyRepository repository,  ActivitySupportTicketBinding binding) {
-        this.mView = mView;
-        this.mActivity = mActivity;
-        this.repository = repository;
-        this.binding = binding;
-    }
-
     public SupportTicketPresenter(SupportTicketContract.View mView, SupportTicketTVActivity mActivity, IvacyRepository repository, TvActivitySupportTicketBinding tvBinding) {
         this.mView = mView;
         this.mActivity = mActivity;

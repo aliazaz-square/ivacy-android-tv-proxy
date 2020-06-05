@@ -59,7 +59,7 @@ public class AuthenticationActivity extends BaseActionBarActivity implements Aut
         binding.btLoginNow.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                mPresenter.onClickLoginNow();
+                //mPresenter.onClickLoginNow();
             }
         });
 

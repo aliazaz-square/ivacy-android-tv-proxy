@@ -267,7 +267,7 @@ public class RemoteDataSource implements RemoteDataInterface {
     }
 
     @Override
-    public void getAllData(@NonNull final GeneralCallback<AllJsonModel> callback) {
+    public void getAllChannels(@NonNull final GeneralCallback<AllJsonModel> callback) {
 
         if (!Utilities.connection(context) || !isNetworkConnected()) {
 
@@ -281,7 +281,41 @@ public class RemoteDataSource implements RemoteDataInterface {
             params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
         }
 
-        mApi.getAllData(mApiUrls.getHome_getAllData(), getGeneralParams(params)).enqueue(new Callback<AllJsonModel>() {
+        mApi.getAllChannels(mApiUrls.getAllChannels(), getGeneralParams(params)).enqueue(new Callback<AllJsonModel>() {
+            @Override
+            public void onResponse(Call<AllJsonModel> call, Response<AllJsonModel> response) {
+                if (response.isSuccessful())
+                    if (response.body().getHeader().getCode() == 0) {
+                        callback.onSuccess(response.body());
+
+                    } else {
+                        callback.onError(response.body().getHeader().getMessage());
+                    }
+            }
+
+            @Override
+            public void onFailure(Call<AllJsonModel> call, Throwable t) {
+                callback.onNetworkError(t.getMessage());
+            }
+        });
+
+    }
+
+    @Override
+    public void getAllCountries(@NonNull GeneralCallback<AllJsonModel> callback) {
+        if (!Utilities.connection(context) || !isNetworkConnected()) {
+
+            callback.onNetworkError(context.getString(R.string.connect_internet_message));
+            return;
+        }
+
+        HashMap<String, String> params = new HashMap<>();
+
+        if (Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP) != null) {
+            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
+        }
+
+        mApi.getAllCountries(mApiUrls.getAllCountries(), getGeneralParams(params)).enqueue(new Callback<AllJsonModel>() {
             @Override
             public void onResponse(Call<AllJsonModel> call, Response<AllJsonModel> response) {
                 if (response.isSuccessful())
@@ -326,18 +360,18 @@ public class RemoteDataSource implements RemoteDataInterface {
         params.put(PRM_CLIENT_ID, clientId);
         //params.put(PRM_RATING, String.valueOf(iRating));
         params.put(PRM_MESSAGE, feedback);
-        mApi.appFeedBack(mApiUrls.getFeedback_appFeedback(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
+        mApi.appFeedBack(mApiUrls.getAppFeedback(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
                 try {
                     if (progress != null) {
                         progress.dismiss();
                     }
-                } catch (Exception e) {
+                } catch (Exception ignored) {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body().getHeader());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -450,7 +484,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         params.put(PRM_CHANNEL_NAME, channelName);
         params.put(PRM_LOCATION, location);
         params.put(PRM_IP, ip);
-        mApi.requestChannel(mApiUrls.getFeedback_requestChannel(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
+        mApi.requestChannel(mApiUrls.getFeedbackRequestChannel(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
                 try {
@@ -569,7 +603,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
         HashMap<String, String> params = new HashMap<>();
         params.put(PRM_EMAIL, email);
-        mApi.forgotPassword(mApiUrls.getPassword_forgotPassword(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
+        mApi.forgotPassword(mApiUrls.getForgotPassword(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
                 try {
@@ -629,7 +663,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         //params.put("sSubject", "adas");
         //params.put("sFirstName", "wqew");
         params.put(PRM_BODY, message);
-        mApi.createTicketInZendesk(mApiUrls.getHome_createTicketInZendesk(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
+        mApi.createTicketInZendesk(mApiUrls.getCreateTicketInZendesk(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
                 if (progress != null) {
@@ -730,7 +764,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, "HelpContentTimeStamp"));
         }
 
-        mApi.getHelpContent(mApiUrls.getHome_getHelpContent(), getGeneralParams(params)).enqueue(new Callback<HelpContentResponse>() {
+        mApi.getHelpContent(mApiUrls.getHelpContent(), getGeneralParams(params)).enqueue(new Callback<HelpContentResponse>() {
             @Override
             public void onResponse(Call<HelpContentResponse> call, Response<HelpContentResponse> response) {
                 if (response.isSuccessful()) {
@@ -835,7 +869,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         }
 
         HashMap<String, String> params = new HashMap<>();
-        mApi.getSmartConnect(mApiUrls.getHome_smartConnect(), getGeneralParams(params)).enqueue(new Callback<SmartConnectResponse>() {
+        mApi.getSmartConnect(mApiUrls.getSmartConnect(), getGeneralParams(params)).enqueue(new Callback<SmartConnectResponse>() {
             @Override
             public void onResponse(Call<SmartConnectResponse> call, Response<SmartConnectResponse> response) {
                 try {
@@ -902,7 +936,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         params.put(PRM_PAYLOADER_HASH, sPayloaderHash);
         params.put(PRM_APP_VERSION, sVersion);
         params.put(PRM_SKU, sSKU);
-        mApi.addPayment(mApiUrls.getPayment_addPayment(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
+        mApi.addPayment(mApiUrls.getAddPayment(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
             @Override
             public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
                 try {
@@ -1014,7 +1048,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_FAILOVER_TIME_STAMP));
         }
 
-        mApi.getFailOvers(mApiUrls.getGet_failover(), getGeneralParams(params)).enqueue(new Callback<FailoverModel>() {
+        mApi.getFailOvers(mApiUrls.getFailover(), getGeneralParams(params)).enqueue(new Callback<FailoverModel>() {
             @Override
             public void onResponse(Call<FailoverModel> call, Response<FailoverModel> response) {
                 if (response.isSuccessful()) {
@@ -1066,7 +1100,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         }
 
         params.put(PRM_APPS_VERSION, sAppVersion);
-        mApi.captureQRCode(mApiUrls.getCapture_qrcode(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
+        mApi.captureQRCode(mApiUrls.getCaptureQrCode(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
 
@@ -1171,7 +1205,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         }
 
         params = getGeneralParams(params);
-        mApi.generatePSK(mApiUrls.getHome_generatePsk(), params).enqueue(new Callback<PSKResponse>() {
+        mApi.generatePSK(mApiUrls.getGeneratePsk(), params).enqueue(new Callback<PSKResponse>() {
             @Override
             public void onResponse(Call<PSKResponse> call, Response<PSKResponse> response) {
                 if (response.isSuccessful()) {
@@ -1207,7 +1241,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
         HashMap<String, String> params = new HashMap<>();
 
-        mApi.checkForUpdate(mApiUrls.getNotification_checkForUpdate(), getGeneralParams(params)).enqueue(new Callback<CheckUpdateResponse>() {
+        mApi.checkForUpdate(mApiUrls.getNotificationCheckForUpdate(), getGeneralParams(params)).enqueue(new Callback<CheckUpdateResponse>() {
             @Override
             public void onResponse(Call<CheckUpdateResponse> call, Response<CheckUpdateResponse> response) {
                 if (response.isSuccessful()) {
