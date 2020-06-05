@@ -4,7 +4,8 @@ import android.app.ProgressDialog;
 
 import androidx.annotation.NonNull;
 
-import com.datalayermodule.models.AllJsonModel;
+import com.datalayermodule.models.ChannelsBean;
+import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.UserModel;
@@ -32,9 +33,9 @@ public interface RemoteDataInterface {
 
     void login(String userName, String password, ProgressDialog progressDialog, @NonNull GeneralCallback<UserModel> callback);
 
-    void getAllChannels(@NonNull GeneralCallback<AllJsonModel> callback);
+    void getAllChannels(@NonNull GeneralCallback<ChannelsBean> callback);
 
-    void getAllCountries(@NonNull GeneralCallback<AllJsonModel> callback);
+    void getAllCountries(@NonNull GeneralCallback<CountriesBean> callback);
 
     void appFeedBack(int iRating, String feedback, String clientId, ProgressDialog progress, @NonNull GeneralCallback<Header> callback);
 

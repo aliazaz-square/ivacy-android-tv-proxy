@@ -149,7 +149,6 @@ public class LocationsPresenter implements LocationsContract.Presenter {
 
                 }
             }, 600);
-            // Utilities.showSnackBarSingleline(context,context.getString(R.string.disconnect_vpn_first));
         }
     }
 }

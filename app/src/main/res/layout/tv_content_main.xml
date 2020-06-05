@@ -39,6 +39,7 @@
                     android:font='@{"Muli-SemiBold"}'
                     android:text="@string/fast_unrestricted_access"
                     android:layout_marginTop="@dimen/medium_margin"
+                    android:layout_marginBottom="@dimen/medium_margin"
                     android:textAllCaps="false"
                     android:layout_below="@+id/quick"
                     android:focusable="false"
@@ -47,12 +48,65 @@
                     android:textSize="@dimen/Xlarge_font" />
 
                 <LinearLayout
+                    android:id="@+id/llPurposeSelection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/fast"
+                    android:layout_marginRight="150dp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:layout_marginLeft="150dp"
+                    tools:showIn="@layout/tv_app_bar_main">
+
+                    <Button
+                        android:id="@+id/btPurposeCountrySelection"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/mid_margin"
+                        android:paddingLeft="@dimen/mid_margin"
+                        android:text="@string/lbl_country"
+                        android:layout_marginBottom="@dimen/small_margin"
+                        android:layout_marginTop="@dimen/small_margin"
+                        android:layout_marginRight="@dimen/small_margin"
+                        android:layout_marginLeft="@dimen/small_margin"
+                        android:textAllCaps="false"
+                        android:focusable="true"
+                        android:textColor="#fff"
+                        android:font='@{"Muli-Regular"}'
+                        android:background="@drawable/orange_btn_with_focused"
+                        android:textSize="@dimen/large_font"
+                        android:gravity="left|center_vertical"/>
+
+
+                    <Button
+                        android:id="@+id/btPurposeChannelSelection"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingRight="@dimen/mid_margin"
+                        android:paddingLeft="@dimen/mid_margin"
+                        android:text="@string/lbl_channel"
+                        android:layout_marginBottom="@dimen/small_margin"
+                        android:layout_marginTop="@dimen/small_margin"
+                        android:layout_marginRight="@dimen/small_margin"
+                        android:layout_marginLeft="@dimen/small_margin"
+                        android:textAllCaps="false"
+                        android:focusable="true"
+                        android:textColor="#fff"
+                        android:font='@{"Muli-Regular"}'
+                        android:textSize="@dimen/large_font"
+                        android:gravity="left|center_vertical"
+                        android:background="@drawable/orange_btn_with_focused"
+                        />
+
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/llCountrySelection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/m_large_margin"
+                    android:layout_marginTop="@dimen/small_margin"
                     android:layout_marginRight="150dp"
-                    android:layout_below="@+id/fast"
+                    android:layout_below="@+id/llPurposeSelection"
                     android:focusable="true"
                     android:gravity="center"
                     android:layout_marginLeft="150dp"

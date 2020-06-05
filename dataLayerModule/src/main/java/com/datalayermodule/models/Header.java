@@ -3,12 +3,10 @@ package com.datalayermodule.models;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.os.Parcelable.Creator;
 import com.google.gson.annotations.Expose;
 import com.squareup.moshi.Json;
 
-public class Header implements Parcelable
-{
+public class Header implements Parcelable {
 
     @Json(name = "code")
     @Expose

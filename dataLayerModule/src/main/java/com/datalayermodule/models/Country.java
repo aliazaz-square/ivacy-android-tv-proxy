@@ -9,35 +9,21 @@ import com.squareup.moshi.Json;
 
 public class Country implements Parcelable {
 
-    @Json(name = "id")
-    @Expose
-    private Integer id;
+
     @Json(name = "name")
     @Expose
     private String name;
-    @Json(name = "iso_code")
+    @Json(name = "code")
     @Expose
-    private String iso_code;
-    @Json(name = "latitude")
+    private String code;
+    @Json(name = "failover_host")
     @Expose
-    private Double latitude;
-    @Json(name = "longitude")
+    private String failoverHost;
+    @Json(name = "failover_port")
     @Expose
-    private Double longitude;
-    @Json(name = "status")
-    @Expose
-    private Integer status;
-    @Json(name = "is_updated")
-    @Expose
-    private Integer is_updated;
-    @Json(name = "is_deleted")
-    @Expose
-    private Integer is_deleted;
-    @Json(name = "timeStamp")
-    @Expose
-    private String timeStamp;
-    public final static Creator<Country> CREATOR = new Creator<Country>() {
+    private String failoverPort;
 
+    public final static Creator<Country> CREATOR = new Creator<Country>() {
 
         @SuppressWarnings({
             "unchecked"
@@ -54,27 +40,29 @@ public class Country implements Parcelable {
     ;
 
     protected Country(Parcel in) {
-        this.id = ((Integer) in.readValue((Integer.class.getClassLoader())));
         this.name = ((String) in.readValue((String.class.getClassLoader())));
-        this.iso_code = ((String) in.readValue((String.class.getClassLoader())));
-        this.latitude = ((Double) in.readValue((Double.class.getClassLoader())));
-        this.longitude = ((Double) in.readValue((Double.class.getClassLoader())));
-        this.status = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.is_updated = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.is_deleted = ((Integer) in.readValue((Integer.class.getClassLoader())));
-        this.timeStamp = ((String) in.readValue((String.class.getClassLoader())));
+        this.code = ((String) in.readValue((String.class.getClassLoader())));
+        this.failoverHost = ((String) in.readValue((String.class.getClassLoader())));
+        this.failoverPort = ((String) in.readValue((String.class.getClassLoader())));
+
     }
 
     public Country() {
     }
 
-    public Integer getId() {
-        return id;
+
+
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeValue(name);
+        dest.writeValue(code);
+        dest.writeValue(failoverHost);
+        dest.writeValue(failoverPort);
     }
 
-    public void setId(Integer id) {
-        this.id = id;
+    public int describeContents() {
+        return  0;
     }
+
 
     public String getName() {
         return name;
@@ -84,76 +72,27 @@ public class Country implements Parcelable {
         this.name = name;
     }
 
-    public String getIso_code() {
-        return iso_code;
+    public String getCode() {
+        return code;
     }
 
-    public void setIso_code(String iso_code) {
-        this.iso_code = iso_code;
+    public void setCode(String code) {
+        this.code = code;
     }
 
-    public Double getLatitude() {
-        return latitude;
+    public String getFailoverHost() {
+        return failoverHost;
     }
 
-    public void setLatitude(Double latitude) {
-        this.latitude = latitude;
+    public void setFailoverHost(String failoverHost) {
+        this.failoverHost = failoverHost;
     }
 
-    public Double getLongitude() {
-        return longitude;
+    public String getFailoverPort() {
+        return failoverPort;
     }
 
-    public void setLongitude(Double longitude) {
-        this.longitude = longitude;
+    public void setFailoverPort(String failoverPort) {
+        this.failoverPort = failoverPort;
     }
-
-    public Integer getStatus() {
-        return status;
-    }
-
-    public void setStatus(Integer status) {
-        this.status = status;
-    }
-
-    public Integer getIs_updated() {
-        return is_updated;
-    }
-
-    public void setIs_updated(Integer is_updated) {
-        this.is_updated = is_updated;
-    }
-
-    public Integer getIs_deleted() {
-        return is_deleted;
-    }
-
-    public void setIs_deleted(Integer is_deleted) {
-        this.is_deleted = is_deleted;
-    }
-
-    public String getTimeStamp() {
-        return timeStamp;
-    }
-
-    public void setTimeStamp(String timeStamp) {
-        this.timeStamp = timeStamp;
-    }
-
-    public void writeToParcel(Parcel dest, int flags) {
-        dest.writeValue(id);
-        dest.writeValue(name);
-        dest.writeValue(iso_code);
-        dest.writeValue(latitude);
-        dest.writeValue(longitude);
-        dest.writeValue(status);
-        dest.writeValue(is_updated);
-        dest.writeValue(is_deleted);
-        dest.writeValue(timeStamp);
-    }
-
-    public int describeContents() {
-        return  0;
-    }
-
 }

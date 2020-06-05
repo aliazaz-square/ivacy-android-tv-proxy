@@ -1,18 +1,17 @@
 package com.ivacy.data.source.remote;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.os.Build;
 import android.provider.Settings;
 import android.text.TextUtils;
-import android.util.DisplayMetrics;
 
 import androidx.annotation.NonNull;
 
-import com.datalayermodule.models.AllJsonModel;
+import com.datalayermodule.models.ChannelsBean;
+import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.AppController;
 import com.ivacy.R;
@@ -179,7 +178,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body().getUserModel());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -242,7 +241,7 @@ public class RemoteDataSource implements RemoteDataInterface {
                 @Override
                 public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
                     if (response.isSuccessful()) {
-                        if (response.body().getHeader() != null) {
+                        if (response.body()!=null && response.body().getHeader() != null) {
                             if (response.body().getHeader().getCode() == 0) {
                                 callback.onSuccess(response.body().getUserModel());
                             } else {
@@ -267,7 +266,7 @@ public class RemoteDataSource implements RemoteDataInterface {
     }
 
     @Override
-    public void getAllChannels(@NonNull final GeneralCallback<AllJsonModel> callback) {
+    public void getAllChannels(@NonNull final GeneralCallback<ChannelsBean> callback) {
 
         if (!Utilities.connection(context) || !isNetworkConnected()) {
 
@@ -281,20 +280,22 @@ public class RemoteDataSource implements RemoteDataInterface {
             params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
         }
 
-        mApi.getAllChannels(mApiUrls.getAllChannels(), getGeneralParams(params)).enqueue(new Callback<AllJsonModel>() {
+        mApi.getAllChannels(mApiUrls.getAllChannels(), getGeneralParams(params)).enqueue(new Callback<ChannelsBean>() {
             @Override
-            public void onResponse(Call<AllJsonModel> call, Response<AllJsonModel> response) {
+            public void onResponse(Call<ChannelsBean> call, Response<ChannelsBean> response) {
                 if (response.isSuccessful())
-                    if (response.body().getHeader().getCode() == 0) {
-                        callback.onSuccess(response.body());
-
+                    if (response.body()!=null && response.body().getHeader()!=null) {
+                        if(response.body().getHeader().getCode() == 1)
+                            callback.onSuccess(response.body());
+                        else
+                            callback.onError(response.body().getHeader().getMessage());
                     } else {
-                        callback.onError(response.body().getHeader().getMessage());
+                        callback.onError(API_FAIL_ERROR);
                     }
             }
 
             @Override
-            public void onFailure(Call<AllJsonModel> call, Throwable t) {
+            public void onFailure(Call<ChannelsBean> call, Throwable t) {
                 callback.onNetworkError(t.getMessage());
             }
         });
@@ -302,7 +303,7 @@ public class RemoteDataSource implements RemoteDataInterface {
     }
 
     @Override
-    public void getAllCountries(@NonNull GeneralCallback<AllJsonModel> callback) {
+    public void getAllCountries(@NonNull GeneralCallback<CountriesBean> callback) {
         if (!Utilities.connection(context) || !isNetworkConnected()) {
 
             callback.onNetworkError(context.getString(R.string.connect_internet_message));
@@ -315,20 +316,22 @@ public class RemoteDataSource implements RemoteDataInterface {
             params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
         }
 
-        mApi.getAllCountries(mApiUrls.getAllCountries(), getGeneralParams(params)).enqueue(new Callback<AllJsonModel>() {
+        mApi.getAllCountries(mApiUrls.getAllCountries(), getGeneralParams(params)).enqueue(new Callback<CountriesBean>() {
             @Override
-            public void onResponse(Call<AllJsonModel> call, Response<AllJsonModel> response) {
+            public void onResponse(Call<CountriesBean> call, Response<CountriesBean> response) {
                 if (response.isSuccessful())
-                    if (response.body().getHeader().getCode() == 0) {
-                        callback.onSuccess(response.body());
-
+                    if (response.body()!=null && response.body().getHeader()!=null) {
+                        if(response.body().getHeader().getCode() == 1)
+                            callback.onSuccess(response.body());
+                        else
+                            callback.onError(response.body().getHeader().getMessage());
                     } else {
-                        callback.onError(response.body().getHeader().getMessage());
+                        callback.onError(API_FAIL_ERROR);
                     }
             }
 
             @Override
-            public void onFailure(Call<AllJsonModel> call, Throwable t) {
+            public void onFailure(Call<CountriesBean> call, Throwable t) {
                 callback.onNetworkError(t.getMessage());
             }
         });
@@ -432,7 +435,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body().getHeader());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -555,7 +558,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body().getUserModel());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -614,7 +617,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if(response.body().getHeader()!=null) {
+                    if(response.body()!=null && response.body().getHeader()!=null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body().getHeader());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -670,7 +673,7 @@ public class RemoteDataSource implements RemoteDataInterface {
                     progress.dismiss();
                 }
                 if (response.isSuccessful()) {
-                    if(response.body().getHeader()!=null) {
+                    if(response.body()!=null && response.body().getHeader()!=null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -728,7 +731,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader()!=null) {
+                    if (response.body()!=null && response.body().getHeader()!=null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -768,7 +771,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             @Override
             public void onResponse(Call<HelpContentResponse> call, Response<HelpContentResponse> response) {
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader()!=null) {
+                    if (response.body()!=null && response.body().getHeader()!=null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -827,7 +830,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -880,7 +883,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader()!=null) {
+                    if (response.body()!=null && response.body().getHeader()!=null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -947,7 +950,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if(response.body().getHeader()!=null) {
+                    if(response.body()!=null && response.body().getHeader()!=null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -1007,7 +1010,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
                 }
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader()!=null) {
+                    if (response.body()!=null && response.body().getHeader()!=null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -1052,8 +1055,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             @Override
             public void onResponse(Call<FailoverModel> call, Response<FailoverModel> response) {
                 if (response.isSuccessful()) {
-                    if (response.body() != null) {
-                        if (response.body().getHeader() != null) {
+                        if (response.body()!=null &&  response.body().getHeader() != null) {
                             if (response.body().getHeader().getCode() == 0) {
                                 callback.onSuccess(response.body());
 
@@ -1066,9 +1068,6 @@ public class RemoteDataSource implements RemoteDataInterface {
                     }else{
                         callback.onError(API_FAIL_ERROR);
                     }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
             }
 
             @Override
@@ -1105,8 +1104,8 @@ public class RemoteDataSource implements RemoteDataInterface {
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
 
                 if (response.isSuccessful()) {
-                    if (response.body() != null) {
-                        if (response.body().getHeader() != null) {
+
+                        if (response.body() != null && response.body().getHeader() != null) {
                             if (response.body().getHeader().getCode() == 0) {
                                 callback.onSuccess(response.body().getHeader());
 
@@ -1119,10 +1118,6 @@ public class RemoteDataSource implements RemoteDataInterface {
                     }else{
                         callback.onError(API_FAIL_ERROR);
                     }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-
             }
 
             @Override
@@ -1152,8 +1147,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             @Override
             public void onResponse(Call<QRCodeVerificationStatusResponse> call, Response<QRCodeVerificationStatusResponse> response) {
                 if (response.isSuccessful()) {
-                    if (response.body() != null) {
-                        if (response.body().getHeader() != null) {
+                        if (response.body() != null && response.body().getHeader() != null) {
                             if (response.body().getHeader().getCode() == 0) {
                                 callback.onSuccess(response.body());
 
@@ -1166,9 +1160,6 @@ public class RemoteDataSource implements RemoteDataInterface {
                     }else{
                         callback.onError(API_FAIL_ERROR);
                     }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
 
             }
 
@@ -1209,7 +1200,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             @Override
             public void onResponse(Call<PSKResponse> call, Response<PSKResponse> response) {
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body().getPsk());
                         else callback.onError(response.body().getHeader().getMessage());
@@ -1245,7 +1236,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             @Override
             public void onResponse(Call<CheckUpdateResponse> call, Response<CheckUpdateResponse> response) {
                 if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
                         if (response.body().getHeader().getCode() == 0)
                             callback.onSuccess(response.body());
                         else callback.onError(response.body().getHeader().getMessage());

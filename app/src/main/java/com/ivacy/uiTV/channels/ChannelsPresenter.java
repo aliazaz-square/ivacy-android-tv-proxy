@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Handler;
 import android.text.TextUtils;
 
+import com.datalayermodule.models.Channel;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
@@ -45,7 +46,7 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
 
     @Override
     public void listViewTVInit() {
-        tvBinding.lvCountries.setEmptyView(tvBinding.empty);
+        tvBinding.lvChannels.setEmptyView(tvBinding.empty);
         ChannelsBinder list = new ChannelsBinder(activity, true);
         tvBinding.setContext(activity);
         tvBinding.setChannelsList(list);
@@ -66,43 +67,21 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
                 @Override
                 public void run() {
 
-                    CountriesListModel country = (CountriesListModel) tvBinding.lvCountries.getItemAtPosition(position);
-                    if (TextUtils.isEmpty(country.getCountryId())) {
+                    Channel channel = (Channel) tvBinding.lvChannels.getItemAtPosition(position);
+                    if (!TextUtils.isEmpty(channel.getName())) {
                         ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
-                        ConnectionProfile.getConnectingProfile().setCountryId(0);
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
+                        ConnectionProfile.getConnectingProfile().setChannelId(channel.getCode());
+                        ConnectionProfile.getConnectingProfile().setPurposeName("Streaming");
+                        ConnectionProfile.getConnectingProfile().setChannelName(channel.getName());
+                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Channel");
 
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Smart Connect");
-
-                    } else {
-
-                        ConnectionProfile.getConnectingProfile().setSelectedServerType("Country");
-
-                        ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(false);
-                        ConnectionProfile.getConnectingProfile().setCountryId(Integer.valueOf(country.getCountryId()));
-                        ConnectionProfile.getConnectingProfile().setCountryName(country.getCountryName());
-                        ConnectionProfile.getConnectingProfile().setCountryIcon(Integer.valueOf(country.getCountryIcon()));
-                        ConnectionProfile.getConnectingProfile().setPurposeId(1);
                     }
-
-                    ConnectionProfile.getConnectingProfile().setSmartTorrentingEnabled(false);
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureJSON("");
-                    ConnectionProfile.getConnectingProfile().setAdvanceFeatureId("");
-
 
                     if (!Utilities.getSavedBoolean(activity, Constants.LOGIN_CHK)) {
                         Intent intent = new Intent(activity, LoginTVActivity.class);
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         activity.startActivity(intent);
                         activity.overridePendingTransition(R.anim.enter, R.anim.exit);
-                        //MainTVActivity.updateCountryInTvView(false);
-
-/*                    } else if (ConnectionProfile.getConnectingProfile().getiIsPremium() < 1) {
-                        Intent intent = new Intent(activity, PricingActivity.class);
-                        activity.startActivity(intent);
-                        ((Activity)activity).overridePendingTransition(R.anim.enter, R.anim.exit);
-                        MainTVActivity.updateCountryInTvView();
-*/
                     }else{
                         MainTVActivity.updateCountryInTvView(true);
                         activity.finish();
@@ -119,7 +98,7 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
                 @Override
                 public void run() {
 
-                    CountriesListModel country = (CountriesListModel) tvBinding.lvCountries.getItemAtPosition(position);
+                    CountriesListModel country = (CountriesListModel) tvBinding.lvChannels.getItemAtPosition(position);
                     if (TextUtils.isEmpty(country.getCountryId())) {
                         ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
                         ConnectionProfile.getConnectingProfile().setCountryId(0);

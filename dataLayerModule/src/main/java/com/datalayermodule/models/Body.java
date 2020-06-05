@@ -32,8 +32,7 @@ public class Body implements Parcelable {
             return (new Body[size]);
         }
 
-    }
-            ;
+    };
 
     protected Body(Parcel in) {
         in.readList(this.country, (com.datalayermodule.models.Country.class.getClassLoader()));

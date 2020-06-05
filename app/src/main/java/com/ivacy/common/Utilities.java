@@ -18,20 +18,16 @@ import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
-import android.os.Environment;
 import android.provider.Settings;
 import android.text.SpannableString;
 import android.text.style.UnderlineSpan;
 import android.util.Log;
-import android.util.TypedValue;
 import android.view.Display;
-import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.AnimationUtils;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -84,6 +80,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+
+import timber.log.Timber;
 
 
 public class Utilities {
@@ -424,88 +422,6 @@ public class Utilities {
 
     }
 
-    public static String getData(long unixTime, String formate) {
-
-        long unixSeconds = unixTime;
-        Date date = new Date(unixSeconds);
-        SimpleDateFormat sdf = new SimpleDateFormat(formate);
-        String formattedDate = sdf.format(date);
-        return formattedDate;
-    }
-
-    public static File getFileFromAssets(Context context, String filePath, String fileName) {
-        InputStream is = null;
-        File outfile = null;
-        try {
-            is = context.getAssets().open(filePath);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            outfile = new File(context.getFilesDir(), fileName);
-            //outfile.getParentFile().mkdirs();
-            outfile.createNewFile();
-            if (is == null)
-                throw new RuntimeException("Stream is null");
-            else {
-                FileOutputStream out = new FileOutputStream(outfile);
-                byte buf[] = new byte[1028];
-                do {
-                    int numRead = is.read(buf);
-                    if (numRead <= 0)
-                        break;
-                    out.write(buf, 0, numRead);
-                } while (true);
-
-                is.close();
-                out.close();
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return outfile;
-    }
-
-    public static String getStringFromAssetsFile(Context context, String filePath) {
-        InputStream is = null;
-        try {
-            is = context.getAssets().open(filePath);
-            return convertStreamToString(is);
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-
-
-    }
-
-    private static File createFileFromInputStream(InputStream inputStream, String fileName) {
-
-        try {
-            File f = new File(fileName);
-            OutputStream outputStream = new FileOutputStream(f);
-            byte buffer[] = new byte[1024];
-            int length = 0;
-
-            while ((length = inputStream.read(buffer)) > 0) {
-                outputStream.write(buffer, 0, length);
-            }
-
-            outputStream.close();
-            inputStream.close();
-
-            return f;
-        } catch (IOException e) {
-            //Logging exception
-        }
-
-        return null;
-    }
-
     public static String convertStreamToString(InputStream is) throws Exception {
         BufferedReader reader = new BufferedReader(new InputStreamReader(is));
         StringBuilder sb = new StringBuilder();
@@ -517,45 +433,20 @@ public class Utilities {
         return sb.toString();
     }
 
-/*
-    public static void setGoogleAnalyticsEvents(String category, String action, String label) {
-        if (!BuildConfig.DEBUG) {
-            Tracker tracker = AppController.getTracker();
-            tracker.send(new HitBuilders.EventBuilder()
-                    .setCategory(category)
-                    .setAction(action)
-                    .setLabel(label)
-                    .build());
-        }
 
 
-    }*/
-/*
-    public static void setGoogleAnalyticsEvents(String category, String action, String label, long value) {
-        if (!BuildConfig.DEBUG) {
-            Tracker tracker = AppController.getTracker();
-            tracker.send(new HitBuilders.EventBuilder()
-                    .setCategory(category)
-                    .setAction(action)
-                    .setLabel(label)
-                    .setValue(value)
-                    .build());
-        }
-    }*/
-
-    public static String getStringFromFile(String filePath) {
+    public static String getStringFromFile(File filePath, String fileName) {
         try {
-            File fl = new File(filePath);
+            File fl = new File(filePath, fileName);
             FileInputStream fin = new FileInputStream(fl);
             String ret = convertStreamToString(fin);
             //Make sure you close all streams.
             fin.close();
             return ret;
         } catch (Exception e) {
-            e.printStackTrace();
+            Timber.d(e);
         }
         return "";
-
     }
 
     public static File unzip(Context context, File file, String destinationFolderName) {
@@ -782,11 +673,6 @@ public class Utilities {
         }
     }
 
-//    public static String getDirPath(Context context) {
-//        return Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath() + "/" + context.getPackageName() + "/";
-//        //return context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).getPath() + "/" + context.getPackageName() + "/";
-//    }
-
     public static void changeLanguage(Activity activity, String value) {
         try {
             Locale myLocale = new Locale(value);
@@ -912,4 +798,6 @@ public class Utilities {
         }
 
     }
+
+
 }

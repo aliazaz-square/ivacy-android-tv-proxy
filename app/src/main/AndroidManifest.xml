@@ -206,7 +206,9 @@
             android:screenOrientation="landscape">
 
         </activity>
-        <activity android:name=".uiTV.channels.ChannelsTVActivity" />
+        <activity android:name=".uiTV.channels.ChannelsTVActivity"
+            android:theme="@style/AppThemeTvLocation"
+            android:screenOrientation="landscape"/>
 
     </application>
 

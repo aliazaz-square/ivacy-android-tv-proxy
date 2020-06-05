@@ -26,6 +26,7 @@ import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.databinding.ActivityMainBinding;
 import com.ivacy.databinding.TvActivityMainBinding;
 import com.ivacy.uiTV.aboutivacy.AboutIvacyTVActivity;
+import com.ivacy.uiTV.channels.ChannelsTVActivity;
 import com.ivacy.uiTV.feedback.FeedbackTVActivity;
 import com.ivacy.uiTV.help.HelpTVActivity;
 import com.ivacy.uiTV.location.LocationTVActivity;
@@ -130,7 +131,10 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
 
     @Override
     public void gotoLocationTVActivity(Context context) {
-        Intent intent = new Intent(context, LocationTVActivity.class);
+
+       // Intent intent = new Intent(context, LocationTVActivity.class);
+
+        Intent intent = new Intent(context, ChannelsTVActivity.class);
         context.startActivity(intent);
         ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
     }

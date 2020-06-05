@@ -6,6 +6,8 @@ import androidx.annotation.NonNull;
 
 import com.datalayermodule.db.dataLayer.LocalDataSource;
 import com.datalayermodule.models.AllJsonModel;
+import com.datalayermodule.models.ChannelsBean;
+import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.UserModel;
@@ -48,9 +50,9 @@ public class IvacyRepository implements RemoteDataInterface {
         this.mLocalDataSource = mLocalDataSource;
     }
 
-    public void refreshLocalDataSource(String fileName, AllJsonModel responseObject) {
+    public void refreshLocalDataSource(String fileName, String content) {
         try {
-            mLocalDataSource.saveJson(fileName,responseObject);
+            mLocalDataSource.saveJson(fileName,content);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -67,12 +69,12 @@ public class IvacyRepository implements RemoteDataInterface {
     }
 
     @Override
-    public void getAllChannels(@NonNull GeneralCallback<AllJsonModel> callback) {
+    public void getAllChannels(@NonNull GeneralCallback<ChannelsBean> callback) {
         mRemoteDataSource.getAllChannels(callback);
     }
 
     @Override
-    public void getAllCountries(@NonNull GeneralCallback<AllJsonModel> callback) {
+    public void getAllCountries(@NonNull GeneralCallback<CountriesBean> callback) {
         mRemoteDataSource.getAllCountries(callback);
     }
 

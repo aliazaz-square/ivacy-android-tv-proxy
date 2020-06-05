@@ -48,7 +48,7 @@
                 android:layout_marginBottom="@dimen/large_margin"/>
 
             <GridView
-                android:id="@+id/lvCountries"
+                android:id="@+id/lvChannels"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:numColumns="5"

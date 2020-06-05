@@ -65,7 +65,7 @@ public class ChannelsTVActivity extends BaseActionBarActivity implements Channel
 
         mPresenter = new ChannelsPresenter(this, this, binding);
         mPresenter.listViewTVInit();
-        setupToolbarForTV(binding.toolbar, getResources().getString(R.string.select_country));
+        setupToolbarForTV(binding.toolbar, getResources().getString(R.string.select_channel));
         onClickInit();
     }
 
@@ -94,7 +94,7 @@ public class ChannelsTVActivity extends BaseActionBarActivity implements Channel
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                ItemsBinder.countriesTVAdapter.filter(newText);
+                ItemsBinder.channelsTVAdapter.filter(newText);
                 return true;
             }
 
@@ -110,7 +110,7 @@ public class ChannelsTVActivity extends BaseActionBarActivity implements Channel
 
     @Override
     public void onClickInit() {
-        binding.lvCountries.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+        binding.lvChannels.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 mPresenter.gridViewTVItemClick(i);

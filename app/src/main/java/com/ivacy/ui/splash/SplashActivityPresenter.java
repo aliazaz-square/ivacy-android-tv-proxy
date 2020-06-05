@@ -12,6 +12,8 @@ import android.util.Log;
 import com.atom.sdk.android.AtomManager;
 import com.atom.sdk.android.common.Common;
 import com.datalayermodule.models.AllJsonModel;
+import com.datalayermodule.models.ChannelsBean;
+import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.failovers.FailoverModel;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -87,7 +89,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
     }
 
     @Override
-    public AllJsonModel loadJSONFromAsset(Context context, String fileName) {
+    public String loadJSONFromAsset(Context context, String fileName) {
         String json = null;
         try {
             InputStream is = context.getAssets().open("json" + "/" + fileName);
@@ -96,14 +98,8 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             is.read(buffer);
             is.close();
             json = new String(buffer, "UTF-8");
-            Log.e("json", json);
-
-            Gson gson = new GsonBuilder().serializeNulls().create();
-
-            AllJsonModel response = gson.fromJson(json, AllJsonModel.class);
-
-            if (response != null) {
-                return response;
+            if (json != null) {
+                return json;
             } else {
                 return null;
             }
@@ -139,13 +135,13 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             }
         }, 2000);
 
-        ivacyRepository.getAllCountries(new GeneralCallback<AllJsonModel>() {
+        ivacyRepository.getAllCountries(new GeneralCallback<CountriesBean>() {
             @Override
-            public void onSuccess(final AllJsonModel responseObject) {
+            public void onSuccess(final CountriesBean responseObject) {
 
                 baseActivity.runOnUiThread(new Thread(new Runnable() {
                     public void run() {
-                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getName(), responseObject);
+                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getName(), responseObject.toString());
                     }
                 }));
             }
@@ -167,13 +163,13 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
         });
 
 
-        ivacyRepository.getAllChannels(new GeneralCallback<AllJsonModel>() {
+        ivacyRepository.getAllChannels(new GeneralCallback<ChannelsBean>() {
             @Override
-            public void onSuccess(final AllJsonModel responseObject) {
+            public void onSuccess(final ChannelsBean responseObject) {
 
                 baseActivity.runOnUiThread(new Thread(new Runnable() {
                     public void run() {
-                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getName(), responseObject);
+                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getName(), responseObject.toString());
                     }
                 }));
             }
@@ -203,12 +199,12 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
         try {
             boolean isFileExistInApp = isLocalFileExistInApp(context, fileName);
             if (!isFileExistInApp) {
-                AllJsonModel jsonModel = loadJSONFromAsset(context, fileName);
-                if(jsonModel!=null)
-                    ivacyRepository.refreshLocalDataSource(fileName, jsonModel);
+                String content = loadJSONFromAsset(context, fileName);
+                if(content!=null)
+                    ivacyRepository.refreshLocalDataSource(fileName, content);
             }
         } catch (Exception ignored) {
-
+            Log.e("exc",ignored.getMessage());
         }
     }
 
@@ -562,29 +558,8 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
     @Override
     public void launchTvActivityAfterSometime() {
-        if (!Utilities.isVPNConnecting(activity)
-                && !Utilities.isVPNConnected(activity)) {
-            getAllDataDBPopulate(activity, true);
-        } else {
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
 
-                    if (Utilities.getSavedBoolean(activity, Constants.LOGIN_CHK)) {
-                        Intent acc = new Intent(activity, MainTVActivity.class);
-                        activity.startActivity(acc);
-                        activity.overridePendingTransition(R.anim.enter, R.anim.exit);
-                        activity.finish();
-                    } else {
-                        Intent acc = new Intent(activity, LoginTVActivity.class);
-                        activity.startActivity(acc);
-                        activity.overridePendingTransition(R.anim.enter, R.anim.exit);
-                        activity.finish();
-                    }
-
-                }
-            }, 4000);
-        }
+        getAllDataDBPopulate(activity, true);
 
     }
 

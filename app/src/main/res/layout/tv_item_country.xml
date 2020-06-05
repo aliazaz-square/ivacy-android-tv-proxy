@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <variable name="country" type="com.ivacy.ui.main.locations.countriesListBinder.CountriesListModel"/>
+        <variable name="country" type="com.datalayermodule.models.Country"/>
     </data>
 
     <LinearLayout
@@ -18,7 +18,7 @@
             android:id="@+id/ivCountryIcon"
             android:layout_width="70dp"
             android:layout_height="70dp"
-            app:imageRes="@{country.CountryIcon}"
+            app:imageRes="@{country.code}"
             android:layout_margin="@dimen/small_margin"/>
 
         <TextView
@@ -27,7 +27,6 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             android:font='@{"Muli-Regular"}'
-            android:text="@{country.CountryId}"
             android:textSize="@dimen/small_font"  />
 
         <TextView
@@ -35,7 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:font='@{"Muli-Regular"}'
-            android:text="@{country.CountryName}"
+            android:text="@{country.name}"
             android:layout_marginBottom="@dimen/small_margin"
             android:ellipsize="marquee"
             android:gravity="center"

@@ -18,7 +18,7 @@ public class SplashActivityContract {
     }
 
     public interface Presenter extends BasePresenter {
-        AllJsonModel loadJSONFromAsset(Context context, String fileName);
+        String loadJSONFromAsset(Context context, String fileName);
         void getAllDataDBPopulate(Context context, boolean tv);
         void copyAssetFileIfExist(Context context, String fileName);
         void checkForUpdate();

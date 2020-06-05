@@ -8,6 +8,7 @@ import android.widget.BaseAdapter;
 
 import androidx.databinding.DataBindingUtil;
 
+import com.datalayermodule.models.Country;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
 import com.ivacy.databinding.TvItemCountryBinding;
@@ -23,13 +24,13 @@ import java.util.Locale;
 public class CountriesTVAdapter extends BaseAdapter {
 
     private Context context;
-    private List<CountriesListModel> countriesList = new ArrayList<CountriesListModel>();
-    private ArrayList<CountriesListModel> arraylist;
+    private List<Country> countriesList = new ArrayList<Country>();
+    private ArrayList<Country> arraylist;
 
-    public CountriesTVAdapter(Context context, List<CountriesListModel> countriesList) {
+    public CountriesTVAdapter(Context context, List<Country> countriesList) {
         this.context = context;
         this.countriesList = countriesList;
-        this.arraylist = new ArrayList<CountriesListModel>();
+        this.arraylist = new ArrayList<Country>();
         this.arraylist.addAll(countriesList);
     }
 
@@ -39,7 +40,7 @@ public class CountriesTVAdapter extends BaseAdapter {
     }
 
     @Override
-    public CountriesListModel getItem(int position) {
+    public Country getItem(int position) {
         return countriesList.get(position);
     }
 
@@ -75,8 +76,8 @@ public class CountriesTVAdapter extends BaseAdapter {
         if (charText.length() == 0) {
             countriesList.addAll(arraylist);
         } else {
-            for (CountriesListModel wp : arraylist) {
-                if (wp.getCountryName().toLowerCase(Locale.getDefault())
+            for (Country wp : arraylist) {
+                if (wp.getName().toLowerCase(Locale.getDefault())
                         .contains(charText)) {
                     countriesList.add(wp);
                 }

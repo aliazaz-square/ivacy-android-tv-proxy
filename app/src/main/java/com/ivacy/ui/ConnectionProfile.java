@@ -28,9 +28,11 @@ import static java.lang.reflect.Modifier.TRANSIENT;
 public class ConnectionProfile implements Serializable {
     private static ConnectionProfile connectionProfile;
     private int purposeId;
-    private int channelId;
-
     private String purposeName ="";
+
+    private String channelId;
+    private String channelName;
+
     private String moodNameDashboard ="";
     private int defaultProtocolId;
     private String recommendedProtocolId;
@@ -241,11 +243,11 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public int getChannelId() {
+    public String getChannelId() {
         return channelId;
     }
 
-    public void setChannelId(int channelId) {
+    public void setChannelId(String channelId) {
         this.channelId = channelId;
         saveConnectionProfile();
     }
@@ -616,5 +618,15 @@ public class ConnectionProfile implements Serializable {
     public void setProtocolSwitchNumber(int protocolSwitchNumber) {
         this.protocolSwitchNumber = protocolSwitchNumber;
         saveConnectionProfile();
+    }
+
+    public String getChannelName() {
+        return channelName;
+    }
+
+    public void setChannelName(String channelName) {
+        this.channelName = channelName;
+        saveConnectionProfile();
+
     }
 }

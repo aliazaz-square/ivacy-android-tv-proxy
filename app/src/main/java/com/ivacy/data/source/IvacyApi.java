@@ -1,6 +1,8 @@
 package com.ivacy.data.source;
 
 import com.datalayermodule.models.AllJsonModel;
+import com.datalayermodule.models.ChannelsBean;
+import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
@@ -28,11 +30,11 @@ public interface IvacyApi {
 
     @FormUrlEncoded
     @POST
-    Call<AllJsonModel> getAllChannels(@Url String url, @FieldMap Map<String, String> params);
+    Call<ChannelsBean> getAllChannels(@Url String url, @FieldMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST
-    Call<AllJsonModel> getAllCountries(@Url String url, @FieldMap Map<String, String> params);
+    Call<CountriesBean> getAllCountries(@Url String url, @FieldMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST

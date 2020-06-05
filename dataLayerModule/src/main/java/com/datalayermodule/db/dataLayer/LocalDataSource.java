@@ -1,8 +1,14 @@
 package com.datalayermodule.db.dataLayer;
 
 import android.content.Context;
+import android.text.TextUtils;
+import android.util.Log;
 
-import com.datalayermodule.models.AllJsonModel;
+import androidx.annotation.VisibleForTesting;
+
+import java.io.File;
+import java.io.FileWriter;
+
 /**
  * Created by asad on 7/26/17.
  */
@@ -16,8 +22,28 @@ public class LocalDataSource implements DataLayerParsingInterface {
     }
 
     @Override
-    public void saveJson(String fileName, AllJsonModel allJsonModel) {
+    public void saveJson(String fileName, String allJsonModel) {
+        try {
+            saveContentToLocalAppFile(context, allJsonModel , fileName);
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+    }
+
+
+    @VisibleForTesting(otherwise = VisibleForTesting.PACKAGE_PRIVATE)
+    void saveContentToLocalAppFile(Context mContext, String content, String fileName) {
+        if (!TextUtils.isEmpty(content)) {
+            try {
+                FileWriter out = new FileWriter(new File(mContext.getFilesDir(), fileName));
+                out.write(content);
+                out.close();
+            } catch (Exception e) {
+                Log.e("Exception", e.toString());
+            }
+        }
 
     }
+
 
 }
