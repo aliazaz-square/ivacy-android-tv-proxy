@@ -217,39 +217,6 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
         }
     }
 
-    private boolean isLocalFileExist(Context mContext, String fileName) {
-
-        AssetManager mg = null;
-        if (!Common.isJUnitTest()) {
-            mg = mContext.getAssets();
-        }
-        InputStream is = null;
-        boolean isFileExist;
-
-        try {
-            if (!Common.isJUnitTest()) {
-                is = mg.open(fileName);
-            } else {
-                is = this.getClass().getClassLoader().getResourceAsStream(fileName);
-            }
-
-            isFileExist = true;
-            //File exists so do something with it
-        } catch (Exception ex) {
-            //file does not exist
-            isFileExist = false;
-        } finally {
-            if (is != null) {
-                try {
-                    is.close();
-                } catch (IOException e) {
-                    // e.printStackTrace();
-                }
-            }
-        }
-        return isFileExist;
-    }
-
     @Override
     public void getPreviousVersionData(Context context) {
 
