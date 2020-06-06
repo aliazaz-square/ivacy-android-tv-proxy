@@ -100,11 +100,11 @@ public class ProfilePresenter implements ProfileContract.Presenter {
                 ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
                 ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
                 ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstname());
-                ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastname());
+                ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
+                ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
                 ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
                 ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getiIsPremium());
+                ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
                 ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
                 ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
                 ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());

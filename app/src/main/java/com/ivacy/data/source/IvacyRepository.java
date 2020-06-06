@@ -134,8 +134,8 @@ public class IvacyRepository implements RemoteDataInterface {
     }
 
     @Override
-    public void getSmartConnect(ProgressDialog progress, @NonNull GeneralCallback<SmartConnectResponse> callback) {
-        mRemoteDataSource.getSmartConnect(progress,callback);
+    public void getServer(ProgressDialog progress, @NonNull GeneralCallback<SmartConnectResponse> callback) {
+        mRemoteDataSource.getServer(progress,callback);
     }
 
     @Override

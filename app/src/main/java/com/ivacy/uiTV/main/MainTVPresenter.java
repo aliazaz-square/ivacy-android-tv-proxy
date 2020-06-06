@@ -10,7 +10,6 @@ import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
 import android.os.Build;
 import android.os.Handler;
-import android.preference.PreferenceManager;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -24,6 +23,7 @@ import com.atom.sdk.android.Errors;
 import com.atom.sdk.android.VPNCredentials;
 import com.atom.sdk.android.VPNProperties;
 import com.atom.sdk.android.VPNStateListener;
+import com.atom.sdk.android.data.model.speedtest.Server;
 import com.atom.sdk.android.exceptions.AtomException;
 import com.atom.sdk.android.exceptions.AtomValidationException;
 import com.ivacy.AppController;
@@ -71,7 +71,6 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
     Activity activity;
     int loopCount = 0;
     IvacyRepository repository;
-    String dataCentersSorted = "";
     boolean isLocationFetched;
 
     int connectionAttempts=0;
@@ -103,8 +102,11 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
             ip = AppController.getInstance().getAtomManager().getConnectedIp(activity);
             getLocationFromIp(ip, activity.getString(R.string.lbl_connected));
 
-            if(!ConnectionProfile.getConnectingProfile().isSmartConnectEnabled()){
+            if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
+                binding.iAppBar.contentMain.tvLocation.setText(ConnectionProfile.getConnectingProfile().getChannelName());
+            }else{
                 binding.iAppBar.contentMain.tvLocation.setText(ConnectionProfile.getConnectingProfile().getCountryName());
+
             }
 
         }else{
@@ -175,49 +177,26 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                         connectStatus = true;
                         MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISABLE;
 
-                        if (!ConnectionProfile.getConnectingProfile().isSmartConnectEnabled()) {
+                        ConnectionProfile.getConnectingProfile().setConnectionAttempt(1);
+
+                        if (ConnectionProfile.getConnectingProfile().getConnectionAttempt()==1) {
                             binding.tvTapToConnect.setText(activity.getString(R.string.finding_fastest_server));
                             binding.btConnect.setBackgroundResource(R.drawable.connecting_logo_tv);
                             binding.tvConnectingBg.setVisibility(View.VISIBLE);
-                            dataCentersSorted = "[]";
-                            generatePSKCall(dataCentersSorted);
+                            //generatePSKCall(dataCentersSorted);
 
                         } else {
 
-                            String smartConnectJson = Utilities.getSaveData(activity, Constants.KEY_SMART_CONNECT_SERVERS);
-                            SmartConnectResponse smartConnectResponse = Utilities.getObjectFromGSON(smartConnectJson, SmartConnectResponse.class);
-                            if (smartConnectResponse != null) {
+                            Server server = new Server();
+                            server.setHost("");
+                            server.setPortNumber("55223");
+                            if (server != null) {
                                 binding.tvTapToConnect.setText(activity.getString(R.string.finding_fastest_server));
                                 binding.btConnect.setBackgroundResource(R.drawable.connecting_logo_tv);
                                 binding.tvConnectingBg.setVisibility(View.VISIBLE);
-                                List<SmartConnect> smartConnectList = smartConnectResponse.getBody().getSmartConnect();
 
-                                SmartConnect smartConnect = null;
-
-                                for (int i = 0; i < smartConnectList.size(); i++) {
-                                    if (smartConnectList.get(i).getProtocol_number() == ConnectionProfile.getConnectingProfile().getProtocolNumber1()) {
-                                        smartConnect = smartConnectList.get(i);
-                                    }
-                                }
-
-                                if (smartConnect != null) {
-                                    Log.e("smartConnect", smartConnect.getDns());
-                                    ConnectionProfile.getConnectingProfile().setProtocolSwitchNumber(smartConnect.getProtocol_switch().getProtocolNumber());
-                                    startDialingSmartConnect(smartConnect, ConnectionProfile.getConnectingProfile().getProtocolNumber1());
-                                }else{
-                                    for (int i = 0; i < smartConnectList.size(); i++) {
-                                        if (smartConnectList.get(i).getProtocol_switch().getProtocolNumber() == ConnectionProfile.getConnectingProfile().getProtocolNumber1()) {
-                                            smartConnect = smartConnectList.get(i);
-                                        }
-                                    }
-
-                                    if (smartConnect != null) {
-                                        Log.e("smartConnect", smartConnect.getDns());
-                                        ConnectionProfile.getConnectingProfile().setProtocolSwitchNumber(smartConnect.getProtocol_switch().getProtocolNumber());
-                                        startDialingSmartConnect(smartConnect, smartConnect.getProtocol_switch().getProtocolNumber());
-                                    }
-
-                                }
+                                Log.e("server", server.getHost());
+                                startDialingServer(server);
 
                             }
                         }
@@ -247,35 +226,20 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                     activity.startActivity(intent);
                     activity.overridePendingTransition(R.anim.enter, R.anim.exit);*/
                 }
-            } else {
-                /*Intent intent = new Intent(activity, LoginTVActivity.class);
-                activity.startActivity(intent);
-                activity.overridePendingTransition(R.anim.enter, R.anim.exit);*/
-
             }
-        } catch (Exception e) {
+        } catch (Exception ignored) {
 
         }
     }
 
 
     @Override
-    public void generatePSKCall(String dataCenters) {
+    public void generatePSKCall() {
         HashMap<String, String> params = new HashMap<>();
-
-        if (ConnectionProfile.getConnectingProfile().getPurposeId() > 0) {
-            Log.e("PRM_PURPOSE_ID", ConnectionProfile.getConnectingProfile().getPurposeId() + "");
-            params.put(RemoteDataSource.PRM_PURPOSE_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getPurposeId()));
-        }
 
         if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getChannelId())) {
             Log.e("PRM_CHANNEL_ID", ConnectionProfile.getConnectingProfile().getChannelId() + "");
             params.put(RemoteDataSource.PRM_CHANNEL_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getChannelId()));
-        }
-
-        if (ConnectionProfile.getConnectingProfile().getCityId() > 0) {
-            Log.e("PRM_CITY_ID", ConnectionProfile.getConnectingProfile().getCityId() + "");
-            params.put(RemoteDataSource.PRM_CITY_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getCityId()));
         }
 
         if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getCountryId())) {
@@ -285,33 +249,15 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
 
         params.put(RemoteDataSource.PRM_CLIENT_ID, ConnectionProfile.getConnectingProfile().getClientId());
         params.put(RemoteDataSource.PRM_GUID, ConnectionProfile.getConnectingProfile().getsGUID());
-        params.put(RemoteDataSource.PRM_PROTOCOL_NUMBER_1, String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolNumber1()));
-        ConnectionProfile.getConnectingProfile().setProtocolNumber3(ConnectionProfile.getConnectingProfile().getProtocolNumber1());
 
-//        if (ConnectionProfile.getConnectingProfile().getProtocolNumber1() == ProtocolType.TCP) {
-//            ConnectionProfile.getConnectingProfile().setProtocolNumber2(ProtocolType.UDP);
-//        }
-//
-//        if (ConnectionProfile.getConnectingProfile().getProtocolNumber1() == ProtocolType.UDP) {
-//            ConnectionProfile.getConnectingProfile().setProtocolNumber2(ProtocolType.TCP);
-//        }
-
-        params.put(RemoteDataSource.PRM_PROTOCOL_NUMBER_2, String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolNumber2()));
-        params.put(RemoteDataSource.PRM_PROTOCOL_NUMBER_3, String.valueOf(ConnectionProfile.getConnectingProfile().getProtocolNumber3()));
         params.put(RemoteDataSource.PRM_EMAIL, ConnectionProfile.getConnectingProfile().getEmail());
 
-        if (ConnectionProfile.getConnectingProfile().isSmartTorrentingEnabled()) {
-            if (ConnectionProfile.getConnectingProfile().getAdvanceFeatureJSON() != null) {
-                params.put(RemoteDataSource.PRM_EXTRAS, ConnectionProfile.getConnectingProfile().getAdvanceFeatureJSON());
-            }
-        }
 
         repository.generatePSK(params, new GeneralCallback<PskModel>() {
             @Override
             public void onSuccess(PskModel responseObject) {
 
                 Log.v("responseObject", responseObject.toString());
-                //responseObject.setPsk("jahdsahhdsajhkjas8729");
                 if (!TextUtils.isEmpty(responseObject.getPsk())) {
 
                     VPNProperties.Builder vpnPropertiesBuilder = null;
@@ -847,8 +793,6 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                         });
             } else if (errorCode != Errors._5039) {
 
-                if (ConnectionProfile.getConnectingProfile().isSmartConnectEnabled()) {
-
                     if (connectionAttempts <= 2) {
                         try {
                             Log.e("onDial Error", connectionAttempts + "");
@@ -859,24 +803,16 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
 
                         connectionAttempts++;
 
-                        String smartConnectJson = Utilities.getSaveData(activity, Constants.KEY_SMART_CONNECT_SERVERS);
-                        SmartConnectResponse smartConnectResponse = Utilities.getObjectFromGSON(smartConnectJson, SmartConnectResponse.class);
-                        if (smartConnectResponse != null) {
+                        Server server = new Server();
+                        server.setHost("");
+                        server.setPortNumber("55223");
+                        if (server != null) {
+                            binding.tvTapToConnect.setText(activity.getString(R.string.finding_fastest_server));
+                            binding.btConnect.setBackgroundResource(R.drawable.connecting_logo_tv);
+                            binding.tvConnectingBg.setVisibility(View.VISIBLE);
 
-                            List<SmartConnect> smartConnectList = smartConnectResponse.getBody().getSmartConnect();
-
-                            SmartConnect smartConnect = null;
-
-                            for (int i = 0; i < smartConnectList.size(); i++) {
-                                if (smartConnectList.get(i).getProtocol_number() == ConnectionProfile.getConnectingProfile().getProtocolSwitchNumber()) {
-                                    smartConnect = smartConnectList.get(i);
-                                }
-                            }
-
-                            if (smartConnect != null) {
-                                Log.e("smartConnect", smartConnect.getDns());
-                                startDialingSmartConnect(smartConnect, ConnectionProfile.getConnectingProfile().getProtocolSwitchNumber());
-                            }
+                            Log.e("server", server.getHost());
+                            startDialingServer(server);
 
                         }
                     } else {
@@ -897,40 +833,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                             }
                         });
                     }
-                } else {
 
-                    if (!isConnectedWithFailOver && isFailOverExist()) {
-
-                        try {
-                            Log.e("connectionAttempts", connectionAttempts + "");
-                            MixPanelHelper.trackVpnErrorEvent(errorCode, vpnErrorMessage, exception, connectionAttempts, isUTCShownToUser, sourceISP, connectionDetails, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                        } catch (JSONException ex) {
-                            ex.printStackTrace();
-                        }
-
-                        connectionAttempts++;
-
-                    } else {
-
-                        activity.runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-
-                                try {
-                                    Log.e("connectionAttempts", connectionAttempts + "");
-                                    showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                                    MixPanelHelper.trackVpnErrorEvent(errorCode, vpnErrorMessage, exception, connectionAttempts, isUTCShownToUser, sourceISP, connectionDetails, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                                } catch (JSONException e) {
-                                    e.printStackTrace();
-                                }
-
-                                connectionAttempts++;
-                                onDisconnected(false);
-                            }
-                        });
-                    }
-
-                }
 
             }
         } catch (Exception ex) {
@@ -1273,25 +1176,11 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
     }
 
     @Override
-    public void getSmartConnectServers() {
-        repository.getSmartConnect(null, new GeneralCallback<SmartConnectResponse>() {
+    public void getServer() {
+        repository.getServer(null, new GeneralCallback<SmartConnectResponse>() {
             @Override
             public void onSuccess(SmartConnectResponse responseObject) {
-                Utilities.saveObject(activity, Constants.KEY_SMART_CONNECT_SERVERS, responseObject);
 
-                List<SmartConnect> smartConnectList = responseObject.getBody().getSmartConnect();
-
-                SmartConnect smartConnect = null;
-
-                for (int i = 0; i < smartConnectList.size(); i++) {
-                    if (smartConnectList.get(i).getProtocol_number() == ConnectionProfile.getConnectingProfile().getProtocolNumber1()) {
-                        smartConnect = smartConnectList.get(i);
-                    }
-                }
-
-                if (smartConnect != null) {
-                    Log.e("smartConnect", smartConnect.getDns());
-                }
             }
 
             @Override
@@ -1322,7 +1211,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
     }
 
 
-    public void startDialingSmartConnect(SmartConnect smartConnect, int protocol_number) {
+    public void startDialingServer(Server server) {
 
 //        protocolRepository.getProtocolByNumber(String.valueOf(protocol_number), new com.datalayermodule.db.callbacks.GeneralCallback<ProtocolTable>() {
 //            @Override
@@ -1372,8 +1261,10 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
 
     public void sendConnectedNotification(final Context context, String connectedTo) {
 
-        if(ConnectionProfile.getConnectingProfile().isSmartConnectEnabled()) {
-            connectedTo = "Smart Connect";
+        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+            connectedTo = Constants.CHANNEL_TYPE;
+        }else{
+            connectedTo =  Constants.COUNTRY_TYPE;
         }
 
         NotificationCompat.Builder mBuilder =

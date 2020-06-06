@@ -62,7 +62,6 @@ public class QuickConnectFragment extends BaseFragment implements QuickConnectCo
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         AppController.get(getActivity()).getComponent().injectQuickConnectFragment(this);
-        mPresenter = new QuickConnectPresenter(this, getActivity(), ivacyRepository, binding);
         mPresenter.startTextAnimation();
         mPresenter.startBottomAnimation();
 
@@ -76,7 +75,6 @@ public class QuickConnectFragment extends BaseFragment implements QuickConnectCo
         mTracker = application.getDefaultTracker();
         onClickInit();
 
-        QuickConnectPresenter.updateBottomView(getActivity(), false);
 
     }
 
@@ -111,7 +109,6 @@ public class QuickConnectFragment extends BaseFragment implements QuickConnectCo
 
     @Override
     public void onAutoConnect() {
-        QuickConnectPresenter.manualDisconnect = true;
         mPresenter.onConnectClick();
     }
 

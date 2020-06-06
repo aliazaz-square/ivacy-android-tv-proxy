@@ -139,7 +139,7 @@ public class LoginPresenter implements LoginContract.Presenter {
                 public void onSuccess(final UserModel userResponseObject) {
 
 
-                    if (userResponseObject.getiIsPremium() == 1) {
+                    if (userResponseObject.getIsPremium() == 1) {
 
                         Utilities.saveData(mTvActivity
                                 , Constants.EMAIL_ID
@@ -169,15 +169,16 @@ public class LoginPresenter implements LoginContract.Presenter {
                         ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
                         ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
                         ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstname());
-                        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastname());
+                        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
+                        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
                         ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
                         ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getiIsPremium());
+                        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
                         ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
                         ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
                         ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());
                         ConnectionProfile.getConnectingProfile().setsGUID(userResponseObject.getsGUID());
+                        ConnectionProfile.getConnectingProfile().setSubscriptionId(userResponseObject.getSubscriberId());
 
                         MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
 
@@ -334,17 +335,16 @@ public class LoginPresenter implements LoginContract.Presenter {
                                 userResponseObject.setEmail(responseObject.getBody().getSEmail());
                                 userResponseObject.setClientId(responseObject.getBody().getIClientId()+"");
                                 userResponseObject.setUuid(responseObject.getBody().getSUuid());
-                                userResponseObject.setFirstname(responseObject.getBody().getSFirstName());
-                                userResponseObject.setLastname(responseObject.getBody().getSLastName());
+                                userResponseObject.setFirstName(responseObject.getBody().getSFirstName());
+                                userResponseObject.setLastName(responseObject.getBody().getSLastName());
                                 userResponseObject.setUsername(responseObject.getBody().getSUserName());
                                 userResponseObject.setPlan(responseObject.getBody().getSPlan());
                                 userResponseObject.setExpiry(responseObject.getBody().getSExpiry());
-                                userResponseObject.setiIsPremium(responseObject.getBody().getIIsPremium());
+                                userResponseObject.setIsPremium(responseObject.getBody().getIIsPremium());
                                 userResponseObject.setsVPNUserName(responseObject.getBody().getSVPNUserName());
                                 userResponseObject.setsVPNPassword(responseObject.getBody().getSVPNPassword());
                                 userResponseObject.setsGUID(responseObject.getBody().getSGUID());
                                 userResponseObject.setsSKU(responseObject.getBody().getSSKU());
-
 
                                 Utilities.saveData(mTvActivity
                                         , Constants.EMAIL_ID
@@ -370,11 +370,11 @@ public class LoginPresenter implements LoginContract.Presenter {
                                 ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
                                 ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
                                 ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                                ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstname());
-                                ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastname());
+                                ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
+                                ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
                                 ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
                                 ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                                ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getiIsPremium());
+                                ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
                                 ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
                                 ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
                                 ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());

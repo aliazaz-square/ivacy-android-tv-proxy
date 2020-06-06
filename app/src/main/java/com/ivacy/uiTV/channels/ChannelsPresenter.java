@@ -106,7 +106,6 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
 
     private void setConnectionProfile(Channel channel) {
         if (!TextUtils.isEmpty(channel.getName())) {
-            ConnectionProfile.getConnectingProfile().setSmartConnectEnabled(true);
             ConnectionProfile.getConnectingProfile().setChannelId(channel.getCode());
             ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_STREAMING_TYPE);
             ConnectionProfile.getConnectingProfile().setChannelName(channel.getName());

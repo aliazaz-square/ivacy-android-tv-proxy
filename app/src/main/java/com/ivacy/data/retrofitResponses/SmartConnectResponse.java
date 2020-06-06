@@ -4,10 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import com.google.gson.annotations.Expose;
-import com.google.gson.annotations.SerializedName;
-import com.ivacy.data.models.Body;
 import com.ivacy.data.models.Header;
-import com.ivacy.data.models.HelpBody;
 import com.ivacy.data.models.SmartConnectBody;
 import com.squareup.moshi.Json;
 
@@ -16,9 +13,7 @@ import com.squareup.moshi.Json;
  */
 
 
-
-public class SmartConnectResponse implements Parcelable
-{
+public class SmartConnectResponse implements Parcelable {
 
     @Json ( name = "header")
     @Expose

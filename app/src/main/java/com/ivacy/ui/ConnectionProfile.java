@@ -1,24 +1,11 @@
 package com.ivacy.ui;
 
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.text.TextUtils;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.annotations.Expose;
 import com.ivacy.AppController;
 import com.ivacy.common.Utilities;
-import com.ivacy.data.models.UserModel;
-import com.squareup.moshi.Json;
-
-import org.json.JSONStringer;
-
 import java.io.Serializable;
-import java.lang.reflect.Modifier;
-
-import static java.lang.reflect.Modifier.TRANSIENT;
 
 
 /**
@@ -27,63 +14,22 @@ import static java.lang.reflect.Modifier.TRANSIENT;
 
 public class ConnectionProfile implements Serializable {
     private static ConnectionProfile connectionProfile;
-    private int purposeId;
     private String purposeName ="";
 
     private String channelId="";
     private String channelName="";
 
-    private String moodNameDashboard ="";
-    private int defaultProtocolId;
-    private String recommendedProtocolId;
-
-    private String purposeIcon ="";
-
-    private int categoryId;
-    private int itemId;
-    private String itemName;
-
     private String countryId="";
     private String countryName ="";
     private int countryIcon;
-    private int cityId;
-    private String cityName ="";
-    private String countryBackgroundUrl;
-    private String countryBackgroundBitmap;
+
     private String iso2="";
 
-    private int protocolId;
-    private String protocolName ="";
-
-    private int protocolNumber1;
-    private int protocolNumber2;
-    private int protocolNumber3;
-
-    private int protocolSwitchNumber;
-
-    private int actionType=0;
-
-    private String launchUrl="";
     private String launchPackageName="";
 
-    private String mood_dashboard_dialogtitle="";
-    private String mood_dashboard_dialogaction="";
-
-    private boolean isMultiPortEnabled;
-    private boolean isAutomaticPortEnabled;
     private int customPort;
 
-    private boolean isSplitTunnelingEnabled;
-
-    private boolean isSmartConnectEnabled;
-
-    private boolean isSmartTorrentingEnabled;
-
-    private boolean isIKSEnabled;
-
-    private String advanceFeatureJSON;
-    private String advanceFeatureId;
-
+    private int connectionAttempt;
 
     // User Details
     private String email ="";
@@ -114,20 +60,20 @@ public class ConnectionProfile implements Serializable {
 
     private String selectedServerType;
 
+    private int iSubscriptionId;
 
     public static ConnectionProfile getConnectingProfile() {
         if (connectionProfile == null) {
             connectionProfile = new ConnectionProfile();
 
-
             String compare = Utilities.getSaveData(AppController.getInstance().getApplicationContext(),Constants.CONNECTED_PROFILE);
 
-            if(compare != null){
-                if(!compare.equals("")){
+
+                if(compare != null && !compare.equals("")){
                     String str = Utilities.getSaveData(AppController.getInstance().getApplicationContext(),Constants.CONNECTED_PROFILE);
                     setConnectionProfile(Utilities.getObjectFromGSON(str, ConnectionProfile.class));
                 }
-            }
+
 
         }
 
@@ -144,57 +90,12 @@ public class ConnectionProfile implements Serializable {
     }
 
 
-    public String getRecommendedProtocolId() {
-        return recommendedProtocolId;
-    }
-
-    public void setRecommendedProtocolId(String recommendedProtocolId) {
-        this.recommendedProtocolId = recommendedProtocolId;
-        saveConnectionProfile();
-    }
-
-    public int getPurposeId() {
-        return purposeId;
-    }
-
-    public void setPurposeId(int purposeId) {
-        this.purposeId = purposeId;
-        saveConnectionProfile();
-    }
-
     public String getPurposeName() {
         return purposeName;
     }
 
     public void setPurposeName(String purposeName) {
         this.purposeName = purposeName;
-        saveConnectionProfile();
-    }
-
-    public int getDefaultProtocolId() {
-        return defaultProtocolId;
-    }
-
-    public void setDefaultProtocolId(int defaultProtocolId) {
-        this.defaultProtocolId = defaultProtocolId;
-        saveConnectionProfile();
-    }
-
-    public int getCategoryId() {
-        return categoryId;
-    }
-
-    public void setCategoryId(int categoryId) {
-        this.categoryId = categoryId;
-        saveConnectionProfile();
-    }
-
-    public int getItemId() {
-        return itemId;
-    }
-
-    public void setItemId(int itemId) {
-        this.itemId = itemId;
         saveConnectionProfile();
     }
 
@@ -225,23 +126,6 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public String getCountryBackgroundUrl() {
-        return countryBackgroundUrl;
-    }
-
-    public void setCountryBackgroundUrl(String countryBackgroundUrl) {
-        this.countryBackgroundUrl = countryBackgroundUrl;
-        saveConnectionProfile();
-    }
-
-    public int getProtocolId() {
-        return protocolId;
-    }
-
-    public void setProtocolId(int protocolId) {
-        this.protocolId = protocolId;
-        saveConnectionProfile();
-    }
 
     public String getChannelId() {
         return channelId;
@@ -251,25 +135,6 @@ public class ConnectionProfile implements Serializable {
         this.channelId = channelId;
         saveConnectionProfile();
     }
-
-    public int getProtocolNumber1() {
-        return protocolNumber1;
-    }
-
-    public void setProtocolNumber1(int protocolNumber1) {
-        this.protocolNumber1 = protocolNumber1;
-        saveConnectionProfile();
-    }
-
-    public String getProtocolName() {
-        return protocolName;
-    }
-
-    public void setProtocolName(String protocolName) {
-        this.protocolName = protocolName;
-        saveConnectionProfile();
-    }
-
 
     public String getEmail() {
         return email;
@@ -289,51 +154,6 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public String getMoodNameDashboard() {
-        return moodNameDashboard;
-    }
-
-    public void setMoodNameDashboard(String moodNameDashboard) {
-        this.moodNameDashboard = moodNameDashboard;
-        saveConnectionProfile();
-    }
-
-    public int getActionType() {
-        return actionType;
-    }
-
-    public void setActionType(int actionType) {
-        this.actionType = actionType;
-        saveConnectionProfile();
-    }
-
-    public String getMood_dashboard_dialogtitle() {
-        return mood_dashboard_dialogtitle;
-    }
-
-    public void setMood_dashboard_dialogtitle(String mood_dashboard_dialogtitle) {
-        this.mood_dashboard_dialogtitle = mood_dashboard_dialogtitle;
-        saveConnectionProfile();
-    }
-
-    public String getMood_dashboard_dialogaction() {
-        return mood_dashboard_dialogaction;
-    }
-
-    public void setMood_dashboard_dialogaction(String mood_dashboard_dialogaction) {
-        this.mood_dashboard_dialogaction = mood_dashboard_dialogaction;
-        saveConnectionProfile();
-    }
-
-    public String getPurposeIcon() {
-        return purposeIcon;
-    }
-
-    public void setPurposeIcon(String purposeIcon) {
-        this.purposeIcon = purposeIcon;
-        saveConnectionProfile();
-    }
-
     public String getLaunchPackageName() {
         return launchPackageName;
     }
@@ -343,83 +163,12 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public String getLaunchUrl() {
-        return launchUrl;
-    }
-
-    public void setLaunchUrl(String launchUrl) {
-        this.launchUrl = launchUrl;
-        saveConnectionProfile();
-    }
-
-    public int getProtocolNumber2() {
-        return protocolNumber2;
-    }
-
-    public void setProtocolNumber2(int protocolNumber2) {
-        this.protocolNumber2 = protocolNumber2;
-        saveConnectionProfile();
-    }
-
-    public int getProtocolNumber3() {
-        return protocolNumber3;
-    }
-
-    public void setProtocolNumber3(int protocolNumber3) {
-        this.protocolNumber3 = protocolNumber3;
-        saveConnectionProfile();
-    }
-
     public String getIso2() {
         return iso2;
     }
 
     public void setIso2(String iso2) {
         this.iso2 = iso2;
-        saveConnectionProfile();
-    }
-
-    public String getItemName() {
-        return itemName;
-    }
-
-    public void setItemName(String itemName) {
-        this.itemName = itemName;
-        saveConnectionProfile();
-    }
-
-    public String getCountryBackgroundBitmap() {
-        return countryBackgroundBitmap;
-    }
-
-    public void setCountryBackgroundBitmap(String countryBackgroundBitmap) {
-        this.countryBackgroundBitmap = countryBackgroundBitmap;
-        saveConnectionProfile();
-    }
-
-    public boolean isMultiPortEnabled() {
-        return isMultiPortEnabled;
-    }
-
-    public void setMultiPortEnabled(boolean multiPortEnabled) {
-        isMultiPortEnabled = multiPortEnabled;
-        saveConnectionProfile();
-    }
-
-    public boolean isIKSEnabled() {
-        return isIKSEnabled;
-    }
-
-    public void setIKSEnabled(boolean IKSEnabled) {
-        isIKSEnabled = IKSEnabled;
-    }
-
-    public boolean isAutomaticPortEnabled() {
-        return isAutomaticPortEnabled;
-    }
-
-    public void setAutomaticPortEnabled(boolean automaticPortEnabled) {
-        isAutomaticPortEnabled = automaticPortEnabled;
         saveConnectionProfile();
     }
 
@@ -452,15 +201,6 @@ public class ConnectionProfile implements Serializable {
 
     }
 
-    public boolean isSmartTorrentingEnabled() {
-        return isSmartTorrentingEnabled;
-    }
-
-    public void setSmartTorrentingEnabled(boolean smartTorrentingEnabled) {
-        isSmartTorrentingEnabled = smartTorrentingEnabled;
-        saveConnectionProfile();
-    }
-
     public String getsGUID() {
         return sGUID;
     }
@@ -480,25 +220,6 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
 
     }
-
-    public boolean isSplitTunnelingEnabled() {
-        return isSplitTunnelingEnabled;
-    }
-
-    public void setSplitTunnelingEnabled(boolean splitTunnelingEnabled) {
-        isSplitTunnelingEnabled = splitTunnelingEnabled;
-        saveConnectionProfile();
-    }
-
-    public boolean isSmartConnectEnabled() {
-        return isSmartConnectEnabled;
-    }
-
-    public void setSmartConnectEnabled(boolean smartConnectEnabled) {
-        isSmartConnectEnabled = smartConnectEnabled;
-        saveConnectionProfile();
-    }
-
 
     public String getUuid() {
         return uuid;
@@ -563,45 +284,9 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public int getCityId() {
-        return cityId;
-    }
-
-    public void setCityId(int cityId) {
-        this.cityId = cityId;
-        saveConnectionProfile();
-    }
-
-    public String getCityName() {
-        return cityName;
-    }
-
-    public void setCityName(String cityName) {
-        this.cityName = cityName;
-        saveConnectionProfile();
-    }
-
-    public String getAdvanceFeatureJSON() {
-        return advanceFeatureJSON;
-    }
-
-    public void setAdvanceFeatureJSON(String advanceFeatureJSON) {
-        this.advanceFeatureJSON = advanceFeatureJSON;
-        saveConnectionProfile();
-    }
-
-    public String getAdvanceFeatureId() {
-        return advanceFeatureId;
-    }
-
-    public void setAdvanceFeatureId(String advanceFeatureId) {
-        this.advanceFeatureId = advanceFeatureId;
-        saveConnectionProfile();
-    }
-
     public String getSelectedServerType() {
         if(TextUtils.isEmpty(selectedServerType)){
-            return "Smart Connect";
+            return Constants.COUNTRY_TYPE;
         }
         return selectedServerType;
     }
@@ -611,21 +296,31 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public int getProtocolSwitchNumber() {
-        return protocolSwitchNumber;
-    }
-
-    public void setProtocolSwitchNumber(int protocolSwitchNumber) {
-        this.protocolSwitchNumber = protocolSwitchNumber;
-        saveConnectionProfile();
-    }
-
     public String getChannelName() {
         return channelName;
     }
 
     public void setChannelName(String channelName) {
         this.channelName = channelName;
+        saveConnectionProfile();
+
+    }
+
+    public int getConnectionAttempt() {
+        return connectionAttempt;
+    }
+
+    public void setConnectionAttempt(int connectionAttempt) {
+        this.connectionAttempt = connectionAttempt;
+        saveConnectionProfile();
+    }
+
+    public int getSubscriptionId() {
+        return iSubscriptionId;
+    }
+
+    public void setSubscriptionId(int iSubscriptionId) {
+        this.iSubscriptionId = iSubscriptionId;
         saveConnectionProfile();
 
     }

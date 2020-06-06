@@ -230,33 +230,10 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
                     , Constants.PASSWORD, Utilities.getSaveData(context, Constants.IVACY_VPN_PASSWORD));
         }
 
-        if (!TextUtils.isEmpty(Utilities.getSaveData(context, Constants.KEY_USER_PROTOCOL))) {
-            Utilities.saveData(context
-                    , Constants.KEY_USER_PROTOCOL, Utilities.getSaveData(context, Constants.KEY_USER_PROTOCOL));
-
-            String user_protocol = Utilities.getSaveData(context, Constants.KEY_USER_PROTOCOL);
-            if (user_protocol != null) {
-                if (user_protocol.contains("tcp")) {
-                    ConnectionProfile.getConnectingProfile().setProtocolId(2);
-                    ConnectionProfile.getConnectingProfile().setProtocolNumber1(8);
-
-                } else if (user_protocol.contains("udp")) {
-                    ConnectionProfile.getConnectingProfile().setProtocolId(3);
-                    ConnectionProfile.getConnectingProfile().setProtocolNumber1(9);
-                }
-            }
-        }
-
-
         if (!TextUtils.isEmpty(Utilities.getSaveData(context, Constants.KEY_CUSTOM_PORT))) {
             Utilities.saveData(context
                     , Constants.KEY_CUSTOM_PORT, Utilities.getSaveData(context, Constants.KEY_CUSTOM_PORT));
         }
-
-        ConnectionProfile.getConnectingProfile().setSplitTunnelingEnabled(Utilities.getSavedBoolean(context, Constants.KEY_SPLIT_TUNNELING));
-        ConnectionProfile.getConnectingProfile().setIKSEnabled(Utilities.getSavedBoolean(context, Constants.KEY_IKS));
-        ConnectionProfile.getConnectingProfile().setMultiPortEnabled(Utilities.getSavedBoolean(context, Constants.KEY_MULTI_PORT));
-        ConnectionProfile.getConnectingProfile().setAutomaticPortEnabled(Utilities.getSavedBoolean(context, Constants.KEY_AUTOMATIC_PORT));
 
         if (!Utilities.getSavedBoolean(activity, Constants.KEY_FIRST_LAUNCH)) {
             final String email = Utilities.getSaveData(context, Constants.IVACY_VPN_USERNAME);
@@ -297,11 +274,11 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
                         ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
                         ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
                         ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstname());
-                        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastname());
+                        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
+                        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
                         ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
                         ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getiIsPremium());
+                        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
                         ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
                         ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
                         ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());

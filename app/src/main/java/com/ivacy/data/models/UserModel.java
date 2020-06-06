@@ -38,10 +38,10 @@ public class UserModel implements Parcelable {
     private String uuid;
     @Json(name = "sFirstName")
     @Expose
-    private String firstname;
+    private String sFirstName;
     @Json(name = "sLastName")
     @Expose
-    private String lastname;
+    private String sLastName;
     @Json(name = "sUserName")
     @Expose
     private String username;
@@ -66,6 +66,15 @@ public class UserModel implements Parcelable {
     @Json(name = "sSKU")
     @Expose
     private String sSKU;
+    @Json(name = "sAccessToken")
+    @Expose
+    private String sAccessToken;
+    @Json(name = "sRefreshToken")
+    @Expose
+    private String sRefreshToken;
+    @Json(name = "iSubscriberId")
+    @Expose
+    private int iSubscriberId;
 
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeValue(email);
@@ -100,28 +109,12 @@ public class UserModel implements Parcelable {
         this.uuid = uuid;
     }
 
-    public String getLastname() {
-        return lastname;
-    }
-
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
-    }
-
     public String getUsername() {
         return username;
     }
 
     public void setUsername(String username) {
         this.username = username;
-    }
-
-    public String getFirstname() {
-        return firstname;
-    }
-
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
     }
 
     public String getPlan() {
@@ -140,11 +133,11 @@ public class UserModel implements Parcelable {
         this.expiry = expiry;
     }
 
-    public int getiIsPremium() {
+    public int getIsPremium() {
         return iIsPremium;
     }
 
-    public void setiIsPremium(int iIsPremium) {
+    public void setIsPremium(int iIsPremium) {
         this.iIsPremium = iIsPremium;
     }
 
@@ -178,5 +171,29 @@ public class UserModel implements Parcelable {
 
     public void setsSKU(String sSKU) {
         this.sSKU = sSKU;
+    }
+
+    public int getSubscriberId() {
+        return iSubscriberId;
+    }
+
+    public void setSubscriberId(int iSubscriberId) {
+        this.iSubscriberId = iSubscriberId;
+    }
+
+    public String getLastName() {
+        return sLastName;
+    }
+
+    public void setLastName(String sLastName) {
+        this.sLastName = sLastName;
+    }
+
+    public String getFirstName() {
+        return sFirstName;
+    }
+
+    public void setFirstName(String sFirstName) {
+        this.sFirstName = sFirstName;
     }
 }

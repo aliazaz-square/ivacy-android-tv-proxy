@@ -98,7 +98,7 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
         if(userModel != null){
             binding.tvEmail.setText(Utilities.getSaveData(this, Constants.EMAIL_ID));
 
-            if(userModel.getiIsPremium()<1){
+            if(userModel.getIsPremium()<1){
                 binding.lblPremium.setText(getString(R.string.non_premium_user));
             }else{
                 binding.lblPremium.setText(getString(R.string.premium_user));

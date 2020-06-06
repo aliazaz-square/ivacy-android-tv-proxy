@@ -853,7 +853,7 @@ public class RemoteDataSource implements RemoteDataInterface {
     }
 
     @Override
-    public void getSmartConnect(final ProgressDialog progress, final @NonNull GeneralCallback<SmartConnectResponse> callback) {
+    public void getServer(final ProgressDialog progress, final @NonNull GeneralCallback<SmartConnectResponse> callback) {
 
         if (!Utilities.connection(context) || !isNetworkConnected()) {
             try {

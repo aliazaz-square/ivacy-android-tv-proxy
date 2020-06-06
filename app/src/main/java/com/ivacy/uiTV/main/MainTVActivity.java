@@ -61,7 +61,6 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
     @Override
     public void initPurposeStreamingForTv() {
         ConnectionProfile.getConnectingProfile().setPurposeName(getString(R.string.start_streaming));
-        ConnectionProfile.getConnectingProfile().setPurposeId(1);
     }
 
     public enum ConnectionButtonState {
@@ -357,13 +356,13 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
             }
         });
 
-        mTvPresenter.getSmartConnectServers();
+        mTvPresenter.getServer();
 
     }
 
     public static void updateCountryInTvView(boolean makeConnection) {
-        if(ConnectionProfile.getConnectingProfile().isSmartConnectEnabled()){
-            binding.iAppBar.contentMain.btCountrySelection.setText(R.string.automatic);
+        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
+            binding.iAppBar.contentMain.btCountrySelection.setText(ConnectionProfile.getConnectingProfile().getChannelName());
         }else{
             binding.iAppBar.contentMain.btCountrySelection.setText(ConnectionProfile.getConnectingProfile().getCountryName());
         }

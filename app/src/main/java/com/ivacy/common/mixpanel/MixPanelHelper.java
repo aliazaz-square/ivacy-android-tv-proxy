@@ -18,7 +18,6 @@ import com.ivacy.common.Utilities;
 import com.ivacy.inappUtils.Purchase;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.main.quickConnect.QuickConnectPresenter;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
 
 import org.json.JSONException;
@@ -165,12 +164,8 @@ public class MixPanelHelper {
                 properties.put(EventProperties.VersionAndroid, Utilities.getAppVersion(context));
                 properties.put(EventProperties.OperatingSystem, OPERATING_SYSTEM);
                 properties.put(EventProperties.OSVersionAndroid, Build.VERSION.RELEASE);
-                properties.put(EventProperties.SelectedProtocol, ConnectionProfile.getConnectingProfile().getProtocolName());
                 properties.put(EventProperties.Username, ConnectionProfile.getConnectingProfile().getEmail());
                 properties.put(EventProperties.SessionId, Utilities.getSaveData(context, Constants.SESSION_ID));
-                properties.put(EventProperties.IsMultiPortEnabled, ConnectionProfile.getConnectingProfile().isMultiPortEnabled());
-                properties.put(EventProperties.IsIksEnabled, Utilities.getSavedBoolean(context, Constants.KEY_IKS));
-                properties.put(EventProperties.IsSplitTunnelingEnabled, ConnectionProfile.getConnectingProfile().isSplitTunnelingEnabled());
                 properties.put(EventProperties.IsoCode, Utilities.getSaveData(context, Constants.ISO_CODE));
 
             } catch (JSONException e) {
@@ -205,47 +200,24 @@ public class MixPanelHelper {
 
                     if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getSelectedServerType())) {
                         properties.put(EventProperties.SelectedServerType, ConnectionProfile.getConnectingProfile().getSelectedServerType());
-                        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("City")){
-                            properties.put(EventProperties.SelectedCity, ConnectionProfile.getConnectingProfile().getCityName());
-                            properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getCountryName());
-                        }
 
-                        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Purpose")){
+                        if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getPurposeName())){
                             properties.put(EventProperties.SelectedPurpose, ConnectionProfile.getConnectingProfile().getPurposeName());
-                            properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getCountryName());
                         }
 
-                        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Country")){
+                        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
+                            properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getChannelName());
+                        }else {
                             properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getCountryName());
                         }
 
 
                     }
 
-                    if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getProtocolName()))
-                        properties.put(EventProperties.SelectedProtocol, ConnectionProfile.getConnectingProfile().getProtocolName());
-
-
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
             }
-
-//            if (eventName != VPN_CONNECT) {
-//                LastConnectionDetail mConnectionDetail = LastConnectionDetail.getInstance(context);
-//                if (mConnectionDetail != null) {
-//                    properties.put(SelectedCountry.getValue(), mConnectionDetail.getCountryName());
-//                    properties.put(SelectedCity.getValue(), mConnectionDetail.getCityName());
-//                    properties.put(SelectedPurpose.getValue(), mConnectionDetail.getPurposeName());
-//                    if (MainActivity.CONNECTION_TYPE != null)
-//                        properties.put(SelectedServerType.getValue(), MainActivity.CONNECTION_TYPE.getValue());
-//                    properties.put(ServerAddress.getValue(), mConnectionDetail.getDns());
-//                    properties.put(LastConnectionTime.getValue(), convertMilliSecToDate(mConnectionDetail.getLastConnectionTime()));
-//                    if (mConnectionDetail.getTimeToConnectLastServer() > 0)
-//                        properties.put(TimeTakenToConnectLastServer.getValue(), mConnectionDetail.getTimeToConnectLastServer());
-//                }
-//            }
-
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -361,35 +333,19 @@ public class MixPanelHelper {
         /**
          * Removed VPN_CONNECTED event.
          */
-
-        QuickConnectPresenter.isUnableToConnectCalled = false;
         JSONObject properties = new JSONObject();
-        //properties.put(EventProperties.BeforeConnectionIPAddress, beforeConnectionIPAddress);
-        //properties.put(EventProperties.AfterConnectionIPAddress, afterConnectionIPAddress);
-        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getAdvanceFeatureJSON())) {
-            properties.put(EventProperties.IsSecureDownloadingEnabled, true);
-        } else {
-            properties.put(EventProperties.IsSecureDownloadingEnabled, false);
-        }
 
         if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getSelectedServerType())) {
-            if (!ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Smart Connect")) {
-                properties.put(EventProperties.SelectedCountry, selectedCountryName);
+            if (!ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+                properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getChannelName());
+            }else{
+                properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getCountryName());
             }
         }
 
         properties.put(EventProperties.AfterConnectionCountry, afterConnectionCountry);
         properties.put(EventProperties.TotalTimeTakenToConnect, totalTimeTakenToConnect);
         properties.put(EventProperties.VPNServerType, AppController.getInstance().getAtomManager().getLastDialedHostServerType());
-        if( !TextUtils.isEmpty(AppController.getInstance().getAtomManager().getLastDialedHostMethod())) {
-            properties.put(EventProperties.VPNSpeedTestMethod, AppController.getInstance().getAtomManager().getLastDialedHostMethod());
-        }else{
-
-            if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Smart Connect")) {
-                properties.put(EventProperties.VPNSpeedTestMethod, "SC");
-            }
-
-        }
         properties.put(EventProperties.ServerAddress, AppController.getInstance().getAtomManager().getLastDialedHost());
 
         // New added properties
@@ -397,18 +353,6 @@ public class MixPanelHelper {
         properties.put(EventProperties.IsConnectedWithFailOver, isConnectedWithFailOver);
         properties.put(EventProperties.IsDialedWithFailOver, isDialedWithFailOver);
 
-        if(protocol!=null) {
-            properties.put(EventProperties.DialedProtocol, protocol.getName());
-            if (protocol.getProtocol().equalsIgnoreCase(ConnectionProfile.getConnectingProfile().getProtocolName())) {
-                properties.put(EventProperties.IsDialedWithSelectedProtocol, true);
-            } else {
-                properties.put(EventProperties.IsDialedWithSelectedProtocol, false);
-            }
-        }else{
-            properties.put(EventProperties.IsDialedWithSelectedProtocol, true);
-            properties.put(EventProperties.DialedProtocol, "");
-
-        }
         properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
         properties.put(EventProperties.SourceISP, sourceISP);
         properties.put("time",getTime());
@@ -425,7 +369,6 @@ public class MixPanelHelper {
      */
     public static void trackVpnConnectEvent(String destinationCountryName, int connectionAttempts) throws JSONException {
         hasDisconnectedOnce = false;
-        QuickConnectPresenter.isUnableToConnectCalled = false;
         JSONObject properties = new JSONObject();
         if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getSelectedServerType())) {
             if (!ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Smart Connect")) {
@@ -433,11 +376,6 @@ public class MixPanelHelper {
             }
         }
 
-        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getAdvanceFeatureJSON())) {
-            properties.put(EventProperties.IsSecureDownloadingEnabled, true);
-        } else {
-            properties.put(EventProperties.IsSecureDownloadingEnabled, false);
-        }
         properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
         properties.put("time",getTime());
         track(Event.VPN_CONNECT, properties);
@@ -449,7 +387,6 @@ public class MixPanelHelper {
      * @throws JSONException
      */
     public static void trackVpnDisconnectedEvent(boolean isDisconnectedManually, long sessionLength) throws JSONException {
-        QuickConnectPresenter.isUnableToConnectCalled = false;
         JSONObject properties = new JSONObject();
         properties.put(EventProperties.IsDisconnectedManually, isDisconnectedManually);
         properties.put(EventProperties.ConnectionSessionLength, sessionLength);
@@ -457,15 +394,6 @@ public class MixPanelHelper {
 
         if (!TextUtils.isEmpty(AppController.getInstance().getAtomManager().getLastDialedHostServerType())) {
             properties.put(EventProperties.VPNServerType, AppController.getInstance().getAtomManager().getLastDialedHostServerType());
-        }
-
-        if( !TextUtils.isEmpty(AppController.getInstance().getAtomManager().getLastDialedHostMethod())) {
-            properties.put(EventProperties.VPNSpeedTestMethod, AppController.getInstance().getAtomManager().getLastDialedHostMethod());
-        }else{
-
-            if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Smart Connect")) {
-                properties.put(EventProperties.VPNSpeedTestMethod, "SC");
-            }
         }
 
         track(Event.VPN_DISCONNECTED, properties);
@@ -551,7 +479,6 @@ public class MixPanelHelper {
      */
     public static void trackVPNConnectionCancelledEvent() throws JSONException {
 
-        QuickConnectPresenter.isUnableToConnectCalled = false;
         JSONObject properties = new JSONObject();
         properties.put("time",getTime());
         track(Event.VPNConnectionCancelled, properties);
@@ -593,7 +520,6 @@ public class MixPanelHelper {
      */
     public static void trackVpnErrorEvent(int vpnErrorCode, String vpnErrorMessage, String vpnNetworkException,
                                           int connectionAttempts, boolean isUTCShownToUser, String sourceISP, ConnectionDetails connectionDetails, Protocol protocol, boolean isDialedWithFailOver) throws JSONException {
-        QuickConnectPresenter.isUnableToConnectCalled = true;
         JSONObject properties = new JSONObject();
         properties.put(EventProperties.VPNErrorCode, vpnErrorCode);
         properties.put(EventProperties.VPNErrorMessage, vpnErrorMessage);
@@ -601,47 +527,18 @@ public class MixPanelHelper {
             properties.put(EventProperties.VPNNetworkException, vpnErrorMessage);
         }
 
-        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getAdvanceFeatureJSON())) {
-            properties.put(EventProperties.IsSecureDownloadingEnabled, true);
-        } else {
-            properties.put(EventProperties.IsSecureDownloadingEnabled, false);
-        }
-
         if (connectionDetails != null) {
             properties.put(EventProperties.VPNServerType, connectionDetails.getServerType());
             properties.put(EventProperties.ServerAddress, connectionDetails.getServerAddress());
-//            if(!TextUtils.isEmpty(connectionDetails.getSpeedTestMethod())) {
-//                properties.put(EventProperties.VPNSpeedTestMethod, connectionDetails.getSpeedTestMethod());
-//            }else{
-//                if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Smart Connect")) {
-//                    properties.put(EventProperties.VPNSpeedTestMethod, "SC");
-//                }
-//            }
         } else {
             properties.put(EventProperties.VPNServerType, "");
-            properties.put(EventProperties.VPNSpeedTestMethod, "");
             properties.put(EventProperties.ServerAddress, "");
 
-            if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Smart Connect")) {
-                properties.put(EventProperties.VPNSpeedTestMethod, "SC");
-            }
         }
 
         // New added properties
         properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
         properties.put(EventProperties.IsDialedWithFailOver, isDialedWithFailOver);
-        if(protocol!=null) {
-            properties.put(EventProperties.DialedProtocol, protocol.getName());
-            if (protocol.getProtocol().equalsIgnoreCase(ConnectionProfile.getConnectingProfile().getProtocolName())) {
-                properties.put(EventProperties.IsDialedWithSelectedProtocol, true);
-            } else {
-                properties.put(EventProperties.IsDialedWithSelectedProtocol, false);
-            }
-        }else{
-            properties.put(EventProperties.DialedProtocol, "");
-            properties.put(EventProperties.IsDialedWithSelectedProtocol, true);
-
-        }
         properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
         properties.put(EventProperties.SourceISP, sourceISP);
         properties.put(EventProperties.IsUTCShownToUser, isUTCShownToUser);
@@ -659,16 +556,6 @@ public class MixPanelHelper {
         properties.put(EventProperties.VPNErrorMessage, vpnErrorMessage);
         track(Event.VPN_UNABLE_TO_CONNECT, properties);
     }
-
-    /**
-     * @throws JSONException
-     */
-    public static void trackIKSEvent() throws JSONException {
-        JSONObject properties = new JSONObject();
-        properties.put(EventProperties.IsIksEnabled, Utilities.getSavedBoolean(AppController.getInstance(), Constants.KEY_IKS));
-        track(Event.IKS, properties);
-    }
-
 
     /**
      * @param
@@ -762,36 +649,27 @@ public class MixPanelHelper {
     @StringDef({})
     @Retention(RetentionPolicy.SOURCE)
     @interface EventProperties {
-        String SelectedProtocol = NAMESPACE_PROPERTIES + "SelectedProtocol";
+        String SelectedChannel = NAMESPACE_PROPERTIES + "SelectedChannel";
         String SelectedCountry = NAMESPACE_PROPERTIES + "SelectedCountry";
         String SelectedPurpose = NAMESPACE_PROPERTIES + "SelectedPurpose";
-        String SelectedCity = NAMESPACE_PROPERTIES + "SelectedCity";
 
         String VpnStatus = NAMESPACE_PROPERTIES + "VpnStatus";
         String DeviceType = NAMESPACE_PROPERTIES + "DeviceType";
         String VersionAndroid = NAMESPACE_PROPERTIES + "VersionAndroid";
         String Username = NAMESPACE_PROPERTIES + "Username";
         String UserClientId = NAMESPACE_PROPERTIES + "UserClientId";
-        // String UserType  =NAMESPACE_PROPERTIES+"UserType";
-        //String SelectedCity  =NAMESPACE_PROPERTIES+"SelectedCity";
-        // String SelectedPurpose  =NAMESPACE_PROPERTIES+"SelectedPurpose";
         String OperatingSystem = NAMESPACE_PROPERTIES + "OperatingSystem";
         String OSVersionAndroid = NAMESPACE_PROPERTIES + "OSVersionAndroid";
         String LoginErrorMessage = NAMESPACE_PROPERTIES + "LoginErrorMessage";
         String VPNErrorMessage = NAMESPACE_PROPERTIES + "VPNErrorMessage";
         String VPNNetworkException = NAMESPACE_PROPERTIES + "VPNNetworkException";
         String VPNServerType = NAMESPACE_PROPERTIES + "VPNServerType";
-        String VPNSpeedTestMethod = NAMESPACE_PROPERTIES + "VPNSpeedTestMethod";
 
         String VPNErrorCode = NAMESPACE_PROPERTIES + "VPNErrorCode";
         String VersionFrom = NAMESPACE_PROPERTIES + "VersionFrom";
         String VersionTo = NAMESPACE_PROPERTIES + "VersionTo";
-        String UpdateNowClicked = NAMESPACE_PROPERTIES + "UpdateNowClicked";
-        // String CurrentLanguage  =NAMESPACE_PROPERTIES+"CurrentLanguage";
         String HelpURL = NAMESPACE_PROPERTIES + "HelpURL";
         String IsDisconnectedManually = NAMESPACE_PROPERTIES + "IsDisconnectedManually";
-        //String BeforeConnectionIPAddress = NAMESPACE_PROPERTIES + "BeforeConnectionIPAddress";
-        //String AfterConnectionIPAddress = NAMESPACE_PROPERTIES + "AfterConnectionIPAddress";
         String SelectedServerType = NAMESPACE_PROPERTIES + "SelectedServerType";
         String ApplicationLaunchTime = NAMESPACE_PROPERTIES + "ApplicationLaunchTime";
         String TotalSessionLength = NAMESPACE_PROPERTIES + "TotalSessionLength";
@@ -801,19 +679,12 @@ public class MixPanelHelper {
         String IsConnectionMadeInThisSession = NAMESPACE_PROPERTIES + "IsConnectionMadeInThisSession";
         String AfterConnectionCountry = NAMESPACE_PROPERTIES + "AfterConnectionCountry";
         String SessionId = NAMESPACE_PROPERTIES + "SessionId";
-        // String ChannelName=NAMESPACE_PROPERTIES+"SelectedChannelName";
         String IsUserFree = NAMESPACE_PROPERTIES + "IsUserFree";
         String IsUserExpired = NAMESPACE_PROPERTIES + "IsUserExpired";
-        String IsSecureDownloadingEnabled = NAMESPACE_PROPERTIES + "IsSecureDownloadingEnabled";
         String ServerAddress = NAMESPACE_PROPERTIES + "ServerAddress";
-        String IsIksEnabled = NAMESPACE_PROPERTIES + "IsIksEnabled";
-        String IsSplitTunnelingEnabled = NAMESPACE_PROPERTIES + "IsSplitTunnelingEnabled";
-        String IsMultiPortEnabled = NAMESPACE_PROPERTIES + "IsMultiPortEnabled";
         String ConnectionAttempts = NAMESPACE_PROPERTIES + "ConnectionAttempts";
         String IsUTCShownToUser = NAMESPACE_PROPERTIES + "IsUTCShownToUser";
         String SourceISP = NAMESPACE_PROPERTIES + "SourceISP";
-        String DialedProtocol = NAMESPACE_PROPERTIES + "DialedProtocol";
-        String IsDialedWithSelectedProtocol = NAMESPACE_PROPERTIES + "IsDialedWithSelectedProtocol";
         String IsConnectedWithFailOver = NAMESPACE_PROPERTIES + "IsConnectedWithFailOver";
 
 
@@ -852,18 +723,15 @@ public class MixPanelHelper {
         String VPN_CONNECT = NAMESPACE_EVENT + "VPNConnect";
         String VPN_CONNECTED = NAMESPACE_EVENT + "VPNConnected";
         String VPN_DISCONNECTED = NAMESPACE_EVENT + "VPNDisconnected";
-        //String PURPOSE_SELECTED = NAMESPACE_EVENT+"PurposeSelected";
         String LOGIN = NAMESPACE_EVENT + "Login";
         String LOGIN_FAILED = NAMESPACE_EVENT + "LoginFailed";
         String SUPPORT_TICKET = NAMESPACE_EVENT + "TicketSubmit";
-        //String COUNTRY_SELECTED = NAMESPACE_EVENT+"CountrySelected";
         String UPDATE_NOW = NAMESPACE_EVENT + "UpdateNow";
         String FEEDBACK = NAMESPACE_EVENT + "Feedback";
         String IVACY_HELP = NAMESPACE_EVENT + "IvacyHelp";
         String AppLaunch = NAMESPACE_EVENT + "AppLaunch";
         String AppExit = NAMESPACE_EVENT + "AppExit";
         String VPNConnectionCancelled = NAMESPACE_EVENT + "VPNConnectionCancelled";
-        //String PROTOCOL_SELECTED = NAMESPACE_EVENT+"SelectedProtocol";
         String IKS = NAMESPACE_EVENT + "IKS";
         String INAPP_BILLING = NAMESPACE_EVENT + "InAppBilling";
         String INVOICE_CREATED = NAMESPACE_EVENT + "InvoiceCreated";

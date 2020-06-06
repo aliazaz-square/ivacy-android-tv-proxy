@@ -63,7 +63,7 @@ public interface RemoteDataInterface {
 
     void addPayLoader(String iClientId, int iPackagePeriod,int iProductId,String sPayloaderHash, String sVersion,String sDeviceId,String sDeviceToken ,final ProgressDialog progress, HashMap<String, String> params, @NonNull GeneralCallback<MessageResponse> callback);
 
-    void getSmartConnect(ProgressDialog progress, @NonNull GeneralCallback<SmartConnectResponse> callback);
+    void getServer(ProgressDialog progress, @NonNull GeneralCallback<SmartConnectResponse> callback);
 
     void addPayment(String iClientId, int iPackagePeriod,double dPackagePrice, int iProductId, String sPackageCurrency, String sTransactionId, double dTransactionPrice , String sTransactionCurrency, String sPaymentSignature, String sPayloaderHash, String sDumpData, String sVersion,String sSKU,ProgressDialog progress, @NonNull GeneralCallback<UserResponse> callback);
 
