@@ -86,7 +86,7 @@ public class AppController extends MultiDexApplication {
 
             component = DaggerAppComponent.builder()
                     .applicationModule(new ApplicationModule(this))
-                    .ivacyNetworkModule(new IvacyNetworkModule(mApiUrls.getBase_url())).build();
+                    .ivacyNetworkModule(new IvacyNetworkModule(mApiUrls.getBaseUrl())).build();
 
             mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey());
             MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
@@ -145,7 +145,7 @@ public class AppController extends MultiDexApplication {
 
                             component = DaggerAppComponent.builder()
                                     .applicationModule(new ApplicationModule(getApplicationContext()))
-                                    .ivacyNetworkModule(new IvacyNetworkModule(apiUrls.getBase_url())).build();
+                                    .ivacyNetworkModule(new IvacyNetworkModule(apiUrls.getBaseUrl())).build();
                         }catch (Exception e){
                             e.printStackTrace();
                         }

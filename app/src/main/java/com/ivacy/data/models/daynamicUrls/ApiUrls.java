@@ -13,7 +13,8 @@ public class ApiUrls {
     String base_url = "https://apiv3.ivacy.com/",
             base_url_old ="https://apiv2.ivacy.com/",
             user_registerDevice = "registerDevice",
-            user_login = "login",
+            //user_login = "login",
+            user_login = "extensionLogin",
             user_signup = "signUp",
             user_getProfile = "getProfile",
             user_verifyGUID = "verifyGUID",
@@ -66,31 +67,32 @@ public class ApiUrls {
         editor.apply();
     }
 
-    public String getBase_url() {
+    public String getBaseUrl() {
         return base_url;
     }
 
-    public String getUser_registerDevice() {
+    public String getUserRegisterDevice() {
         return user_registerDevice;
     }
 
-    public String getUser_login() {
+    public String getUserLogin() {
+        user_login = "extensionLogin";
         return user_login;
     }
 
-    public String getUser_signup() {
+    public String getUserSignup() {
         return user_signup;
     }
 
-    public String getUser_getProfile() {
+    public String getUserProfile() {
         return user_getProfile;
     }
 
-    public String getUser_verifyGUID() {
+    public String getVerifyGUID() {
         return user_verifyGUID;
     }
 
-    public String getProduct_getProductPlans() {
+    public String getProductPlans() {
         return product_getProductPlans;
     }
 

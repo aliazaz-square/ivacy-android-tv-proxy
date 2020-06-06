@@ -3,8 +3,8 @@
 
     <item android:drawable="@drawable/orange_pressed_btn"
         android:state_pressed="true" />
-    <item android:drawable="@drawable/orange_focused_btn"
+    <item android:drawable="@drawable/orange_round_btn"
         android:state_focused="true" />
-    <item android:drawable="@drawable/orange_round_btn" />
+    <item android:drawable="@drawable/orange_focused_btn" />
 
 </selector>

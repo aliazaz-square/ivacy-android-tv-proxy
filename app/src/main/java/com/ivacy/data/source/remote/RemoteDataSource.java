@@ -165,7 +165,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             params.put(PRM_DEVICE_TOKEN, Utilities.getSaveData(context, Constants.DEVICE_TOKEN));
         }
 
-        Call<UserResponse> call = mApi.signUp(mApiUrls.getUser_signup(), getGeneralParams(params));
+        Call<UserResponse> call = mApi.signUp(mApiUrls.getUserSignup(), getGeneralParams(params));
         call.enqueue(new Callback<UserResponse>() {
             @Override
             public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
@@ -237,12 +237,12 @@ public class RemoteDataSource implements RemoteDataInterface {
                 params.put(PRM_DEVICE_TOKEN, Utilities.getSaveData(context, Constants.DEVICE_TOKEN));
             }
 
-            mApi.login(mApiUrls.getUser_login(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
+            mApi.login(mApiUrls.getUserLogin(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
                 @Override
                 public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
                     if (response.isSuccessful()) {
                         if (response.body()!=null && response.body().getHeader() != null) {
-                            if (response.body().getHeader().getCode() == 0) {
+                            if (response.body().getHeader().getCode() == 1) {
                                 callback.onSuccess(response.body().getUserModel());
                             } else {
                                 callback.onError(response.body().getHeader().getMessage());
@@ -424,7 +424,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
         params.put(PRM_DEVICE_TOKEN, deviceToken);
         params.put(PRM_CLIENT_ID, clientId);
-        mApi.registerDevice(mApiUrls.getUser_registerDevice(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
+        mApi.registerDevice(mApiUrls.getUserRegisterDevice(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
                 try {
@@ -547,7 +547,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         HashMap<String, String> params = new HashMap<>();
 
         params.put(PRM_CLIENT_ID, clientId);
-        mApi.getProfile(mApiUrls.getUser_getProfile(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
+        mApi.getProfile(mApiUrls.getUserProfile(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
             @Override
             public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
                 try {
@@ -720,7 +720,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             params.put(PRM_CLIENT_ID, clientId);
         }
         params.put(PRM_CURRENCY, currency);
-        mApi.getProductPlans(mApiUrls.getProduct_getProductPlans(), getGeneralParams(params)).enqueue(new Callback<ProductPlanResponse>() {
+        mApi.getProductPlans(mApiUrls.getProductPlans(), getGeneralParams(params)).enqueue(new Callback<ProductPlanResponse>() {
             @Override
             public void onResponse(Call<ProductPlanResponse> call, Response<ProductPlanResponse> response) {
                 try {
@@ -819,7 +819,7 @@ public class RemoteDataSource implements RemoteDataInterface {
         params.put(PRM_APP_VERSION, sVersion);
         params.put(PRM_DEVICE_ID, sDeviceId);
         params.put(PRM_DEVICE_TOKEN, sDeviceToken);
-        mApi.addPayLoader(mApiUrls.getProduct_getProductPlans(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
+        mApi.addPayLoader(mApiUrls.getProductPlans(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
             public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
                 try {
@@ -999,7 +999,7 @@ public class RemoteDataSource implements RemoteDataInterface {
 
         params.put(PRM_CLIENT_ID, Utilities.getSaveData(context, Constants.CLIENT_ID));
         params.put(PRM_GUID, guid);
-        mApi.verifyGuid(mApiUrls.getUser_verifyGUID(), getGeneralParams(params)).enqueue(new Callback<GuidResponse>() {
+        mApi.verifyGuid(mApiUrls.getVerifyGUID(), getGeneralParams(params)).enqueue(new Callback<GuidResponse>() {
             @Override
             public void onResponse(Call<GuidResponse> call, Response<GuidResponse> response) {
                 try {
