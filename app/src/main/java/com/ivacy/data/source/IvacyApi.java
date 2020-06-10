@@ -1,9 +1,9 @@
 package com.ivacy.data.source;
 
-import com.datalayermodule.models.AllJsonModel;
+import androidx.annotation.Keep;
+
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
-import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
@@ -11,6 +11,7 @@ import com.ivacy.data.retrofitResponses.MessageResponse;
 import com.ivacy.data.retrofitResponses.PSKResponse;
 import com.ivacy.data.retrofitResponses.ProductPlanResponse;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
+import com.ivacy.data.retrofitResponses.ServerResponse;
 import com.ivacy.data.retrofitResponses.SmartConnectResponse;
 import com.ivacy.data.retrofitResponses.UserResponse;
 
@@ -19,7 +20,10 @@ import java.util.Map;
 import retrofit2.Call;
 import retrofit2.http.FieldMap;
 import retrofit2.http.FormUrlEncoded;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.POST;
+import retrofit2.http.QueryMap;
 import retrofit2.http.Url;
 
 /**
@@ -28,13 +32,13 @@ import retrofit2.http.Url;
 
 public interface IvacyApi {
 
-    @FormUrlEncoded
-    @POST
-    Call<ChannelsBean> getAllChannels(@Url String url, @FieldMap Map<String, String> params);
+    @Keep
+    @GET
+    Call<ChannelsBean> getAllChannels(@Url String url, @QueryMap Map<String, String> params);
 
-    @FormUrlEncoded
-    @POST
-    Call<CountriesBean> getAllCountries(@Url String url, @FieldMap Map<String, String> params);
+    @Keep
+    @GET
+    Call<CountriesBean> getAllCountries(@Url String url, @QueryMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST
@@ -47,10 +51,6 @@ public interface IvacyApi {
     @FormUrlEncoded
     @POST
     Call<MessageResponse> appFeedBack(@Url String url,@FieldMap Map<String, String> params);
-
-    @FormUrlEncoded
-    @POST
-    Call<MessageResponse> requestChannel(@Url String url,@FieldMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST
@@ -71,6 +71,18 @@ public interface IvacyApi {
     @FormUrlEncoded
     @POST
     Call<PSKResponse> generatePSK(@Url String url,@FieldMap Map<String,String> params);
+
+    @Keep
+    @GET
+    Call<ServerResponse> getServer(@Url String url,
+                                  @Header("X-AccessToken") String accessToken,
+                                  @QueryMap Map<String, String> params);
+
+    @Keep
+    @GET
+    Call<ServerResponse> getChannelServer(@Url String url,
+                                   @Header("X-AccessToken") String accessToken,
+                                   @QueryMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST
@@ -95,30 +107,11 @@ public interface IvacyApi {
     @FormUrlEncoded
     @POST
     Call<GuidResponse> verifyGuid(@Url String url,@FieldMap Map<String, String> params);
-/*
-    @FormUrlEncoded
-    @POST("verifyAccount")
-    Call<UserResponse> verifyAccount(@FieldMap Map<String, String> params);
 
-    @FormUrlEncoded
-    @POST("createTicketInZendesk")
-    Call<SupportTicketResponse> createTicketInZendesk(@FieldMap Map<String, String> params);
-
-    @FormUrlEncoded
-    @POST("getPsk")
-    Call<PSKResponse> getPSK(@FieldMap Map<String, String> params);
-
-    @FormUrlEncoded
-    @POST("generatePsk")
-    Call<PSKResponse> generatePSK(@FieldMap Map<String, String> params);
-*/
     @FormUrlEncoded
     @POST
     Call<CheckUpdateResponse> checkForUpdate(@Url String url,@FieldMap Map<String, String> params);
 
-    @FormUrlEncoded
-    @POST
-    Call<FailoverModel> getFailOvers(@Url String url, @FieldMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST

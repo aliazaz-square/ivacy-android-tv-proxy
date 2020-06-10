@@ -5,7 +5,6 @@
       "sdkFolder": "/home/muneeb/Android/Sdk",
       "isNativeCompilerSettingsCacheEnabled": false,
       "isBuildOnlyTargetAbiEnabled": true,
-      "ideBuildTargetAbi": "x86",
       "splitsAbiFilterSet": [],
       "intermediatesFolder": "/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates",
       "gradleModulePathName": ":app",
@@ -40,7 +39,10 @@
     "gradleBuildOutputFolder": "/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cxx/googleAndroidtvDebug",
     "isDebuggableEnabled": true,
     "validAbiList": [
-      "X86"
+      "ARMEABI_V7A",
+      "ARM64_V8A",
+      "X86",
+      "X86_64"
     ],
     "buildTargetSet": []
   },

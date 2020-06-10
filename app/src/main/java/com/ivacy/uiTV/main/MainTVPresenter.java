@@ -35,6 +35,7 @@ import com.ivacy.data.models.SmartConnect;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.IpToLocationResponse;
 import com.ivacy.data.retrofitResponses.PskModel;
+import com.ivacy.data.retrofitResponses.ServerResponse;
 import com.ivacy.data.retrofitResponses.SmartConnectResponse;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
@@ -168,7 +169,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                         Utilities.saveData(activity, Constants.SESSION_ID, UUID.randomUUID().toString());
 
                         try {
-                            MixPanelHelper.trackVpnConnectEvent(ConnectionProfile.getConnectingProfile().getCountryName(), connectionAttempts);
+                            MixPanelHelper.trackVpnConnectEvent(ConnectionProfile.getConnectingProfile().getDialingCode(), connectionAttempts);
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
@@ -184,6 +185,8 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                             binding.btConnect.setBackgroundResource(R.drawable.connecting_logo_tv);
                             binding.tvConnectingBg.setVisibility(View.VISIBLE);
                             //generatePSKCall(dataCentersSorted);
+
+                            getServer(Constants.COUNTRY_TYPE,ConnectionProfile.getConnectingProfile().getDialingCode(),ConnectionProfile.getConnectingProfile().getsVPNUserName());
 
                         } else {
 
@@ -234,76 +237,37 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
 
 
     @Override
-    public void generatePSKCall() {
+    public void getServer(String type,String code, String username) {
         HashMap<String, String> params = new HashMap<>();
 
-        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getChannelId())) {
-            Log.e("PRM_CHANNEL_ID", ConnectionProfile.getConnectingProfile().getChannelId() + "");
-            params.put(RemoteDataSource.PRM_CHANNEL_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getChannelId()));
+        if(type.equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+            params.put(RemoteDataSource.PRM_PURPOSE_CODE, code);
+        }else{
+            params.put(RemoteDataSource.PRM_COUNTRY_CODE, code);
         }
 
-        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getCountryId())) {
-            Log.e("PRM_COUNTRY_ID", ConnectionProfile.getConnectingProfile().getCountryId() + "");
-            params.put(RemoteDataSource.PRM_COUNTRY_ID, String.valueOf(ConnectionProfile.getConnectingProfile().getCountryId()));
-        }
-
-        params.put(RemoteDataSource.PRM_CLIENT_ID, ConnectionProfile.getConnectingProfile().getClientId());
-        params.put(RemoteDataSource.PRM_GUID, ConnectionProfile.getConnectingProfile().getsGUID());
-
-        params.put(RemoteDataSource.PRM_EMAIL, ConnectionProfile.getConnectingProfile().getEmail());
-
-
-        repository.generatePSK(params, new GeneralCallback<PskModel>() {
+        params.put("X-AccessToken", "-----");
+        params.put(RemoteDataSource.PRM_USERNAME, username);
+        repository.getServer(type, params, new GeneralCallback<com.ivacy.data.models.Server>() {
             @Override
-            public void onSuccess(PskModel responseObject) {
-
+            public void onSuccess(com.ivacy.data.models.Server responseObject) {
                 Log.v("responseObject", responseObject.toString());
-                if (!TextUtils.isEmpty(responseObject.getPsk())) {
+                if (!TextUtils.isEmpty(responseObject.getProxyHost())) {
 
-                    VPNProperties.Builder vpnPropertiesBuilder = null;
-                    try {
-                            vpnPropertiesBuilder = new VPNProperties.Builder(responseObject.getPsk());
 
-                        /*if (ConnectionProfile.getConnectingProfile().isSplitTunnelingEnabled()) {
-                            if (MainTActivity.selectedApps.size() > 0) {
-                                String[] packagesArray = new String[MainActivity.selectedApps.size()];
-                                packagesArray = MainActivity.selectedApps.toArray(packagesArray);
-
-                                vpnPropertiesBuilder.withSplitTunneling(packagesArray);
-                            }
-                        }*/
-
-                        /*if (ConnectionProfile.getConnectingProfile().isMultiPortEnabled()) {
-                            if (ConnectionProfile.getConnectingProfile().isAutomaticPortEnabled()) {
-                                vpnPropertiesBuilder.withAutomaticPort();
-                            } else {
-                                vpnPropertiesBuilder.withManualPort(ConnectionProfile.getConnectingProfile().getCustomPort());
-                            }
-                        }*/
-
-                        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName()) && !TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNPassword())) {
-                            AppController.getInstance().getAtomManager().setVPNCredentials(new VPNCredentials(responseObject.getVpnUsername(), responseObject.getVpnPassword()));
-                            AppController.getInstance().getAtomManager().connect(activity, vpnPropertiesBuilder.build());
-                        } else {
-                            try {
-                                showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                                MixPanelHelper.trackVpnErrorEvent(0, "VPN Credentials are empty", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                            } catch (JSONException e) {
-                                e.printStackTrace();
-                            }
-                            onDisconnected(false);
-                        }
-                    } catch (AtomValidationException e) {
-                        e.printStackTrace();
+                    if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName()) && !TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNPassword())) {
+//                            AppController.getInstance().getAtomManager().setVPNCredentials(new VPNCredentials(responseObject.getVpnUsername(), responseObject.getVpnPassword()));
+//                            AppController.getInstance().getAtomManager().connect(activity, vpnPropertiesBuilder.build());
+                    } else {
                         try {
                             showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                            MixPanelHelper.trackVpnErrorEvent(0, e.getMessage(), null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                        } catch (JSONException ex) {
-                            ex.printStackTrace();
+                            MixPanelHelper.trackVpnErrorEvent(0, "VPN Credentials are empty", null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+                        } catch (JSONException e) {
+                            e.printStackTrace();
                         }
-
                         onDisconnected(false);
                     }
+
                 } else {
 
                     try {
@@ -316,176 +280,199 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                     onDisconnected(false);
                 }
 
-
             }
 
+            @Override
             public void onError(String message) {
-
-//                disableConnectButton = false;
-//                activity.runOnUiThread(new Runnable() {
-//                    @Override
-//                    public void run() {
-//
-//                        vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
-//                        MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISCONNECT;
-//                        binding.tvTapToConnect.setText(activity.getString(R.string.tap_to_connect));
-//                        binding.animationView.cancelAnimation();
-//                        setupConnectButton();
-//                        showLocalLocation();
-//                    }
-//                });
-
-                if (!isConnectedWithFailOver && isFailOverExist()) {
-
-                    if (!TextUtils.isEmpty(message)) {
-                        try {
-                            isUTCShownToUser = false;
-                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-
-                    } else {
-                        try {
-                            isUTCShownToUser = false;
-                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-
-                    connectionAttempts++;
-
-                } else {
-                    try {
-                        isUTCShownToUser = true;
-                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                        MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-
-                }
 
             }
 
             @Override
             public void onError(int code, String message) {
-                // 326 User disabled
-                // 325 User expired
-                if (code == 326 || code == 325) {
-                    try {
-                        isUTCShownToUser = true;
-                        showUtcToUser(activity, message);
-                        MixPanelHelper.trackVpnErrorEvent(code, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
 
-                    activity.runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            disableConnectButton = false;
-                            vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
-                            binding.tvTapToConnect.setVisibility(View.VISIBLE);
-                            binding.tvChronometer.setVisibility(View.GONE);
-                            MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISCONNECT;
-                            binding.tvTapToConnect.setText(activity.getString(R.string.tap_to_connect));
-                            binding.quick.setText(R.string.quick_connect_tv);
-                            binding.btConnect.setBackgroundResource(R.drawable.ic_connect_button_tv);
-                            binding.tvConnectingBg.setVisibility(View.GONE);
-                            setupConnectButton();
-                            showLocalLocation();
-                        }
-                    });
-                } else {
-                    if (!isConnectedWithFailOver && isFailOverExist()) {
-
-                        if (!TextUtils.isEmpty(message)) {
-                            try {
-                                isUTCShownToUser = false;
-                                MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                            } catch (JSONException e) {
-                                e.printStackTrace();
-                            }
-
-                        } else {
-                            try {
-                                isUTCShownToUser = false;
-                                MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                            } catch (JSONException e) {
-                                e.printStackTrace();
-                            }
-                        }
-
-                        connectionAttempts++;
-
-                    } else {
-                        try {
-                            isUTCShownToUser = true;
-                            showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-
-                    }
-                }
             }
 
             @Override
             public void onNetworkError(String message) {
 
-//                disableConnectButton = false;
-//
-//                Log.e("generatePSKCall Network", "exception");
-//                activity.runOnUiThread(new Runnable() {
-//                    @Override
-//                    public void run() {
-//                        vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
-//                        MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISCONNECT;
-//                        binding.tvTapToConnect.setText(activity.getString(R.string.tap_to_connect));
-//                        binding.animationView.cancelAnimation();
-//                        setupConnectButton();
-//                        showLocalLocation();
-//                    }
-//                });
-
-                if (!isConnectedWithFailOver && isFailOverExist()) {
-
-                    if (!TextUtils.isEmpty(message)) {
-                        try {
-                            isUTCShownToUser = false;
-                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-
-                    } else {
-                        try {
-                            isUTCShownToUser = false;
-                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                    connectionAttempts++;
-
-
-                } else {
-                    try {
-                        isUTCShownToUser = true;
-                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
-                        MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-
-                }
-
-
             }
         });
+
+//        repository.getServer(type,params, new GeneralCallback<Server>() {
+//            @Override
+//            public void onSuccess(Server responseObject) {
+//
+//
+//
+//            }
+//
+//            public void onError(String message) {
+//
+////                disableConnectButton = false;
+////                activity.runOnUiThread(new Runnable() {
+////                    @Override
+////                    public void run() {
+////
+////                        vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
+////                        MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISCONNECT;
+////                        binding.tvTapToConnect.setText(activity.getString(R.string.tap_to_connect));
+////                        binding.animationView.cancelAnimation();
+////                        setupConnectButton();
+////                        showLocalLocation();
+////                    }
+////                });
+//
+//                if (!isConnectedWithFailOver && isFailOverExist()) {
+//
+//                    if (!TextUtils.isEmpty(message)) {
+//                        try {
+//                            isUTCShownToUser = false;
+//                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//
+//                    } else {
+//                        try {
+//                            isUTCShownToUser = false;
+//                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                    }
+//
+//                    connectionAttempts++;
+//
+//                } else {
+//                    try {
+//                        isUTCShownToUser = true;
+//                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                        MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                    } catch (JSONException e) {
+//                        e.printStackTrace();
+//                    }
+//
+//                }
+//
+//            }
+//
+//            @Override
+//            public void onError(int code, String message) {
+//                // 326 User disabled
+//                // 325 User expired
+//                if (code == 326 || code == 325) {
+//                    try {
+//                        isUTCShownToUser = true;
+//                        showUtcToUser(activity, message);
+//                        MixPanelHelper.trackVpnErrorEvent(code, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                    } catch (JSONException e) {
+//                        e.printStackTrace();
+//                    }
+//
+//                    activity.runOnUiThread(new Runnable() {
+//                        @Override
+//                        public void run() {
+//                            disableConnectButton = false;
+//                            vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
+//                            binding.tvTapToConnect.setVisibility(View.VISIBLE);
+//                            binding.tvChronometer.setVisibility(View.GONE);
+//                            MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISCONNECT;
+//                            binding.tvTapToConnect.setText(activity.getString(R.string.tap_to_connect));
+//                            binding.quick.setText(R.string.quick_connect_tv);
+//                            binding.btConnect.setBackgroundResource(R.drawable.ic_connect_button_tv);
+//                            binding.tvConnectingBg.setVisibility(View.GONE);
+//                            setupConnectButton();
+//                            showLocalLocation();
+//                        }
+//                    });
+//                } else {
+//                    if (!isConnectedWithFailOver && isFailOverExist()) {
+//
+//                        if (!TextUtils.isEmpty(message)) {
+//                            try {
+//                                isUTCShownToUser = false;
+//                                MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                            } catch (JSONException e) {
+//                                e.printStackTrace();
+//                            }
+//
+//                        } else {
+//                            try {
+//                                isUTCShownToUser = false;
+//                                MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                            } catch (JSONException e) {
+//                                e.printStackTrace();
+//                            }
+//                        }
+//
+//                        connectionAttempts++;
+//
+//                    } else {
+//                        try {
+//                            isUTCShownToUser = true;
+//                            showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//
+//                    }
+//                }
+//            }
+//
+//            @Override
+//            public void onNetworkError(String message) {
+//
+////                disableConnectButton = false;
+////
+////                Log.e("generatePSKCall Network", "exception");
+////                activity.runOnUiThread(new Runnable() {
+////                    @Override
+////                    public void run() {
+////                        vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
+////                        MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISCONNECT;
+////                        binding.tvTapToConnect.setText(activity.getString(R.string.tap_to_connect));
+////                        binding.animationView.cancelAnimation();
+////                        setupConnectButton();
+////                        showLocalLocation();
+////                    }
+////                });
+//
+//                if (!isConnectedWithFailOver && isFailOverExist()) {
+//
+//                    if (!TextUtils.isEmpty(message)) {
+//                        try {
+//                            isUTCShownToUser = false;
+//                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//
+//                    } else {
+//                        try {
+//                            isUTCShownToUser = false;
+//                            MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                    }
+//                    connectionAttempts++;
+//
+//
+//                } else {
+//                    try {
+//                        isUTCShownToUser = true;
+//                        showUtcToUser(activity, activity.getString(R.string.general_error_message));
+//                        MixPanelHelper.trackVpnErrorEvent(0, message, null, connectionAttempts, isUTCShownToUser, sourceISP, null, AppController.getInstance().getAtomManager().getLastDialedProtocol(), isDialedWithFailOver);
+//                    } catch (JSONException e) {
+//                        e.printStackTrace();
+//                    }
+//
+//                }
+//
+//
+//            }
+//        });
     }
 
     @Override
@@ -1173,31 +1160,6 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
             }
 
         }
-    }
-
-    @Override
-    public void getServer() {
-        repository.getServer(null, new GeneralCallback<SmartConnectResponse>() {
-            @Override
-            public void onSuccess(SmartConnectResponse responseObject) {
-
-            }
-
-            @Override
-            public void onError(String message) {
-
-            }
-
-            @Override
-            public void onError(int code, String message) {
-
-            }
-
-            @Override
-            public void onNetworkError(String message) {
-
-            }
-        });
     }
 
     private void showConnectedLocationFromLocal() {

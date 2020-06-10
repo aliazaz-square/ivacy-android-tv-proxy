@@ -19,6 +19,8 @@ public class ConnectionProfile implements Serializable {
     private String channelId="";
     private String channelName="";
 
+    private String dialingCode="";
+
     private String countryId="";
     private String countryName ="";
     private int countryIcon;
@@ -323,5 +325,14 @@ public class ConnectionProfile implements Serializable {
         this.iSubscriptionId = iSubscriptionId;
         saveConnectionProfile();
 
+    }
+
+    public String getDialingCode() {
+        return dialingCode;
+    }
+
+    public void setDialingCode(String dialingCode) {
+        this.dialingCode = dialingCode;
+        saveConnectionProfile();
     }
 }

@@ -157,32 +157,4 @@ public class MainActivityPresenter implements MainActivityContract.Presenter {
         ((Activity)context).overridePendingTransition(R.anim.enter, R.anim.exit);
     }
 
-//    @Override
-//    public FailoverModel loadFailoverFromAsset(Context context) {
-//        String json = null;
-//        try {
-//            InputStream is = context.getAssets().open("json/failover.json");
-//            int size = is.available();
-//            byte[] buffer = new byte[size];
-//            is.read(buffer);
-//            is.close();
-//            json = new String(buffer, "UTF-8");
-//            //Log.e("json", json);
-//
-//            Gson gson = new GsonBuilder().serializeNulls().create();
-//
-//            FailoverModel response = gson.fromJson(json, FailoverModel.class);
-//
-//            if (response != null) {
-//                return response;
-//            } else {
-//                return null;
-//            }
-//
-//        } catch (IOException ex) {
-//            ex.printStackTrace();
-//            return null;
-//        }
-//    }
-
 }

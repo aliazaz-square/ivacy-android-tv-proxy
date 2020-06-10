@@ -6,15 +6,6 @@
   },
   "body":[
   {
-    "name": "Australia",
-    "code": "AU",
-    "allowed_to_free": "0",
-    "defaultCountry": "0",
-    "failover_host": "prox-au.pointtoserver.com",
-    "failover_port": "10799",
-    "failover_port_https": ""
-  },
-  {
     "name": "Austria",
     "code": "AT",
     "allowed_to_free": "0",

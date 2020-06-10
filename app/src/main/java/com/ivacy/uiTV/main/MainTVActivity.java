@@ -356,7 +356,7 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
             }
         });
 
-        mTvPresenter.getServer();
+        //mTvPresenter.getServer();
 
     }
 

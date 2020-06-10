@@ -30,7 +30,6 @@ public class MainActivityContract {
         void gotoChannelsTVActivity(Context context);
         void gotoSupportTicketTVActivity(Context context);
         void gotoFeedbackTVActivity(Context context);
-        //FailoverModel loadFailoverFromAsset(Context context);
     }
 
 }

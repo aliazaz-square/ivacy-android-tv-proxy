@@ -141,7 +141,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
                 baseActivity.runOnUiThread(new Thread(new Runnable() {
                     public void run() {
-                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getName(), responseObject.toString());
+                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getName(), Common.objectToString(responseObject));
                     }
                 }));
             }
@@ -169,7 +169,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
                 baseActivity.runOnUiThread(new Thread(new Runnable() {
                     public void run() {
-                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getName(), responseObject.toString());
+                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getName(), Common.objectToString(responseObject));
                     }
                 }));
             }

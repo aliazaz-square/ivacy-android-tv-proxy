@@ -1,7 +1,5 @@
 package com.ivacy.ui.main.quickConnect;
 
-import android.content.Context;
-
 import com.ivacy.ui.BasePresenter;
 import com.ivacy.ui.BaseView;
 
@@ -22,11 +20,7 @@ public class QuickConnectContract {
         void startTextAnimation();
         void startBottomAnimation();
         void connectButtonAnimation();
-        void generatePSKCall(String dataCenters);
-        void getLocationFromIp(String ip,String callFrom);
-        String getConnectedIp();
-        void stopIksIfEnabled();
-        void startIKSIfEnable();
+        void getServer(String type,String code, String username);
         void clickConnectButtonAnimation();
         void disconnectButton();
         void getSmartConnectServers();

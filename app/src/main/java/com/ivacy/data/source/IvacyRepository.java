@@ -1,15 +1,15 @@
 package com.ivacy.data.source;
 
 import android.app.ProgressDialog;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
 import com.datalayermodule.db.dataLayer.LocalDataSource;
-import com.datalayermodule.models.AllJsonModel;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
-import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.data.models.Header;
+import com.ivacy.data.models.Server;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
@@ -19,11 +19,11 @@ import com.ivacy.data.retrofitResponses.MessageResponse;
 import com.ivacy.data.retrofitResponses.ProductPlanResponse;
 import com.ivacy.data.retrofitResponses.PskModel;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
-import com.ivacy.data.retrofitResponses.SmartConnectResponse;
 import com.ivacy.data.retrofitResponses.UserResponse;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.data.source.remote.RemoteDataInterface;
 import com.ivacy.data.source.remote.RemoteDataSource;
+import com.ivacy.ui.Constants;
 
 import java.util.HashMap;
 
@@ -35,10 +35,6 @@ public class IvacyRepository implements RemoteDataInterface {
     private final RemoteDataSource mRemoteDataSource;
     private final LocalDataSource mLocalDataSource;
 
-    /**
-     * This variable has package local visibility so it can be accessed from tests.
-     */
-    AllJsonModel mCachedAllData = null;
     /**
      * Marks the cache as invalid, to force an update the next time data is requested. This variable
      * has package local visibility so it can be accessed from tests.
@@ -52,6 +48,8 @@ public class IvacyRepository implements RemoteDataInterface {
 
     public void refreshLocalDataSource(String fileName, String content) {
         try {
+            Log.e("content0",content);
+
             mLocalDataSource.saveJson(fileName,content);
         } catch (Exception e) {
             e.printStackTrace();
@@ -89,11 +87,6 @@ public class IvacyRepository implements RemoteDataInterface {
     }
 
     @Override
-    public void requestChannel(String channelName, String clientId, String location, String ip, ProgressDialog progress, @NonNull GeneralCallback<Header> callback) {
-        mRemoteDataSource.requestChannel(channelName, clientId, location, ip, progress, callback);
-    }
-
-    @Override
     public void getProfile(String clientId, ProgressDialog progress, @NonNull GeneralCallback<UserModel> callback) {
         mRemoteDataSource.getProfile(clientId, progress, callback);
     }
@@ -119,6 +112,20 @@ public class IvacyRepository implements RemoteDataInterface {
     }
 
     @Override
+    public void getServer(String type,HashMap<String, String> params, @NonNull GeneralCallback<Server> callback) {
+        if(type.equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+            mRemoteDataSource.getChannelServer(params,callback);
+        }else{
+            mRemoteDataSource.getServer(type,params,callback);
+        }
+
+    }
+
+    @Override
+    public void getChannelServer(HashMap<String, String> params, @NonNull GeneralCallback<Server> callback) {
+    }
+
+    @Override
     public void checkForUpdate(@NonNull GeneralCallback<CheckUpdateResponse> callback) {
         mRemoteDataSource.checkForUpdate(callback);
     }
@@ -134,11 +141,6 @@ public class IvacyRepository implements RemoteDataInterface {
     }
 
     @Override
-    public void getServer(ProgressDialog progress, @NonNull GeneralCallback<SmartConnectResponse> callback) {
-        mRemoteDataSource.getServer(progress,callback);
-    }
-
-    @Override
     public void addPayment(String iClientId, int iPackagePeriod, double dPackagePrice, int iProductId, String sPackageCurrency, String sTransactionId, double dTransactionPrice, String sTransactionCurrency, String sPaymentSignature, String sPayloaderHash, String sDumpData, String sVersion, String sSKU, ProgressDialog progress, @NonNull GeneralCallback<UserResponse> callback) {
         mRemoteDataSource.addPayment(iClientId,  iPackagePeriod, dPackagePrice,  iProductId,  sPackageCurrency,  sTransactionId,  dTransactionPrice ,  sTransactionCurrency,  sPaymentSignature,  sPayloaderHash,  sDumpData,  sVersion, sSKU, progress, callback);
     }
@@ -146,11 +148,6 @@ public class IvacyRepository implements RemoteDataInterface {
     @Override
     public void verifyGuid(String guid, ProgressDialog progress, @NonNull GeneralCallback<GuidResponse> callback) {
         mRemoteDataSource.verifyGuid(guid,progress,callback);
-    }
-
-    @Override
-    public void getFailOvers(@NonNull GeneralCallback<FailoverModel> callback) {
-        mRemoteDataSource.getFailOvers(callback);
     }
 
     @Override

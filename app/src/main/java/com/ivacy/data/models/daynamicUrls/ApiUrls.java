@@ -13,8 +13,7 @@ public class ApiUrls {
     String base_url = "https://apiv3.ivacy.com/",
             base_url_old ="https://apiv2.ivacy.com/",
             user_registerDevice = "registerDevice",
-            //user_login = "login",
-            user_login = "extensionLogin",
+            user_login = "login",
             user_signup = "signUp",
             user_getProfile = "getProfile",
             user_verifyGUID = "verifyGUID",
@@ -38,7 +37,10 @@ public class ApiUrls {
             verify_email =   "verifyEmail",
             getQRCodeVerificationStatus =   "getQRCodeVerificationStatus",
             home_getAllChannels =  "proxy/v1/channels",
-            home_getAllCountries =  "proxy/v1/countries";
+            home_getAllCountries =  "proxy/v1/countries",
+            home_getServer =  "proxy/v1/server",
+            home_getChannelServer =  "proxy/v1/netflix";
+
 
 
     private static ApiUrls instance;
@@ -47,6 +49,7 @@ public class ApiUrls {
     }
 
     public ApiUrls() {
+
     }
 
     public static ApiUrls getInstance(Context context) {
@@ -76,7 +79,6 @@ public class ApiUrls {
     }
 
     public String getUserLogin() {
-        user_login = "extensionLogin";
         return user_login;
     }
 
@@ -124,20 +126,12 @@ public class ApiUrls {
         return home_getHelpContent;
     }
 
-    public String getFeedbackRequestChannel() {
-        return feedback_requestChannel;
-    }
-
     public String getAppFeedback() {
         return feedback_appFeedback;
     }
 
     public String getSmartConnect() {
         return home_smartConnect;
-    }
-
-    public String getFailover() {
-        return get_failover;
     }
 
     public String getCaptureQrCode() {
@@ -154,5 +148,13 @@ public class ApiUrls {
 
     public String getAllCountries() {
         return home_getAllCountries;
+    }
+
+    public String getServer() {
+        return home_getServer;
+    }
+
+    public String getChannelServer() {
+        return home_getChannelServer;
     }
 }

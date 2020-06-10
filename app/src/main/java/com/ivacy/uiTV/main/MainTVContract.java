@@ -17,11 +17,10 @@ public class MainTVContract {
         void setupConnectButton();
         void setupConnectedButtonState();
         void onConnectClick();
-        void generatePSKCall();
         void getLocationFromIp(String ip,String callFrom);
         String getConnectedIp();
         void disconnectButton();
-        void getServer();
+        void getServer(String type,String code,String username);
         void showLocalLocation();
         void showConnectedLocation();
         void logOutUser();

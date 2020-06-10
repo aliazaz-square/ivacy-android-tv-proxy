@@ -18,6 +18,7 @@ import com.ivacy.R;
 import com.ivacy.StringsValues;
 import com.ivacy.common.Utilities;
 import com.ivacy.data.models.Header;
+import com.ivacy.data.models.Server;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
@@ -29,6 +30,7 @@ import com.ivacy.data.retrofitResponses.PSKResponse;
 import com.ivacy.data.retrofitResponses.ProductPlanResponse;
 import com.ivacy.data.retrofitResponses.PskModel;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
+import com.ivacy.data.retrofitResponses.ServerResponse;
 import com.ivacy.data.retrofitResponses.SmartConnectResponse;
 import com.ivacy.data.retrofitResponses.UserResponse;
 import com.ivacy.data.source.IvacyApi;
@@ -42,7 +44,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
-import java.util.Random;
 
 import javax.inject.Inject;
 
@@ -102,6 +103,10 @@ public class RemoteDataSource implements RemoteDataInterface {
     public static final String PRM_CITY_ID = "iCityId";
     public static final String PRM_PURPOSE_ID = "iPurposeId";
     public static final String PRM_CHANNEL_ID = "iChannelId";
+
+    public static final String PRM_USERNAME = "sUsername";
+    public static final String PRM_PURPOSE_CODE = "sPurposeCode";
+    public static final String PRM_COUNTRY_CODE = "countryCode";
 
     String MODELNAME = android.os.Build.MODEL;
     boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
@@ -242,7 +247,7 @@ public class RemoteDataSource implements RemoteDataInterface {
                 public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
                     if (response.isSuccessful()) {
                         if (response.body()!=null && response.body().getHeader() != null) {
-                            if (response.body().getHeader().getCode() == 1) {
+                            if (response.body().getHeader().getCode() == 0) {
                                 callback.onSuccess(response.body().getUserModel());
                             } else {
                                 callback.onError(response.body().getHeader().getMessage());
@@ -361,7 +366,6 @@ public class RemoteDataSource implements RemoteDataInterface {
         HashMap<String, String> params = new HashMap<>();
 
         params.put(PRM_CLIENT_ID, clientId);
-        //params.put(PRM_RATING, String.valueOf(iRating));
         params.put(PRM_MESSAGE, feedback);
         mApi.appFeedBack(mApiUrls.getAppFeedback(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
             @Override
@@ -461,68 +465,6 @@ public class RemoteDataSource implements RemoteDataInterface {
         });
     }
 
-    @Override
-    public void requestChannel(String channelName, String clientId, String location, String ip, final ProgressDialog progress, @NonNull final GeneralCallback<Header> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        params.put(PRM_CLIENT_ID, clientId);
-        params.put(PRM_CHANNEL_NAME, channelName);
-        params.put(PRM_LOCATION, location);
-        params.put(PRM_IP, ip);
-        mApi.requestChannel(mApiUrls.getFeedbackRequestChannel(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
-            @Override
-            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body().getHeader());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MessageResponse> call, Throwable t) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
 
     @Override
     public void getProfile(String clientId, final ProgressDialog progress, @NonNull final GeneralCallback<UserModel> callback) {
@@ -853,59 +795,6 @@ public class RemoteDataSource implements RemoteDataInterface {
     }
 
     @Override
-    public void getServer(final ProgressDialog progress, final @NonNull GeneralCallback<SmartConnectResponse> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            /*try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }*/
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-        mApi.getSmartConnect(mApiUrls.getSmartConnect(), getGeneralParams(params)).enqueue(new Callback<SmartConnectResponse>() {
-            @Override
-            public void onResponse(Call<SmartConnectResponse> call, Response<SmartConnectResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader()!=null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<SmartConnectResponse> call, Throwable t) {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
     public void addPayment(String iClientId, int iPackagePeriod, double dPackagePrice, int iProductId, String sPackageCurrency, String sTransactionId, double dTransactionPrice, String sTransactionCurrency, String sPaymentSignature, String sPayloaderHash, String sDumpData, String sVersion, String sSKU, final ProgressDialog progress, final @NonNull GeneralCallback<UserResponse> callback) {
 
         if (!Utilities.connection(context) || !isNetworkConnected()) {
@@ -1031,47 +920,6 @@ public class RemoteDataSource implements RemoteDataInterface {
                 } catch (Exception e) {
 
                 }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void getFailOvers(final @NonNull GeneralCallback<FailoverModel> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        if (Utilities.getSaveData(context, RemoteDataSource.PRM_FAILOVER_TIME_STAMP) != null) {
-            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_FAILOVER_TIME_STAMP));
-        }
-
-        mApi.getFailOvers(mApiUrls.getFailover(), getGeneralParams(params)).enqueue(new Callback<FailoverModel>() {
-            @Override
-            public void onResponse(Call<FailoverModel> call, Response<FailoverModel> response) {
-                if (response.isSuccessful()) {
-                        if (response.body()!=null &&  response.body().getHeader() != null) {
-                            if (response.body().getHeader().getCode() == 0) {
-                                callback.onSuccess(response.body());
-
-                            } else {
-                                callback.onError(response.body().getHeader().getMessage());
-                            }
-                        }else{
-                            callback.onError(API_FAIL_ERROR);
-                        }
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-            }
-
-            @Override
-            public void onFailure(Call<FailoverModel> call, Throwable t) {
                 callback.onNetworkError(t.getMessage());
             }
         });
@@ -1214,6 +1062,77 @@ public class RemoteDataSource implements RemoteDataInterface {
 
             @Override
             public void onFailure(Call<PSKResponse> call, Throwable t) {
+                callback.onNetworkError(t.getMessage());
+            }
+        });
+    }
+
+    @Override
+    public void getServer(String type, HashMap<String, String> params, @NonNull GeneralCallback<Server> callback) {
+
+        if (!Utilities.connection(context) || !isNetworkConnected()) {
+            try {
+                Utilities.toast(context, context.getString(R.string.connect_internet_message));
+            } catch (Exception e) {
+
+            }
+            return;
+        }
+
+        params = getGeneralParams(params);
+        mApi.getServer(mApiUrls.getServer(),"test", params).enqueue(new Callback<ServerResponse>() {
+            @Override
+            public void onResponse(Call<ServerResponse> call, Response<ServerResponse> response) {
+                if (response.isSuccessful()) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
+                        if (response.body().getHeader().getCode() == 0)
+                            callback.onSuccess(response.body().getServer());
+                        else callback.onError(response.body().getHeader().getMessage());
+                    } else {
+                        callback.onError(API_FAIL_ERROR);
+                    }
+                } else {
+                    callback.onError(API_FAIL_ERROR);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ServerResponse> call, Throwable t) {
+                callback.onNetworkError(t.getMessage());
+            }
+        });
+    }
+
+    @Override
+    public void getChannelServer(HashMap<String, String> params, @NonNull GeneralCallback<Server> callback) {
+        if (!Utilities.connection(context) || !isNetworkConnected()) {
+            try {
+                Utilities.toast(context, context.getString(R.string.connect_internet_message));
+            } catch (Exception e) {
+
+            }
+            return;
+        }
+
+        params = getGeneralParams(params);
+        mApi.getChannelServer(mApiUrls.getChannelServer(),"test", params).enqueue(new Callback<ServerResponse>() {
+            @Override
+            public void onResponse(Call<ServerResponse> call, Response<ServerResponse> response) {
+                if (response.isSuccessful()) {
+                    if (response.body()!=null && response.body().getHeader() != null) {
+                        if (response.body().getHeader().getCode() == 0)
+                            callback.onSuccess(response.body().getServer());
+                        else callback.onError(response.body().getHeader().getMessage());
+                    } else {
+                        callback.onError(API_FAIL_ERROR);
+                    }
+                } else {
+                    callback.onError(API_FAIL_ERROR);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ServerResponse> call, Throwable t) {
                 callback.onNetworkError(t.getMessage());
             }
         });

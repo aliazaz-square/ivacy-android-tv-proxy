@@ -769,8 +769,6 @@ public class Utilities {
 
     public static boolean isVPNConnecting(Context context) {
         if (AppController.getInstance().getAtomManager().getCurrentVpnStatus(context) != null) {
-            Log.e("disableConnectButton", MainTVPresenter.disableConnectButton + "");
-            Log.e("vpnStatus", MainTVPresenter.vpnStatus + "");
 
             if (AppController.getInstance().getAtomManager().getCurrentVpnStatus(context).equalsIgnoreCase("CONNECTED") || AppController.getInstance().getAtomManager().getCurrentVpnStatus(context).equalsIgnoreCase("CONNECTING") || MainTVPresenter.vpnStatus == MainTVActivity.ConnectionButtonState.CONNECTING || MainTVPresenter.disableConnectButton) {
                 return true;
