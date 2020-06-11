@@ -106,6 +106,14 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
 
     private void setConnectionProfile(Channel channel) {
         if (!TextUtils.isEmpty(channel.getName())) {
+
+            if(!TextUtils.isEmpty(channel.getPackageName())) {
+                ConnectionProfile.getConnectingProfile().setLaunchPackageName(channel.getPackageName());
+            }
+
+            if(!TextUtils.isEmpty(channel.getPackageName())) {
+                ConnectionProfile.getConnectingProfile().setLaunchPackageName(channel.getPackageName());
+            }
             ConnectionProfile.getConnectingProfile().setDialingCode(channel.getCode());
             ConnectionProfile.getConnectingProfile().setChannelId(channel.getCode());
             ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_STREAMING_TYPE);

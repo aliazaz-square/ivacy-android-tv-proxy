@@ -107,6 +107,7 @@ public class LocationsPresenter implements LocationsContract.Presenter {
 
     private void setConnectionProfile(Country country) {
         if (!TextUtils.isEmpty(country.getName())) {
+            ConnectionProfile.getConnectingProfile().setLaunchPackageName("");
             ConnectionProfile.getConnectingProfile().setDialingCode(country.getCode());
             ConnectionProfile.getConnectingProfile().setCountryId(country.getCode());
             ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_LOCATION_TYPE);
