@@ -1,8 +1,10 @@
 package com.datalayermodule.models;
 
+import android.graphics.Bitmap;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import com.datalayermodule.common.BitmapCreator;
 import com.google.gson.annotations.Expose;
 import com.squareup.moshi.Json;
 
@@ -20,6 +22,15 @@ public class Channel implements Parcelable {
     @Json(name = "site_url")
     @Expose
     private String siteUrl;
+    @Json(name = "package_name_android_tv")
+    @Expose
+    private String packageNameAndroidtv;
+    @Json(name = "package_name_android")
+    @Expose
+    private String packageNameAndroid;
+    @Json(name = "package_name_amazon_fs")
+    @Expose
+    private String packageNameAmazonFs;
     @Json(name = "allowed_to_free")
     @Expose
     private String allowedToFree;
@@ -32,6 +43,8 @@ public class Channel implements Parcelable {
     @Json(name = "failover_port")
     @Expose
     private String failoverPort;
+
+    BitmapCreator bmpCreator = new BitmapCreator();
 
     public final static Creator<Channel> CREATOR = new Creator<Channel>() {
 
@@ -46,8 +59,7 @@ public class Channel implements Parcelable {
             return (new Channel[size]);
         }
 
-    }
-    ;
+    };
 
     protected Channel(Parcel in) {
 
@@ -55,6 +67,9 @@ public class Channel implements Parcelable {
         this.code = ((String) in.readValue((String.class.getClassLoader())));
         this.icon = ((String) in.readValue((String.class.getClassLoader())));
         this.siteUrl = ((String) in.readValue((String.class.getClassLoader())));
+        this.packageNameAndroidtv = ((String) in.readValue((String.class.getClassLoader())));
+        this.packageNameAndroid = ((String) in.readValue((String.class.getClassLoader())));
+        this.packageNameAmazonFs = ((String) in.readValue((String.class.getClassLoader())));
         this.allowedToFree = ((String) in.readValue((String.class.getClassLoader())));
         this.packageName = ((String) in.readValue((String.class.getClassLoader())));
         this.failoverHost = ((String) in.readValue((String.class.getClassLoader())));
@@ -71,6 +86,9 @@ public class Channel implements Parcelable {
         dest.writeValue(code);
         dest.writeValue(icon);
         dest.writeValue(siteUrl);
+        dest.writeValue(packageNameAndroidtv);
+        dest.writeValue(packageNameAndroid);
+        dest.writeValue(packageNameAmazonFs);
         dest.writeValue(allowedToFree);
         dest.writeValue(packageName);
         dest.writeValue(failoverHost);
@@ -111,39 +129,39 @@ public class Channel implements Parcelable {
         return siteUrl;
     }
 
-    public void setSiteUrl(String siteUrl) {
-        this.siteUrl = siteUrl;
-    }
-
     public String getAllowedToFree() {
         return allowedToFree;
-    }
-
-    public void setAllowedToFree(String allowedToFree) {
-        this.allowedToFree = allowedToFree;
     }
 
     public String getPackageName() {
         return packageName;
     }
 
-    public void setPackageName(String packageName) {
-        this.packageName = packageName;
-    }
-
     public String getFailoverHost() {
         return failoverHost;
-    }
-
-    public void setFailoverHost(String failoverHost) {
-        this.failoverHost = failoverHost;
     }
 
     public String getFailoverPort() {
         return failoverPort;
     }
 
-    public void setFailoverPort(String failoverPort) {
-        this.failoverPort = failoverPort;
+    public String getPackageNameAndroidtv() {
+        return packageNameAndroidtv;
     }
+
+    public String getPackageNameAndroid() {
+        return packageNameAndroid;
+    }
+
+    public String getPackageNameAmazonFs() {
+        return packageNameAmazonFs;
+    }
+
+    public Bitmap getIconFromBase64(){
+        if(bmpCreator==null) {
+            bmpCreator = new BitmapCreator();
+        }
+        return bmpCreator.getBitmapFromBase64(icon);
+    }
+
 }

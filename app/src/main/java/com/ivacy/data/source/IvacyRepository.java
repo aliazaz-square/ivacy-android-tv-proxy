@@ -48,8 +48,6 @@ public class IvacyRepository implements RemoteDataInterface {
 
     public void refreshLocalDataSource(String fileName, String content) {
         try {
-            Log.e("content0",content);
-
             mLocalDataSource.saveJson(fileName,content);
         } catch (Exception e) {
             e.printStackTrace();

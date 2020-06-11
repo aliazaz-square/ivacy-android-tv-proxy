@@ -10,17 +10,18 @@
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="150dp"
-        android:layout_height="150dp"
+        android:layout_height="160dp"
         android:padding="@dimen/small_margin"
         android:gravity="center">
 
+
         <ImageView
             android:id="@+id/ivChannelIcon"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            app:code="@{channel.code}"
-            app:iconBase64="@{channel.icon}"
-            android:layout_margin="@dimen/small_margin"/>
+            android:layout_width="120dp"
+            android:layout_height="80dp"
+            android:layout_margin="@dimen/small_margin"
+            android:padding="5dp"
+            android:background="@color/white"/>
 
         <TextView
             android:id="@+id/tvChannelId"

@@ -13,7 +13,6 @@ import androidx.databinding.BindingAdapter;
 import com.datalayermodule.models.Channel;
 
 import com.datalayermodule.models.Country;
-import com.ivacy.common.BitmapCreator;
 import com.ivacy.ui.main.locations.countriesListBinder.CountriesListModel;
 import com.ivacy.uiTV.channels.ChannelsTVAdapter;
 import com.ivacy.uiTV.location.CountriesTVAdapter;
@@ -43,9 +42,9 @@ public class ItemsBinder {
     @BindingAdapter(value = {"code","iconBase64"})
     public static void setIconBase64(ImageView view, String code, String iconBase64) {
         if(iconBase64 != null){
-            BitmapCreator bc = new BitmapCreator();
-            Bitmap bmp = bc.getImageIcon(view.getContext(),code,iconBase64);
-            view.setImageBitmap(bmp);
+//            BitmapCreator bc = new BitmapCreator();
+//            Bitmap bmp = bc.getImageIcon(view.getContext(),code,iconBase64);
+//            view.setImageBitmap(bmp);
         }
 
     }

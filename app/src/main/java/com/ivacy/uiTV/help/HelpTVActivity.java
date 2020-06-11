@@ -69,7 +69,6 @@ public class HelpTVActivity extends BaseActionBarActivity implements HelpContrac
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item){
-        Log.e("optionClick","optionClick");
         switch(item.getItemId()){
             case android.R.id.home:
                 onBackPressed();

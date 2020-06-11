@@ -5,6 +5,7 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.TextUtils;
 import android.view.MenuItem;
 import android.view.View;
 
@@ -60,7 +61,13 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
     @Override
     public void initPurposeStreamingForTv() {
-        ConnectionProfile.getConnectingProfile().setPurposeName(getString(R.string.start_streaming));
+        if(TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getPurposeName())) {
+            ConnectionProfile.getConnectingProfile().setSelectedServerType(Constants.COUNTRY_TYPE);
+            ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_LOCATION_TYPE);
+            ConnectionProfile.getConnectingProfile().setChannelName("United States");
+            ConnectionProfile.getConnectingProfile().setDialingCode("US");
+            ConnectionProfile.getConnectingProfile().setChannelId("US");
+        }
     }
 
     public enum ConnectionButtonState {
@@ -348,6 +355,32 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
                 }
             }
         });
+
+        binding.iAppBar.contentMain.btPurposeCountrySelection.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!Utilities.isVPNConnecting(MainTVActivity.this)
+                        && !Utilities.isVPNConnected(MainTVActivity.this)) {
+                    mPresenter.gotoCountryTVActivity(MainTVActivity.this);
+                }else{
+                    Utilities.showSnackBarSingleline(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
+                }
+            }
+        });
+
+
+        binding.iAppBar.contentMain.btPurposeChannelSelection.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!Utilities.isVPNConnecting(MainTVActivity.this)
+                        && !Utilities.isVPNConnected(MainTVActivity.this)) {
+                    mPresenter.gotoChannelsTVActivity(MainTVActivity.this);
+                }else{
+                    Utilities.showSnackBarSingleline(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
+                }
+            }
+        });
+
 
         binding.iAppBar.contentMain.btConnect.setOnClickListener(new View.OnClickListener() {
             @Override

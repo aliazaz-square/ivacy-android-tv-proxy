@@ -186,7 +186,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
                             binding.tvConnectingBg.setVisibility(View.VISIBLE);
                             //generatePSKCall(dataCentersSorted);
 
-                            getServer(Constants.COUNTRY_TYPE,ConnectionProfile.getConnectingProfile().getDialingCode(),ConnectionProfile.getConnectingProfile().getsVPNUserName());
+                            getServer(ConnectionProfile.getConnectingProfile().getSelectedServerType(),ConnectionProfile.getConnectingProfile().getDialingCode(),ConnectionProfile.getConnectingProfile().getsVPNUserName());
 
                         } else {
 
@@ -479,6 +479,16 @@ public class MainTVPresenter implements MainTVContract.Presenter, VPNStateListen
     public void disconnectButton() {
         setupConnectButton();
         isLocationFetched = false;
+    }
+
+    @Override
+    public void showChannelScreen() {
+
+    }
+
+    @Override
+    public void showCountryScreen() {
+
     }
 
     @Override

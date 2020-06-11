@@ -175,34 +175,6 @@ public class BaseActionBarActivity extends AppCompatActivity {
         return null;
     }
 
-
-
-//    protected void setFragment(Fragment fragment) {
-//        getSupportFragmentManager().beginTransaction().replace(R.id.container, fragment).commit();
-//
-//
-//    }
-//
-//    protected Fragment getAttachFragment() {
-//        Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.container);
-//        if (fragment != null) {
-//            return fragment;
-//        } else {
-//            return HomeFragment.newInstance();
-//        }
-//    }
-//
-//
-//    protected void setFragmentWithBackStack(Fragment fragment, String tag) {
-//        getSupportFragmentManager().beginTransaction().
-//                setCustomAnimations(R.anim.enter, R.anim.exit, R.anim.pop_enter, R.anim.pop_exit).
-//                //setCustomAnimations(R.animator.enter,R.animator.exit,R.animator.pop_enter,R.animator.pop_exit).
-//                        replace(R.id.container, fragment).addToBackStack(tag).commit();
-//
-//
-//    }
-
-
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {

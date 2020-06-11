@@ -9,6 +9,7 @@ import com.datalayermodule.models.Channel;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
+import com.ivacy.common.logger.Log;
 import com.ivacy.databinding.TvActivityChannelsBinding;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;

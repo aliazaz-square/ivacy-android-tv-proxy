@@ -250,9 +250,6 @@ public class SlideLayout
         int x = (int) motionEvent.getX();
         int y = (int) motionEvent.getY();
 
-        Log.e(TAG,x+"");
-        Log.e(TAG,y+"");
-
         float percentage = mSlider.getPercentage(this, x, y);
         if (percentage < 0) {
             percentage = 0;

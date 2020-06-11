@@ -1,21 +1,18 @@
-package com.ivacy.common
+package com.datalayermodule.common
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.text.Html
 import android.util.Base64
-import com.ivacy.R
-import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
 
-class BitmapCreator {
+open class BitmapCreator {
 
     fun getBitmapFromBase64(base64: String): Bitmap {
         val decodedString: ByteArray = Base64.decode(base64, Base64.NO_WRAP)
-        Timber.e("decodeStringLength: ${decodedString.size}")
         val bitmap = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
         return bitmap
     }
@@ -43,12 +40,12 @@ class BitmapCreator {
                 return bitmap
             }catch (e:Exception){
                 bitmap = BitmapFactory.decodeResource(context.resources,
-                        R.drawable.ic_launcher_background)
+                        android.R.drawable.ic_menu_report_image)
                 return bitmap
             }
         } else {
             bitmap = BitmapFactory.decodeResource(context.resources,
-                    R.drawable.ic_launcher_background)
+                    android.R.drawable.ic_menu_report_image)
         }
 
         return bitmap

@@ -1,0 +1,41 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+repositories {
+
+    flatDir {
+        dirs 'src/main/libs'
+    }
+    mavenCentral()
+}
+
+
+android {
+    compileSdkVersion rootProject.compileSdkVersion
+    defaultConfig {
+        minSdkVersion rootProject.minSdkVersion
+        targetSdkVersion rootProject.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+}
+
+dependencies {
+    implementation project(':libflashlight')
+    implementation 'net.ripe.commons:commons-ip-math:1.22'
+    implementation 'com.squareup.okhttp3:okhttp:3.11.0'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.2.71"
+
+
+
+}

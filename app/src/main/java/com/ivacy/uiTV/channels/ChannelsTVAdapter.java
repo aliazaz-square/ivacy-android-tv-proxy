@@ -58,6 +58,8 @@ public class ChannelsTVAdapter extends BaseAdapter {
             binding = DataBindingUtil.getBinding(view);
         }
 
+        binding.ivChannelIcon.setImageBitmap(channelsList.get(i).getIconFromBase64());
+
         binding.tvChannelName.setSelected(true);
 
         binding.setChannel(channelsList.get(i));

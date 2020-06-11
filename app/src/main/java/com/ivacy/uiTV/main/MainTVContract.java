@@ -1,7 +1,5 @@
 package com.ivacy.uiTV.main;
 
-import com.ivacy.ui.BasePresenter;
-import com.ivacy.ui.BaseView;
 
 /**
  * Created by asad on 2/12/18.
@@ -20,6 +18,8 @@ public class MainTVContract {
         void getLocationFromIp(String ip,String callFrom);
         String getConnectedIp();
         void disconnectButton();
+        void showChannelScreen();
+        void showCountryScreen();
         void getServer(String type,String code,String username);
         void showLocalLocation();
         void showConnectedLocation();
