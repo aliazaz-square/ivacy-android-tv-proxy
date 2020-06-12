@@ -1,14 +1,17 @@
 {
   "buildFiles": [
+    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/platforms.cmake",
+    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/android.toolchain.cmake",
     "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/CMakeLists.txt"
   ],
   "cleanCommands": [
-    "/home/muneeb/Android/Sdk/cmake/3.6.4111459/bin/cmake --build /home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionDebug/armeabi-v7a --target clean"
+    "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionDebug/armeabi-v7a\" clean"
   ],
+  "buildTargetsCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja  -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionDebug/armeabi-v7a\" {LIST_OF_TARGETS_TO_BUILD}",
   "libraries": {
     "StringsValues-Debug-armeabi-v7a": {
       "artifactName": "StringsValues",
-      "buildCommand": "/home/muneeb/Android/Sdk/cmake/3.6.4111459/bin/cmake --build /home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionDebug/armeabi-v7a --target StringsValues",
+      "buildCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungProductionDebug/armeabi-v7a\" StringsValues",
       "abi": "armeabi-v7a",
       "output": "/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/samsungProductionDebug/obj/armeabi-v7a/libStringsValues.so"
     }

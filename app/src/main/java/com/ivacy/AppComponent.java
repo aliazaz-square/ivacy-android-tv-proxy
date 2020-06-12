@@ -1,7 +1,6 @@
 package com.ivacy;
 
 import com.ivacy.common.activities.BaseActionBarActivity;
-import com.ivacy.data.pushNotification.InstanceIdService;
 import com.ivacy.data.pushNotification.MessagingService;
 import com.ivacy.modules.DataSourceModule;
 import com.ivacy.modules.PicassoModule;
@@ -46,7 +45,7 @@ public interface AppComponent {
 
     void injectForceUpdateActivity(ForceUpdateActivity activity);
 
-    void injectInstanceIdService(InstanceIdService instanceIdService);
+    //void injectInstanceIdService(InstanceIdService instanceIdService);
 
 
     void injectLoginTVActivity(LoginTVActivity activity);

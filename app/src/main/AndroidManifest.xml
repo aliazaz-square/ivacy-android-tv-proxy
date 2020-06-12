@@ -92,11 +92,11 @@
 
         </service>
 
-        <service android:name=".data.pushNotification.InstanceIdService">
-            <intent-filter>
-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
-            </intent-filter>
-        </service>
+<!--        <service android:name=".data.pushNotification.InstanceIdService">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />-->
+<!--            </intent-filter>-->
+<!--        </service>-->
 
 
         <!-- Set custom default icon. This is used when no icon is set for incoming notification messages.

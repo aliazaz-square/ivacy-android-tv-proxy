@@ -1,38 +1,42 @@
-
 {
-	"buildFiles" : [ "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/CMakeLists.txt" ],
-	"cFileExtensions" : [ "c" ],
-	"cleanCommands" : 
-	[
-		"/home/muneeb/Android/Sdk/cmake/3.6.4111459/bin/cmake --build /home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnRelease/arm64-v8a --target clean"
-	],
-	"libraries" : 
-	{
-		"StringsValues-Release-arm64-v8a" : 
-		{
-			"abi" : "arm64-v8a",
-			"artifactName" : "StringsValues",
-			"buildCommand" : "/home/muneeb/Android/Sdk/cmake/3.6.4111459/bin/cmake --build /home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnRelease/arm64-v8a --target StringsValues",
-			"buildType" : "release",
-			"files" : 
-			[
-				
-				{
-					"flags" : "  --target=aarch64-none-linux-android21 --gcc-toolchain=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DStringsValues_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -DNDEBUG  -fPIC      -c ",
-					"src" : "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/StringsValues.c",
-					"workingDirectory" : "/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnRelease/arm64-v8a"
-				}
-			],
-			"output" : "/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/samsungLocal-vpnRelease/obj/arm64-v8a/libStringsValues.so",
-			"toolchain" : "17059430095530970919"
-		}
-	},
-	"toolchains" : 
-	{
-		"17059430095530970919" : 
-		{
-			"cCompilerExecutable" : "/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
-			"cppCompilerExecutable" : "/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++"
-		}
-	}
+  "stringTable": {
+    "0": "/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnRelease/arm64-v8a",
+    "1": "--target=aarch64-none-linux-android21 --gcc-toolchain=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DStringsValues_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O2 -DNDEBUG -fPIC"
+  },
+  "buildFiles": [
+    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/platforms.cmake",
+    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/android.toolchain.cmake",
+    "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommands": [
+    "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnRelease/arm64-v8a\" clean"
+  ],
+  "buildTargetsCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja  -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnRelease/arm64-v8a\" {LIST_OF_TARGETS_TO_BUILD}",
+  "libraries": {
+    "StringsValues-Release-arm64-v8a": {
+      "buildCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungLocal-vpnRelease/arm64-v8a\" StringsValues",
+      "buildType": "release",
+      "toolchain": "1228127533",
+      "abi": "arm64-v8a",
+      "artifactName": "StringsValues",
+      "files": [
+        {
+          "src": "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/StringsValues.c",
+          "flagsOrdinal": 1,
+          "workingDirectoryOrdinal": 0
+        }
+      ],
+      "headers": [],
+      "output": "/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/samsungLocal-vpnRelease/obj/arm64-v8a/libStringsValues.so"
+    }
+  },
+  "toolchains": {
+    "1228127533": {
+      "cCompilerExecutable": "/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang"
+    }
+  },
+  "cFileExtensions": [
+    "c"
+  ],
+  "cppFileExtensions": []
 }

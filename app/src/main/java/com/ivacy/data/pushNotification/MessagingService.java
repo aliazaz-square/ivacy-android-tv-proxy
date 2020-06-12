@@ -7,15 +7,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.os.Handler;
 import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
 import com.atom.sdk.android.AtomManager;
-import com.crashlytics.android.Crashlytics;
-import com.datalayermodule.models.AllJsonModel;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.ivacy.AppController;
@@ -31,10 +28,7 @@ import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 import com.ivacy.uiTV.splash.SplashTVActivity;
-
-
-import org.json.JSONException;
-
+import com.ivacy.data.models.Header;
 import javax.inject.Inject;
 
 
@@ -51,6 +45,24 @@ public class MessagingService extends FirebaseMessagingService {
     public void onCreate() {
         super.onCreate();
         AppController.get(this).getComponent().injectMessagingService(this);
+    }
+
+    @Override
+    public void onNewToken(String token) {
+        Log.e("NEW_TOKEN", token);
+        if(!TextUtils.isEmpty(token)) {
+            Utilities.saveData(this, Constants.DEVICE_TOKEN, token);
+            Log.e(TAG, "FirebaseInstanceId: " + token);
+
+            MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
+
+            // If you want to send messages to this application instance or
+            // manage this apps subscriptions on the server side, send the
+            // Instance ID token to your app server.
+            if (Utilities.getSavedBoolean(this, Constants.LOGIN_CHK)) {
+                sendRegistrationToServer(token);
+            }
+        }
     }
 
     /**
@@ -349,5 +361,40 @@ public class MessagingService extends FirebaseMessagingService {
 
         if (mNotificationManager != null)
             mNotificationManager.notify(MIXPANEL_NOTIFICATION_ID, mBuilder.build());
+    }
+
+    /**
+     * Persist token to third-party servers.
+     * <p>
+     * Modify this method to associate the user's FCM InstanceID token with any server-side account
+     * maintained by your application.
+     *
+     * @param token The new token.
+     */
+    private void sendRegistrationToServer(String token) {
+        // TODO: Implement this method to send token to your app server.
+        if(!TextUtils.isEmpty(Utilities.getSaveData(this, Constants.CLIENT_ID))) {
+            ivacyRepository.registerDevice(token, Utilities.getSaveData(this, Constants.CLIENT_ID), null, new GeneralCallback<Header>() {
+                @Override
+                public void onSuccess(Header responseObject) {
+
+                }
+
+                @Override
+                public void onError(String message) {
+                    sendRegistrationToServer(token);
+                }
+
+                @Override
+                public void onError(int code, String message) {
+
+                }
+
+                @Override
+                public void onNetworkError(String message) {
+                    sendRegistrationToServer(token);
+                }
+            });
+        }
     }
 }
