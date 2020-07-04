@@ -13,7 +13,8 @@ JNIEXPORT jstring JNICALL
 Java_com_ivacy_StringsValues_getMixpanelKeyStaging(JNIEnv *env,
                                                    jobject instance) {
 
-    return (*env)->NewStringUTF(env, "9bb618e2d9fcad66b66d1815671c43ee");
+    return (*env)->NewStringUTF(env, "e0ff2625c37eb556911bf0ce8b9d244e");
+    // return (*env)->NewStringUTF(env, "9bb618e2d9fcad66b66d1815671c43ee");
 
 }
 

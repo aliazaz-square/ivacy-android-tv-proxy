@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import com.datalayermodule.db.dataLayer.LocalDataSource;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
+import com.datalayermodule.models.EventsBean;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.Server;
 import com.ivacy.data.models.UserModel;
@@ -67,6 +68,11 @@ public class IvacyRepository implements RemoteDataInterface {
     @Override
     public void getAllChannels(@NonNull GeneralCallback<ChannelsBean> callback) {
         mRemoteDataSource.getAllChannels(callback);
+    }
+
+    @Override
+    public void getAllEvents(@NonNull GeneralCallback<EventsBean> callback) {
+        mRemoteDataSource.getAllEvents(callback);
     }
 
     @Override

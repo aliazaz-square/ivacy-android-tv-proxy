@@ -3,8 +3,10 @@ package com.ivacy.data.source;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.AsyncTask;
+import android.util.Log;
 
-import com.atom.sdk.android.common.ssl.Tls12SocketFactory;
+
+import com.ivacy.common.ssl.Tls12SocketFactory;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
@@ -23,7 +25,7 @@ public class ApiUrlRequest {
     //private final String apiUrl = "https://s3.amazonaws.com/apps-ivacy/staging/android/tv/api_urls.json";
 
     //Live Url
-    private final String apiUrl = "https://s3.amazonaws.com/apps-ivacy/android/tv/api_urls.json";
+    private final String apiUrl = "https://s3.amazonaws.com/apps-ivacy/android/tv/proxy/2.0/api_urls.json";
     private final String feedbackPolicyApiUrl = "https://s3.amazonaws.com/apps-ivacy/android/feedback_policy_android.json";
 
     public ApiUrlRequest() {
@@ -56,27 +58,29 @@ public class ApiUrlRequest {
                     while ((line = reader.readLine()) != null) {
                         sb.append(line).append('\n');
                     }
+                    return sb != null ? sb.toString() : null;
 
 
                 } catch (Exception e){
-                    //e.printStackTrace();
-                    apiRequestInterface.onFail("");
+                    e.printStackTrace();
                 }
                 finally {
                     if (urlConnection != null) {
                         urlConnection.disconnect();
                     }
                 }
-                if (sb != null) {
-                    apiRequestInterface.onSuccess(sb.toString());
-                }
-                return sb != null ? sb.toString() : null;
+
+                return null;
             }
 
             @Override
-            protected void onPostExecute(String s) {
-                super.onPostExecute(s);
-                apiRequestInterface.onFail("");
+            protected void onPostExecute(String sb) {
+                super.onPostExecute(sb);
+                if (sb != null) {
+                    apiRequestInterface.onSuccess(sb);
+                }else {
+                    apiRequestInterface.onFail("");
+                }
             }
         }).execute();
 

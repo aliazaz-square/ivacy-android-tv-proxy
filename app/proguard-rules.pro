@@ -276,13 +276,6 @@ static android.os.Parcelable$Creator CREATOR;
 -keep class com.purevpn.** { *; }
 -keep interface com.purevpn.** { *; }
 
--dontwarn com.purevpn.sdk.**
--keep class com.purevpn.sdk.** { *; }
--keep interface com.purevpn.sdk.** { *; }
-
--dontwarn com.atom.sdk.**
--keep class com.atom.sdk.** { *; }
--keep interface com.atom.sdk.** { *; }
 
 -keepattributes EnclosingMethod
 -keepattributes InnerClasses
@@ -326,6 +319,133 @@ static android.os.Parcelable$Creator CREATOR;
 -keep interface com.google.gson.** { *; }
 
 
+# Keep the support library
+-keep class android.support.v4.** { *; }
+-keep interface android.support.v4.** { *; }
+
+-dontwarn com.firebase.**
+-keep class com.firebase.** { *; }
+-keep interface com.firebase.** { *; }
+-keep class org.apache.** { *; }
+-keepnames class com.fasterxml.jackson.** { *; }
+-keepnames class javax.servlet.** { *; }
+-keepnames class org.ietf.jgss.** { *; }
+-dontwarn org.w3c.dom.**
+-dontwarn org.joda.time.**
+-dontwarn org.shaded.apache.**
+-dontwarn org.ietf.jgss.**
+
+-dontwarn com.android.support.**
+-keep class com.android.support.** { *; }
+-keep interface com.android.support.** { *; }
+
+-keep class com.squareup.picasso.** { *; }
+#-dontwarn com.squareup.picasso.**
+
+-dontwarn com.google.firebase.**
+-keep class com.google.firebase.** { *; }
+-keep interface com.google.firebase.** { *; }
+
+-dontwarn org.xmlpull.**
+-dontwarn com.android.support.constraint.**
+-keep class com.android.support.constraint.** { *; }
+-keep interface com.android.support.constraint.** { *; }
+
+-dontwarn com.google.common.**
+-keep class com.google.common.** { *; }
+-keep interface com.google.common.** { *; }
+
+-dontwarn com.google.android.gms.**
+-keep class com.google.android.gms.** { *; }
+-keep interface com.google.android.gms.** { *; }
+
+-dontwarn com.google.errorprone.**
+-keep class com.google.errorprone.** { *; }
+-keep interface com.google.errorprone.** { *; }
+
+-dontwarn okio.Okio.**
+-keep class okio.Okio.** { *; }
+-keep interface okio.Okio.** { *; }
+
+-dontwarn java.nio.file.**
+-keep class java.nio.file.** { *; }
+-keep interface java.nio.file.** { *; }
+
+-keep class javax.** { *; }
+-keep class org.** { *; }
+-keep class com.afollestad.** { *; }
 
 
 
+-dontwarn com.viewpagerindicator.**
+-keep class com.viewpagerindicator.** {*;}
+-keep interface com.viewpagerindicator.** { *; }
+-dontwarn com.google.errorprone.annotations.**
+-keep class com.google.errorprone.annotations.** { *; }
+-keep interface com.google.errorprone.annotations.** { *; }
+
+
+
+
+-keepattributes EnclosingMethod
+-keepattributes InnerClasses
+
+-keep public class org.jsoup.** {
+    public *;
+}
+
+-keep public enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+-keeppackagenames org.jsoup.nodes
+
+
+-dontwarn afu.org.checkerframework.**
+-dontwarn org.checkerframework.**
+
+-dontwarn kotlin.**
+-keep class kotlin.** { *; }
+-keep interface kotlin.** { *; }
+
+
+-dontwarn com.android.**
+-keep class com.android.** { *; }
+-keep interface com.android.** { *; }
+
+-dontwarn org.jetbrains.annotations.**
+-keep class kotlin.Metadata { *; }
+
+
+-ignorewarnings
+-dontwarn rx.**
+
+-dontwarn okio.**
+
+-dontwarn com.squareup.okhttp.**
+-keep class com.squareup.okhttp.** { *; }
+-keep interface com.squareup.okhttp.** { *; }
+
+-dontwarn retrofit.**
+-dontwarn retrofit.appengine.UrlFetchClient
+-keep class retrofit.** { *; }
+-keepclasseswithmembers class * {
+    @retrofit.http.* <methods>;
+}
+
+-keepattributes Signature
+-keepattributes *Annotation*
+
+-keep public class kotlin.reflect.jvm.internal.impl.builtins.* { public *; }
+
+-assumenosideeffects class kotlin.jvm.internal.Intrinsics {
+    static void checkParameterIsNotNull(java.lang.Object, java.lang.String);
+}
+
+-keep class com.purevpn.** { *; }
+-keep class com.purevpn.proxy.** { *; }
+-keep class net.ripe.** {*;}
+
+-keep class lantern.** {*;}
+-keep class go.** {*;}

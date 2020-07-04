@@ -60,6 +60,7 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
         mTracker = application.getDefaultTracker();
 
         mPresenter = new SplashActivityPresenter(this, this, binding, ivacyRepository);
+        mPresenter.start();
 
         if (Utilities.getSavedBoolean(this, Constants.LOG_OUT_USER_FROM_APP)) {
             mPresenter.logOutUser();

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">common</string>
+    <dimen name="item_size_channel">183dp</dimen>
+</resources>

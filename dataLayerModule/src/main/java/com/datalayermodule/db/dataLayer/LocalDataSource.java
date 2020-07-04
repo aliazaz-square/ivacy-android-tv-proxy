@@ -24,25 +24,24 @@ public class LocalDataSource implements DataLayerParsingInterface {
     @Override
     public void saveJson(String fileName, String content) {
         try {
-            Log.e("content1",content);
-
-            saveContentToLocalAppFile(context, content , fileName);
+            if (!TextUtils.isEmpty(content)) {
+                saveContentToLocalAppFile(context, content, fileName);
+            }
         } catch (Exception e) {
-            Log.e("Exception", e.toString());
+
         }
     }
 
 
     @VisibleForTesting(otherwise = VisibleForTesting.PACKAGE_PRIVATE)
     void saveContentToLocalAppFile(Context mContext, String content, String fileName) {
-        Log.e("content2",content);
         if (!TextUtils.isEmpty(content)) {
             try {
                 FileWriter out = new FileWriter(new File(mContext.getFilesDir(), fileName));
                 out.write(content);
                 out.close();
             } catch (Exception e) {
-                Log.e("Exception", e.toString());
+
             }
         }
 

@@ -20,6 +20,7 @@ import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.provider.Settings;
 import android.text.SpannableString;
+import android.text.TextUtils;
 import android.text.style.UnderlineSpan;
 import android.util.Log;
 import android.view.Display;
@@ -37,6 +38,7 @@ import com.google.gson.reflect.TypeToken;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
+import com.ivacy.ui.Constants;
 import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.main.MainTVPresenter;
 import com.nispok.snackbar.Snackbar;
@@ -44,6 +46,8 @@ import com.nispok.snackbar.SnackbarManager;
 import com.nispok.snackbar.enums.SnackbarType;
 import com.nispok.snackbar.listeners.ActionClickListener;
 import com.nispok.snackbar.listeners.EventListener;
+import com.purevpn.proxy.ProxyManager;
+import com.purevpn.proxy.core.Constant;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -54,7 +58,9 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.lang.reflect.Type;
+import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.math.RoundingMode;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -303,15 +309,61 @@ public class Utilities {
 
     public static String getCurrentAppTime() {
         Calendar c = Calendar.getInstance();
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+        SimpleDateFormat sdf = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
         String strDate = sdf.format(c.getTime());
         return strDate;
     }
 
-    public static long getTwoDateAndTimesDiff(String dateStart, String dateStop) {
+    public static String getCurrentTime(Calendar calendar) {
+        SimpleDateFormat sdf = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
+        return sdf.format(calendar.getTime());
+    }
+
+    public static double getTimesDifferenceInDouble(String dateStart, String dateStop) {
 
         //HH converts hour in 24 hours format (0-23), day calculation
-        SimpleDateFormat format = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+        SimpleDateFormat format = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
+
+        if (!TextUtils.isEmpty(dateStart) && !TextUtils.isEmpty(dateStop)) {
+            try {
+                Date d1 = format.parse(dateStart);
+                Date d2 = format.parse(dateStop);
+
+                //in milliseconds
+                long diff = d2.getTime() - d1.getTime();
+
+                double diffSeconds = (double) diff / 1000;
+
+                return roundOffDoubleValue(diffSeconds);
+
+            } catch (Exception e) {
+                Timber.d(e);
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+
+    }
+
+
+    public static double roundOffDoubleValue(double doubleValue) {
+        try {
+            BigDecimal bd = new BigDecimal(doubleValue).setScale(2, RoundingMode.HALF_UP);
+            return bd.doubleValue();
+        } catch (Exception e) {
+            return 0.00;
+        }
+    }
+
+    public static long getTwoDateAndTimesDiff(String dateStart, String dateStop) {
+
+
+        Log.e("dateStart",dateStart+"");
+        Log.e("dateStop",dateStop+"");
+
+        //HH converts hour in 24 hours format (0-23), day calculation
+        SimpleDateFormat format = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
 
         Date d1 = null;
         Date d2 = null;
@@ -345,7 +397,7 @@ public class Utilities {
     public static long getTwoDateAndTimesDifference(String dateStart, String dateStop) {
 
         //HH converts hour in 24 hours format (0-23), day calculation
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+        SimpleDateFormat format = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
 
         Date d1 = null;
         Date d2 = null;
@@ -475,7 +527,7 @@ public class Utilities {
             file.delete();
         } catch (Exception e) {
             e.printStackTrace();
-            Log.e("Decompress", "unzip", e);
+            //Log.e("Decompress", "unzip", e);
         }
 
             /* File f[] = unZipFolder.listFiles();
@@ -756,29 +808,21 @@ public class Utilities {
 
 
     public static boolean isVPNConnected(Context context) {
-        if (AppController.getInstance().getAtomManager().getCurrentVpnStatus(context) != null) {
-            if (AppController.getInstance().getAtomManager().getCurrentVpnStatus(context).equalsIgnoreCase("CONNECTED")) {
+            if (ProxyManager.Companion.isConnected()) {
                 return true;
-            } else {
-                return false;
             }
-        } else {
             return false;
-        }
+
     }
 
-    public static boolean isVPNConnecting(Context context) {
-        if (AppController.getInstance().getAtomManager().getCurrentVpnStatus(context) != null) {
-
-            if (AppController.getInstance().getAtomManager().getCurrentVpnStatus(context).equalsIgnoreCase("CONNECTED") || AppController.getInstance().getAtomManager().getCurrentVpnStatus(context).equalsIgnoreCase("CONNECTING") || MainTVPresenter.vpnStatus == MainTVActivity.ConnectionButtonState.CONNECTING || MainTVPresenter.disableConnectButton) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
-    }
+//    public static boolean isVPNConnecting(Context context) {
+//
+//            if (MainTVPresenter.vpnStatus == MainTVActivity.ConnectionButtonState.CONNECTING || MainTVPresenter.disableConnectButton) {
+//                return true;
+//            } else {
+//                return false;
+//            }
+//    }
 
     public static boolean isNetworkConnected() {
         ConnectivityManager cm = (ConnectivityManager) AppController.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);

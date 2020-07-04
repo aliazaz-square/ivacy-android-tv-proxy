@@ -10,9 +10,13 @@ import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
+import com.datalayermodule.db.dbModels.channels.ChannelsRepository;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
+import com.datalayermodule.models.EventsBean;
 import com.datalayermodule.models.failovers.FailoverModel;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.StringsValues;
@@ -31,12 +35,13 @@ import com.ivacy.data.retrofitResponses.ProductPlanResponse;
 import com.ivacy.data.retrofitResponses.PskModel;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
 import com.ivacy.data.retrofitResponses.ServerResponse;
-import com.ivacy.data.retrofitResponses.SmartConnectResponse;
 import com.ivacy.data.retrofitResponses.UserResponse;
 import com.ivacy.data.source.IvacyApi;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.ui.Constants;
 
+import java.io.File;
+import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
@@ -301,6 +306,44 @@ public class RemoteDataSource implements RemoteDataInterface {
 
             @Override
             public void onFailure(Call<ChannelsBean> call, Throwable t) {
+                callback.onNetworkError(t.getMessage());
+            }
+        });
+
+    }
+
+
+    @Override
+    public void getAllEvents(@NonNull final GeneralCallback<EventsBean> callback) {
+
+        if (!Utilities.connection(context) || !isNetworkConnected()) {
+
+            callback.onNetworkError(context.getString(R.string.connect_internet_message));
+            return;
+        }
+
+        HashMap<String, String> params = new HashMap<>();
+
+        if (Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP) != null) {
+            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
+        }
+
+        mApi.getAllEvents(mApiUrls.getHome_getMixpanelEvents(), getGeneralParams(params)).enqueue(new Callback<EventsBean>() {
+            @Override
+            public void onResponse(Call<EventsBean> call, Response<EventsBean> response) {
+                if (response.isSuccessful())
+                    if (response.body()!=null && response.body().getHeader()!=null) {
+                        if(response.body().getHeader().getCode() == 0)
+                            callback.onSuccess(response.body());
+                        else
+                            callback.onError(response.body().getHeader().getMessage());
+                    } else {
+                        callback.onError(API_FAIL_ERROR);
+                    }
+            }
+
+            @Override
+            public void onFailure(Call<EventsBean> call, Throwable t) {
                 callback.onNetworkError(t.getMessage());
             }
         });
@@ -698,38 +741,50 @@ public class RemoteDataSource implements RemoteDataInterface {
     @Override
     public void getHelpContent(final @NonNull GeneralCallback<HelpContentResponse> callback) {
 
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
+        try {
+            InputStream helpInputStream = context.getAssets().open("json/help_content.json");
+            String content = Utilities.convertStreamToString(helpInputStream);
+            if (!TextUtils.isEmpty(content)) {
+                Gson gson = new GsonBuilder().serializeNulls().create();
+                HelpContentResponse response = gson.fromJson(content, HelpContentResponse.class);
+                callback.onSuccess(response);
+            }
+        }catch (Exception e){
 
-            return;
         }
 
-        HashMap<String, String> params = new HashMap<>();
-
-        if (Utilities.getSaveData(context, "HelpContentTimeStamp") != null) {
-            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, "HelpContentTimeStamp"));
-        }
-
-        mApi.getHelpContent(mApiUrls.getHelpContent(), getGeneralParams(params)).enqueue(new Callback<HelpContentResponse>() {
-            @Override
-            public void onResponse(Call<HelpContentResponse> call, Response<HelpContentResponse> response) {
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader()!=null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<HelpContentResponse> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
+//        if (!Utilities.connection(context) || !isNetworkConnected()) {
+//
+//            return;
+//        }
+//
+//        HashMap<String, String> params = new HashMap<>();
+//
+//        if (Utilities.getSaveData(context, "HelpContentTimeStamp") != null) {
+//            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, "HelpContentTimeStamp"));
+//        }
+//
+//        mApi.getHelpContent(mApiUrls.getHelpContent(), getGeneralParams(params)).enqueue(new Callback<HelpContentResponse>() {
+//            @Override
+//            public void onResponse(Call<HelpContentResponse> call, Response<HelpContentResponse> response) {
+//                if (response.isSuccessful()) {
+//                    if (response.body()!=null && response.body().getHeader()!=null) {
+//                        if (response.body().getHeader().getCode() == 0)
+//                            callback.onSuccess(response.body());
+//                        else callback.onError(response.body().getHeader().getMessage());
+//                    }else{
+//                        callback.onError(API_FAIL_ERROR);
+//                    }
+//                }else{
+//                    callback.onError(API_FAIL_ERROR);
+//                }
+//            }
+//
+//            @Override
+//            public void onFailure(Call<HelpContentResponse> call, Throwable t) {
+//                callback.onNetworkError(t.getMessage());
+//            }
+//        });
     }
 
     @Override
@@ -1043,8 +1098,7 @@ public class RemoteDataSource implements RemoteDataInterface {
             return;
         }
 
-        params = getGeneralParams(params);
-        mApi.generatePSK(mApiUrls.getGeneratePsk(), params).enqueue(new Callback<PSKResponse>() {
+        mApi.generatePSK(mApiUrls.getGeneratePsk(), getGeneralParams(params)).enqueue(new Callback<PSKResponse>() {
             @Override
             public void onResponse(Call<PSKResponse> call, Response<PSKResponse> response) {
                 if (response.isSuccessful()) {
@@ -1079,13 +1133,12 @@ public class RemoteDataSource implements RemoteDataInterface {
             return;
         }
 
-        params = getGeneralParams(params);
-        mApi.getServer(mApiUrls.getServer(),"test", params).enqueue(new Callback<ServerResponse>() {
+        mApi.getServer(mApiUrls.getServer(),"test",  getGeneralParams(params)).enqueue(new Callback<ServerResponse>() {
             @Override
             public void onResponse(Call<ServerResponse> call, Response<ServerResponse> response) {
                 if (response.isSuccessful()) {
                     if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
+                        if (response.body().getHeader().getCode() == 1)
                             callback.onSuccess(response.body().getServer());
                         else callback.onError(response.body().getHeader().getMessage());
                     } else {
@@ -1113,14 +1166,12 @@ public class RemoteDataSource implements RemoteDataInterface {
             }
             return;
         }
-
-        params = getGeneralParams(params);
-        mApi.getChannelServer(mApiUrls.getChannelServer(),"test", params).enqueue(new Callback<ServerResponse>() {
+        mApi.getChannelServer(mApiUrls.getChannelServer(),"test", getGeneralParams(params)).enqueue(new Callback<ServerResponse>() {
             @Override
             public void onResponse(Call<ServerResponse> call, Response<ServerResponse> response) {
                 if (response.isSuccessful()) {
                     if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
+                        if (response.body().getHeader().getCode() == 1)
                             callback.onSuccess(response.body().getServer());
                         else callback.onError(response.body().getHeader().getMessage());
                     } else {
@@ -1190,6 +1241,8 @@ public class RemoteDataSource implements RemoteDataInterface {
         params.put(PRM_LOCALE, getLocale());
         params.put(PRM_SIGNATURE, getSignature(dateTime));
         params.put(PRM_DATETIME, dateTime);
+        params.put(PRM_APP_VERSION, Utilities.getAppVersion(context));
+        params.put(PRM_APPS_VERSION, Utilities.getAppVersion(context));
 
         if (params.containsKey(PRM_CLIENT_ID))
             params.put(PRM_TOKEN, getToken(params.get(PRM_CLIENT_ID)));

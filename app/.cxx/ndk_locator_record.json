@@ -35,6 +35,10 @@
     },
     {
       "level": "INFO",
+      "message": "Considering /home/muneeb/Android/Sdk/ndk/21.3.6528147 in SDK ndk folder"
+    },
+    {
+      "level": "INFO",
       "message": "Found requested ndk.dir (/home/muneeb/Android/Sdk/ndk-bundle) which has version 21.0.6113669"
     }
   ]

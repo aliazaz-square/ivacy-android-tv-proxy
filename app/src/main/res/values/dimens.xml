@@ -13,6 +13,7 @@
     <dimen name="xm_tiny_margin">3dp</dimen>
     <dimen name="tiny_margin">4dp</dimen>
     <dimen name="small_margin">8dp</dimen>
+    <dimen name="small_mix_margin">12dp</dimen>
     <dimen name="medium_margin">16dp</dimen>
     <dimen name="mid_margin">20dp</dimen>
     <dimen name="m_large_margin">26dp</dimen>
@@ -60,5 +61,6 @@
 
     <dimen name="thumb_size">@dimen/_60sdp</dimen>
 
+    <dimen name="small_margin_plus">11dp</dimen>
 
 </resources>

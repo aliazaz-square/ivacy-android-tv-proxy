@@ -32,7 +32,7 @@ public class AppExitCheckService extends Service {
 
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        Log.e("ClearFromRecentService", "END");
+        //Log.e("ClearFromRecentService", "END");
         //Code here
         //Utilities.saveBoolean(getApplicationContext(), Constants.APP_OPEN,false);
         //Utilities.saveBoolean(getApplicationContext(), Constants.NO_THANKS_CHK, false);

@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
+import com.datalayermodule.models.EventsBean;
 import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.Server;
@@ -38,6 +39,8 @@ public interface RemoteDataInterface {
     void getAllChannels(@NonNull GeneralCallback<ChannelsBean> callback);
 
     void getAllCountries(@NonNull GeneralCallback<CountriesBean> callback);
+
+    void getAllEvents(@NonNull GeneralCallback<EventsBean> callback);
 
     void appFeedBack(int iRating, String feedback, String clientId, ProgressDialog progress, @NonNull GeneralCallback<Header> callback);
 

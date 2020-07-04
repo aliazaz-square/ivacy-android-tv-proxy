@@ -4,25 +4,21 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.AssetManager;
 import android.os.Handler;
 import android.text.TextUtils;
 import android.util.Log;
 
-import com.atom.sdk.android.AtomManager;
-import com.atom.sdk.android.common.Common;
-import com.datalayermodule.models.AllJsonModel;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
-import com.datalayermodule.models.failovers.FailoverModel;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import com.datalayermodule.models.EventsBean;
 import com.ivacy.AppController;
 import com.ivacy.R;
+import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.Version;
 import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.common.mixpanel.MixPanelHelper;
+import com.ivacy.common.mixpanel.MixpanelValidator;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
@@ -30,12 +26,14 @@ import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.databinding.ActivitySplashBinding;
 import com.ivacy.databinding.TvActivitySplashBinding;
+import com.ivacy.modules.IvacyNetworkModule;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.forceupdate.ForceUpdateActivity;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.splash.SplashTVActivity;
+import com.purevpn.proxy.ProxyManager;
 
 import org.json.JSONException;
 
@@ -43,7 +41,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
-import de.blinkt.openvpn.core.VpnStatus;
 
 
 /**
@@ -54,7 +51,8 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
     public enum LOCAL_FILENAME {
         CHANNELS("channels.json"),
-        COUNTRIES("countries.json");
+        COUNTRIES("countries.json"),
+        EVENTS("events.json");
 
         private String name;
 
@@ -86,6 +84,12 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
     @Override
     public void start() {
 
+        if (!Utilities.getSavedBoolean(activity, Constants.KEY_FIRST_PROXY_LAUNCH)) {
+            Utilities.clearSharedPreferences(activity);
+
+            Utilities.saveBoolean(activity, Constants.KEY_FIRST_PROXY_LAUNCH,true);
+        }
+
     }
 
     @Override
@@ -113,8 +117,18 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
     @Override
     public void getAllDataDBPopulate(final Context context, final boolean tv) {
 
+        if(IvacyNetworkModule.okHttpClient!=null){
+            try {
+                IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
+            }catch (Exception e){
+
+            }
+        }
+
+        copyAssetFileIfExist(context, LOCAL_FILENAME.EVENTS.getName());
         copyAssetFileIfExist(context, LOCAL_FILENAME.COUNTRIES.getName());
         copyAssetFileIfExist(context, LOCAL_FILENAME.CHANNELS.getName());
+
 
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -135,15 +149,43 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             }
         }, 2000);
 
+
+        ivacyRepository.getAllEvents(new GeneralCallback<EventsBean>() {
+            @Override
+            public void onSuccess(final EventsBean responseObject) {
+
+                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.EVENTS.getName(), Common.objectToString(responseObject));
+
+                try {
+                    MixpanelValidator.build(activity);
+                }catch (Exception e){
+
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+
+            }
+
+            @Override
+            public void onError(int code, String message) {
+
+            }
+
+            @Override
+            public void onNetworkError(String message) {
+
+            }
+        });
+
+
         ivacyRepository.getAllCountries(new GeneralCallback<CountriesBean>() {
             @Override
             public void onSuccess(final CountriesBean responseObject) {
 
-                baseActivity.runOnUiThread(new Thread(new Runnable() {
-                    public void run() {
-                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getName(), Common.objectToString(responseObject));
-                    }
-                }));
+                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getName(), Common.objectToString(responseObject));
+
             }
 
             @Override
@@ -167,11 +209,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             @Override
             public void onSuccess(final ChannelsBean responseObject) {
 
-                baseActivity.runOnUiThread(new Thread(new Runnable() {
-                    public void run() {
-                        ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getName(), Common.objectToString(responseObject));
-                    }
-                }));
+                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getName(), Common.objectToString(responseObject));
             }
 
             @Override
@@ -204,7 +242,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
                     ivacyRepository.refreshLocalDataSource(fileName, content);
             }
         } catch (Exception ignored) {
-            Log.e("exc",ignored.getMessage());
+            //Log.e("exc",ignored.getMessage());
         }
     }
 
@@ -335,13 +373,14 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             @Override
             public void onSuccess(CheckUpdateResponse responseObject) {
 
+                //Log.e("message0",Common.objectToString(responseObject));
+
                 Version currentVersion = new Version(Utilities.getAppVersion(activity));
                 Version newerVersion = new Version(responseObject.getBody().getVersion());
 
-
                 if (newerVersion.compareTo(currentVersion) == 1) {
 
-                    if (AppController.get(activity).getAtomManager().getCurrentVpnStatus(activity) != null && AppController.get(activity).getAtomManager().getCurrentVpnStatus(activity).equalsIgnoreCase(AtomManager.VPNStatus.CONNECTED)) {
+                    if(ProxyManager.Companion.isConnected()){
                         Log.e("force_update2", "force_update2");
                         getAllDataDBPopulate(activity, false);
 
@@ -376,9 +415,6 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
                     getAllDataDBPopulate(activity, false);
                 }
 
-
-                Utilities.saveInt(activity, Constants.SUCCESSFUL_CONNCTED_COUNT, 0);
-
             }
 
             @Override
@@ -393,6 +429,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
             @Override
             public void onNetworkError(String message) {
+
                 checkForUpdate();
             }
         });
@@ -442,31 +479,6 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 //       //Sequent.origin(binding.llPMC).anim(activity, Animation.FADE_IN).delay(1500).duration(800).start();
 //    }
 
-    public String getConnectedIp() {
-        String status = VpnStatus.getLastCleanLogMessage(activity);
-        Log.e("status", status);
-        if (status != null && !TextUtils.isEmpty(status)) {
-            String statusArray[] = status.split(":");
-            if (statusArray.length > 1) {
-                String ipArray[] = statusArray[1].split(",");
-
-                if (ipArray.length > 2) {
-
-                    return ipArray[2];
-
-                }
-
-                if (ipArray.length > 1) {
-
-                    return ipArray[1];
-
-                }
-            }
-
-        }
-
-        return "-----------";
-    }
 
     public void manageVersionsHistoryUpdates() {
         String oldVersion = Utilities.getSaveData(activity, Constants.OLD_VERSION);

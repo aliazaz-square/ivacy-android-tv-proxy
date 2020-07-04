@@ -4,21 +4,16 @@ package com.ivacy.common.mixpanel;
 import android.content.Context;
 import android.os.Build;
 import android.text.TextUtils;
-import android.util.Log;
 
 import androidx.annotation.StringDef;
-
-import com.atom.core.models.Protocol;
-import com.atom.sdk.android.AtomManager;
-
-
-import com.atom.sdk.android.ConnectionDetails;
 import com.ivacy.AppController;
+import com.ivacy.ConnectionDetails;
 import com.ivacy.common.Utilities;
-import com.ivacy.inappUtils.Purchase;
+import com.ivacy.common.logger.Log;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
+import com.purevpn.proxy.ProxyManager;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -46,7 +41,6 @@ public class MixPanelHelper {
     private static final String NAMESPACE_EVENT = "VPNApp_";
     private static final String KEY_MIXPANEL_IDENTIFY = "key_mixpanel_identify";
     private static String OPERATING_SYSTEM;
-    private static boolean hasDisconnectedOnce;
 
     private static String MODELNAME = android.os.Build.MODEL;
     private static boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
@@ -73,16 +67,7 @@ public class MixPanelHelper {
     }
 
     public static void track(String eventName, JSONObject properties) throws JSONException {
-
         MixpanelValidator.validateAndPostEvent(eventName, properties);
-
-
-    }
-
-    public static void track(String eventName) {
-        Log.e(TAG, "track: " + eventName);
-        MixpanelValidator.validateAndPostEvent(eventName, getProperties(eventName));
-
     }
 
     public static void identify(ConnectionProfile connectionProfile) {
@@ -92,11 +77,7 @@ public class MixPanelHelper {
             } else {
                 identify(connectionProfile.getClientId());
             }
-        } else {
-            identify(connectionProfile.getClientId());
         }
-//            setPeopleProfile(userModel);
-
     }
 
     private static void identify(String distinctId) {
@@ -109,14 +90,12 @@ public class MixPanelHelper {
         // Sets up GCM registration and handling of GCM messages
         // for Google API project number '607084264279'
 
-        MixpanelAPI.People people = AppController.getInstance().getMixpanelAPI()
-                .getPeople();
+//        MixpanelAPI.People people = AppController.getInstance().getMixpanelAPI()
+//                .getPeople();
 
-        Log.e("people", people.getDistinctId());
-
-        //Ivacy Project Id
-        AppController.getInstance().getMixpanelAPI()
-                .getPeople().initPushHandling("1030884229546");
+//        //Ivacy Project Id
+//        AppController.getInstance().getMixpanelAPI()
+//                .getPeople().initPushHandling("1030884229546");
 
         if (!TextUtils.isEmpty(Utilities.getSaveData(AppController.getInstance(), Constants.DEVICE_TOKEN))) {
             AppController.getInstance().getMixpanelAPI()
@@ -143,10 +122,10 @@ public class MixPanelHelper {
         try {
             try {
                 // Generic properties
-                if (AppController.getInstance().getAtomManager() != null) {
-                    properties.put(EventProperties.VpnStatus, AppController.getInstance().getAtomManager().getCurrentVpnStatus(context));
+                if (ProxyManager.Companion.isConnected()) {
+                    properties.put(EventProperties.VpnStatus, "Connected");
                 } else {
-                    properties.put(EventProperties.VpnStatus, AtomManager.VPNStatus.DISCONNECTED);
+                    properties.put(EventProperties.VpnStatus, "Disconnected");
                 }
 
                 if (ISFIRETVSTICK || isAmazonDevice) {
@@ -164,6 +143,9 @@ public class MixPanelHelper {
                 properties.put(EventProperties.VersionAndroid, Utilities.getAppVersion(context));
                 properties.put(EventProperties.OperatingSystem, OPERATING_SYSTEM);
                 properties.put(EventProperties.OSVersionAndroid, Build.VERSION.RELEASE);
+                if(Utilities.isValidEmail(ConnectionProfile.getConnectingProfile().getEmail())) {
+                    properties.put(EventProperties.UserEmail, ConnectionProfile.getConnectingProfile().getEmail());
+                }
                 properties.put(EventProperties.Username, ConnectionProfile.getConnectingProfile().getEmail());
                 properties.put(EventProperties.SessionId, Utilities.getSaveData(context, Constants.SESSION_ID));
                 properties.put(EventProperties.IsoCode, Utilities.getSaveData(context, Constants.ISO_CODE));
@@ -198,20 +180,8 @@ public class MixPanelHelper {
                     }
 
 
-                    if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getSelectedServerType())) {
-                        properties.put(EventProperties.SelectedServerType, ConnectionProfile.getConnectingProfile().getSelectedServerType());
-
-                        if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getPurposeName())){
-                            properties.put(EventProperties.SelectedPurpose, ConnectionProfile.getConnectingProfile().getPurposeName());
-                        }
-
-                        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
-                            properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getChannelName());
-                        }else {
-                            properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getCountryName());
-                        }
-
-
+                    if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getSelectedServerType())) {
+                        properties.put(EventProperties.SelectedServerType, ConnectionDetails.getConnectionDetails().getSelectedServerType());
                     }
 
                 } catch (JSONException e) {
@@ -226,35 +196,6 @@ public class MixPanelHelper {
         Utilities.printJSON(TAG + ".getProperties()", properties);
         return properties;
     }
-
-
-    /**
-     * Helper method to track Purpose Selected
-     *
-     * @throws JSONException
-     */
-//    public static void trackPurposeSelectedEvent(String purposeName, String protocolName) throws JSONException {
-//
-//        JSONObject properties = new JSONObject();
-//        properties.put(EventProperties.SelectedPurpose,purposeName);
-//        properties.put(EventProperties.SelectedProtocol,protocolName);
-//        track(Event.PURPOSE_SELECTED, properties);
-//    }
-
-
-    /**
-     * Helper method to track Country Selected
-     *
-     * @param selectedCountry  selected country name
-     * @throws JSONException
-     */
-//    public static void trackCountrySelectedEvent(String selectedCountry) throws JSONException {
-//
-//        JSONObject properties = new JSONObject();
-//        properties.put(EventProperties.SelectedServerType, selectedCountry);
-//
-//        track(Event.COUNTRY_SELECTED, properties);
-//    }
 
     /**
      * Helper method to track Update Now event
@@ -325,58 +266,60 @@ public class MixPanelHelper {
     /**
      * Helper method to track VPN Connected
      *
-     * @param selectedCountryName       selected Country Name VPN is connected
-     * @param afterConnectionCountry    country after VPN is connected
+     * @param connectionDetails       selected Country Name VPN is connected
      * @throws JSONException
      */
-    public static void trackVpnConnectedEvent(String selectedCountryName, String afterConnectionCountry, long totalTimeTakenToConnect, boolean isConnectedWithFailOver, int connectionAttempts, String sourceISP, Protocol protocol, boolean isDialedWithFailOver) throws JSONException {
+    public static void trackVpnConnectedEvent(ConnectionDetails connectionDetails, long totalTimeTakenToConnect) throws JSONException {
         /**
          * Removed VPN_CONNECTED event.
          */
         JSONObject properties = new JSONObject();
 
-        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getSelectedServerType())) {
-            if (!ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
-                properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getChannelName());
+        properties =mapConnectionDetails(connectionDetails, properties);
+
+        properties.put(EventProperties.TotalTimeTakenToConnect, totalTimeTakenToConnect);
+
+
+        properties.put("time",getTime());
+
+        track(Event.VPN_CONNECTED, properties);
+    }
+
+    private static JSONObject mapConnectionDetails(ConnectionDetails connectionDetails, JSONObject properties) throws JSONException {
+
+        if (!TextUtils.isEmpty(connectionDetails.getSelectedServerType())) {
+            if (connectionDetails.getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+                properties.put(EventProperties.ChannelName, connectionDetails.getChannelName());
+                properties.put(EventProperties.SelectedServerType, connectionDetails.getSelectedServerType());
+
             }else{
-                properties.put(EventProperties.SelectedCountry, ConnectionProfile.getConnectingProfile().getCountryName());
+                properties.put(EventProperties.CountryName, connectionDetails.getCountryName());
+                properties.put(EventProperties.SelectedServerType, connectionDetails.getSelectedServerType());
             }
         }
 
-        properties.put(EventProperties.AfterConnectionCountry, afterConnectionCountry);
-        properties.put(EventProperties.TotalTimeTakenToConnect, totalTimeTakenToConnect);
-        properties.put(EventProperties.VPNServerType, AppController.getInstance().getAtomManager().getLastDialedHostServerType());
-        properties.put(EventProperties.ServerAddress, AppController.getInstance().getAtomManager().getLastDialedHost());
+        properties.put(EventProperties.DialedCode, connectionDetails.getDialingCode());
+        properties.put(EventProperties.ServerAddress, connectionDetails.getServerAddress());
+        properties.put(EventProperties.DialedPort, connectionDetails.getDialedPort());
 
-        // New added properties
-        properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
-        properties.put(EventProperties.IsConnectedWithFailOver, isConnectedWithFailOver);
-        properties.put(EventProperties.IsDialedWithFailOver, isDialedWithFailOver);
+        properties.put(EventProperties.ConnectionAttempts, connectionDetails.getConnectionAttempts());
+        properties.put(EventProperties.IsConnectedWithFailOver, connectionDetails.isConnectedWithFailOver());
+        properties.put(EventProperties.IsDialedWithFailOver, connectionDetails.isDialedWithFailOver());
 
-        properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
-        properties.put(EventProperties.SourceISP, sourceISP);
-        properties.put("time",getTime());
-
-
-        track(Event.VPN_CONNECTED, properties);
+        return properties;
     }
 
     /**
      * Helper method to track VPN Connect
      *
-     * @param destinationCountryName
+     * @param connectionDetails connection details
      * @throws JSONException
      */
-    public static void trackVpnConnectEvent(String destinationCountryName, int connectionAttempts) throws JSONException {
-        hasDisconnectedOnce = false;
+    public static void trackVpnConnectEvent(ConnectionDetails connectionDetails) throws JSONException {
         JSONObject properties = new JSONObject();
-        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getSelectedServerType())) {
-            if (!ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase("Smart Connect")) {
-                properties.put(EventProperties.SelectedCountry, destinationCountryName);
-            }
-        }
 
-        properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
+        properties = mapConnectionDetails(connectionDetails,properties);
+
         properties.put("time",getTime());
         track(Event.VPN_CONNECT, properties);
     }
@@ -386,15 +329,15 @@ public class MixPanelHelper {
      * @param sessionLength
      * @throws JSONException
      */
-    public static void trackVpnDisconnectedEvent(boolean isDisconnectedManually, long sessionLength) throws JSONException {
+    public static void trackVpnDisconnectedEvent(boolean isDisconnectedManually, long sessionLength, ConnectionDetails connectionDetails) throws JSONException {
         JSONObject properties = new JSONObject();
+
+        mapConnectionDetails(connectionDetails,properties);
+
         properties.put(EventProperties.IsDisconnectedManually, isDisconnectedManually);
         properties.put(EventProperties.ConnectionSessionLength, sessionLength);
         properties.put("time",getTime());
 
-        if (!TextUtils.isEmpty(AppController.getInstance().getAtomManager().getLastDialedHostServerType())) {
-            properties.put(EventProperties.VPNServerType, AppController.getInstance().getAtomManager().getLastDialedHostServerType());
-        }
 
         track(Event.VPN_DISCONNECTED, properties);
 
@@ -439,24 +382,8 @@ public class MixPanelHelper {
 
         JSONObject properties = new JSONObject();
         properties.put(EventProperties.ApplicationLaunchTime, time);
-        track(Event.AppLaunch, properties);
+        track(Event.APP_LAUNCH, properties);
     }
-
-
-    /**
-     * Helper method to track Protocol Selected
-     *
-     * @param protocolName
-     * @throws JSONException
-     */
-//    public static void trackSelectedProtocol(String protocolName) throws JSONException {
-//
-//        JSONObject properties = new JSONObject();
-//        properties.put(EventProperties.SelectedProtocol, protocolName);
-//        track(Event.PROTOCOL_SELECTED, properties);
-//    }
-
-
 
     /**
      * Helper method to track App Exit event
@@ -469,7 +396,7 @@ public class MixPanelHelper {
         JSONObject properties = new JSONObject();
         properties.put(EventProperties.IsConnectionMadeInThisSession, connection);
         properties.put(EventProperties.TotalSessionLength, sessionLength);
-        track(Event.AppExit, properties);
+        track(Event.APP_EXIT, properties);
     }
 
     /**
@@ -480,37 +407,10 @@ public class MixPanelHelper {
     public static void trackVPNConnectionCancelledEvent() throws JSONException {
 
         JSONObject properties = new JSONObject();
+
         properties.put("time",getTime());
-        track(Event.VPNConnectionCancelled, properties);
+        track(Event.VPN_CONNECTION_CANCELLED, properties);
     }
-
-
-
-
-
-//    /**
-//     * @param failedPercentage
-//     * @param failedServers
-//     * @throws JSONException
-//     */
-//    public static void trackOnDemandPingEvent(String failedPercentage, String failedServers) throws JSONException {
-//        JSONObject properties = new JSONObject();
-//        properties.put(FailedServerPercentage.getValue(), failedPercentage);
-//        properties.put(FailedServers.getValue(), failedServers);
-//        track(ON_DEMAND_PING, properties);
-//    }
-
-//    /**
-//     * @param languageFrom
-//     * @param languageTo
-//     * @throws JSONException
-//     */
-//    public static void trackChangeLanguageEvent(String languageFrom, String languageTo) throws JSONException {
-//        JSONObject properties = new JSONObject();
-//        properties.put(LanguageFrom.getValue(), languageFrom);
-//        properties.put(LanguageTo.getValue(), languageTo);
-//        track(CHANGES_LANGUAGE, properties);
-//    }
 
     /**
      * @param vpnErrorCode
@@ -519,7 +419,7 @@ public class MixPanelHelper {
      * @throws JSONException
      */
     public static void trackVpnErrorEvent(int vpnErrorCode, String vpnErrorMessage, String vpnNetworkException,
-                                          int connectionAttempts, boolean isUTCShownToUser, String sourceISP, ConnectionDetails connectionDetails, Protocol protocol, boolean isDialedWithFailOver) throws JSONException {
+                                          int connectionAttempts, boolean isUTCShownToUser, ConnectionDetails connectionDetails,boolean isDialedWithFailOver) throws JSONException {
         JSONObject properties = new JSONObject();
         properties.put(EventProperties.VPNErrorCode, vpnErrorCode);
         properties.put(EventProperties.VPNErrorMessage, vpnErrorMessage);
@@ -528,10 +428,8 @@ public class MixPanelHelper {
         }
 
         if (connectionDetails != null) {
-            properties.put(EventProperties.VPNServerType, connectionDetails.getServerType());
             properties.put(EventProperties.ServerAddress, connectionDetails.getServerAddress());
         } else {
-            properties.put(EventProperties.VPNServerType, "");
             properties.put(EventProperties.ServerAddress, "");
 
         }
@@ -540,83 +438,72 @@ public class MixPanelHelper {
         properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
         properties.put(EventProperties.IsDialedWithFailOver, isDialedWithFailOver);
         properties.put(EventProperties.ConnectionAttempts, connectionAttempts);
-        properties.put(EventProperties.SourceISP, sourceISP);
         properties.put(EventProperties.IsUTCShownToUser, isUTCShownToUser);
         properties.put("time",getTime());
 
         track(Event.VPN_UNABLE_TO_CONNECT, properties);
     }
 
-    /**
-     * @param vpnErrorMessage
-     * @throws JSONException
-     */
-    public static void trackVpnErrorEvent(String vpnErrorMessage) throws JSONException {
-        JSONObject properties = new JSONObject();
-        properties.put(EventProperties.VPNErrorMessage, vpnErrorMessage);
-        track(Event.VPN_UNABLE_TO_CONNECT, properties);
-    }
-
-    /**
-     * @param
-     * @throws JSONException
-     */
-    public static void trackSuccessfulGooglePaymentEvent(Purchase purchase, int billingCycle, double billingPrice, String currency, String status, int response, String message) throws JSONException {
-        JSONObject properties = new JSONObject();
-        if (purchase != null) {
-            properties.put(EventProperties.ItemType, purchase.getItemType());
-            properties.put(EventProperties.OrderId, purchase.getOrderId());
-            properties.put(EventProperties.PackageName, purchase.getPackageName());
-            properties.put(EventProperties.Sku, purchase.getSku());
-            properties.put(EventProperties.PurchaseTime, purchase.getPurchaseTime());
-            properties.put(EventProperties.PurchaseState, purchase.getPurchaseState());
-            properties.put(EventProperties.DeveloperPayload, purchase.getDeveloperPayload());
-            properties.put(EventProperties.Token, purchase.getToken());
-            properties.put(EventProperties.OriginalJson, purchase.getOriginalJson());
-            properties.put(EventProperties.Signature, purchase.getSignature());
-            properties.put(EventProperties.IsAutoRenewing, purchase.isAutoRenewing());
-        }
-
-        properties.put(EventProperties.BillingCycle, billingCycle);
-        properties.put(EventProperties.BillingPrice, billingPrice);
-        properties.put(EventProperties.BillingCurrency, currency);
-        properties.put(EventProperties.BillingStatus, status);
-        properties.put(EventProperties.BillingResponse, response);
-        properties.put(EventProperties.BillingMessage, message);
-
-        track(Event.INAPP_BILLING, properties);
-    }
+//    /**
+//     * @param
+//     * @throws JSONException
+//     */
+//    public static void trackSuccessfulGooglePaymentEvent(Purchase purchase, int billingCycle, double billingPrice, String currency, String status, int response, String message) throws JSONException {
+//        JSONObject properties = new JSONObject();
+//        if (purchase != null) {
+//            properties.put(EventProperties.ItemType, purchase.getItemType());
+//            properties.put(EventProperties.OrderId, purchase.getOrderId());
+//            properties.put(EventProperties.PackageName, purchase.getPackageName());
+//            properties.put(EventProperties.Sku, purchase.getSku());
+//            properties.put(EventProperties.PurchaseTime, purchase.getPurchaseTime());
+//            properties.put(EventProperties.PurchaseState, purchase.getPurchaseState());
+//            properties.put(EventProperties.DeveloperPayload, purchase.getDeveloperPayload());
+//            properties.put(EventProperties.Token, purchase.getToken());
+//            properties.put(EventProperties.OriginalJson, purchase.getOriginalJson());
+//            properties.put(EventProperties.Signature, purchase.getSignature());
+//            properties.put(EventProperties.IsAutoRenewing, purchase.isAutoRenewing());
+//        }
+//
+//        properties.put(EventProperties.BillingCycle, billingCycle);
+//        properties.put(EventProperties.BillingPrice, billingPrice);
+//        properties.put(EventProperties.BillingCurrency, currency);
+//        properties.put(EventProperties.BillingStatus, status);
+//        properties.put(EventProperties.BillingResponse, response);
+//        properties.put(EventProperties.BillingMessage, message);
+//
+//        track(Event.IN_APP_BILLING, properties);
+//    }
 
 
-    /**
-     * @param
-     * @throws JSONException
-     */
-    public static void trackAddPaymentEvent(Purchase purchase, int billingCycle, double billingPrice, String currency, String status, int response, String message) throws JSONException {
-        JSONObject properties = new JSONObject();
-        if (purchase != null) {
-            properties.put(EventProperties.ItemType, purchase.getItemType());
-            properties.put(EventProperties.OrderId, purchase.getOrderId());
-            properties.put(EventProperties.PackageName, purchase.getPackageName());
-            properties.put(EventProperties.Sku, purchase.getSku());
-            properties.put(EventProperties.PurchaseTime, purchase.getPurchaseTime());
-            properties.put(EventProperties.PurchaseState, purchase.getPurchaseState());
-            properties.put(EventProperties.DeveloperPayload, purchase.getDeveloperPayload());
-            properties.put(EventProperties.Token, purchase.getToken());
-            properties.put(EventProperties.OriginalJson, purchase.getOriginalJson());
-            properties.put(EventProperties.Signature, purchase.getSignature());
-            properties.put(EventProperties.IsAutoRenewing, purchase.isAutoRenewing());
-        }
-        properties.put(EventProperties.BillingCycle, billingCycle);
-        properties.put(EventProperties.BillingPrice, billingPrice);
-        properties.put(EventProperties.BillingCurrency, currency);
-        properties.put(EventProperties.BillingStatus, status);
-        if (response != 0) {
-            properties.put(EventProperties.BillingResponse, response);
-        }
-        properties.put(EventProperties.BillingMessage, message);
-        track(Event.INVOICE_CREATED, properties);
-    }
+//    /**
+//     * @param
+//     * @throws JSONException
+//     */
+//    public static void trackAddPaymentEvent(Purchase purchase, int billingCycle, double billingPrice, String currency, String status, int response, String message) throws JSONException {
+//        JSONObject properties = new JSONObject();
+//        if (purchase != null) {
+//            properties.put(EventProperties.ItemType, purchase.getItemType());
+//            properties.put(EventProperties.OrderId, purchase.getOrderId());
+//            properties.put(EventProperties.PackageName, purchase.getPackageName());
+//            properties.put(EventProperties.Sku, purchase.getSku());
+//            properties.put(EventProperties.PurchaseTime, purchase.getPurchaseTime());
+//            properties.put(EventProperties.PurchaseState, purchase.getPurchaseState());
+//            properties.put(EventProperties.DeveloperPayload, purchase.getDeveloperPayload());
+//            properties.put(EventProperties.Token, purchase.getToken());
+//            properties.put(EventProperties.OriginalJson, purchase.getOriginalJson());
+//            properties.put(EventProperties.Signature, purchase.getSignature());
+//            properties.put(EventProperties.IsAutoRenewing, purchase.isAutoRenewing());
+//        }
+//        properties.put(EventProperties.BillingCycle, billingCycle);
+//        properties.put(EventProperties.BillingPrice, billingPrice);
+//        properties.put(EventProperties.BillingCurrency, currency);
+//        properties.put(EventProperties.BillingStatus, status);
+//        if (response != 0) {
+//            properties.put(EventProperties.BillingResponse, response);
+//        }
+//        properties.put(EventProperties.BillingMessage, message);
+//        track(Event.INVOICE_CREATED, properties);
+//    }
 
 
     public static JSONObject getMergedProperties(JSONObject... jsonObjects) throws JSONException {
@@ -649,14 +536,14 @@ public class MixPanelHelper {
     @StringDef({})
     @Retention(RetentionPolicy.SOURCE)
     @interface EventProperties {
-        String SelectedChannel = NAMESPACE_PROPERTIES + "SelectedChannel";
-        String SelectedCountry = NAMESPACE_PROPERTIES + "SelectedCountry";
         String SelectedPurpose = NAMESPACE_PROPERTIES + "SelectedPurpose";
 
         String VpnStatus = NAMESPACE_PROPERTIES + "VpnStatus";
         String DeviceType = NAMESPACE_PROPERTIES + "DeviceType";
         String VersionAndroid = NAMESPACE_PROPERTIES + "VersionAndroid";
         String Username = NAMESPACE_PROPERTIES + "Username";
+        String UserEmail = NAMESPACE_PROPERTIES + "UserEmail";
+
         String UserClientId = NAMESPACE_PROPERTIES + "UserClientId";
         String OperatingSystem = NAMESPACE_PROPERTIES + "OperatingSystem";
         String OSVersionAndroid = NAMESPACE_PROPERTIES + "OSVersionAndroid";
@@ -674,39 +561,20 @@ public class MixPanelHelper {
         String ApplicationLaunchTime = NAMESPACE_PROPERTIES + "ApplicationLaunchTime";
         String TotalSessionLength = NAMESPACE_PROPERTIES + "TotalSessionLength";
         String ConnectionSessionLength = NAMESPACE_PROPERTIES + "ConnectionSessionLength";
-        String LastConnectionTime = NAMESPACE_PROPERTIES + "LastConnectionTime";
         String TotalTimeTakenToConnect = NAMESPACE_PROPERTIES + "TotalTimeTakenToConnect";
         String IsConnectionMadeInThisSession = NAMESPACE_PROPERTIES + "IsConnectionMadeInThisSession";
-        String AfterConnectionCountry = NAMESPACE_PROPERTIES + "AfterConnectionCountry";
+        String CountryName = NAMESPACE_PROPERTIES + "SelectedCountry";
+        String ChannelName = NAMESPACE_PROPERTIES + "SelectedChannelName";
+        String DialedCode = NAMESPACE_PROPERTIES + "DialedCode";
+        String DialedPort = NAMESPACE_PROPERTIES + "DialedPort";
         String SessionId = NAMESPACE_PROPERTIES + "SessionId";
         String IsUserFree = NAMESPACE_PROPERTIES + "IsUserFree";
         String IsUserExpired = NAMESPACE_PROPERTIES + "IsUserExpired";
         String ServerAddress = NAMESPACE_PROPERTIES + "ServerAddress";
         String ConnectionAttempts = NAMESPACE_PROPERTIES + "ConnectionAttempts";
         String IsUTCShownToUser = NAMESPACE_PROPERTIES + "IsUTCShownToUser";
-        String SourceISP = NAMESPACE_PROPERTIES + "SourceISP";
         String IsConnectedWithFailOver = NAMESPACE_PROPERTIES + "IsConnectedWithFailOver";
 
-
-        // Properties for Billing   and   //Properties for AddPayment Success
-        String ItemType = NAMESPACE_PROPERTIES + "ItemType";
-        String OrderId = NAMESPACE_PROPERTIES + "OrderId";
-        String PackageName = NAMESPACE_PROPERTIES + "PackageName";
-        String Sku = NAMESPACE_PROPERTIES + "Sku";
-        String PurchaseTime = NAMESPACE_PROPERTIES + "PurchaseTime";
-        String PurchaseState = NAMESPACE_PROPERTIES + "PurchaseState";
-        String DeveloperPayload = NAMESPACE_PROPERTIES + "DeveloperPayload";
-        String Token = NAMESPACE_PROPERTIES + "Token";
-        String OriginalJson = NAMESPACE_PROPERTIES + "OriginalJson";
-        String Signature = NAMESPACE_PROPERTIES + "Signature";
-        String IsAutoRenewing = NAMESPACE_PROPERTIES + "IsAutoRenewing";
-
-        String BillingCycle = NAMESPACE_PROPERTIES + "BillingCycle";
-        String BillingPrice = NAMESPACE_PROPERTIES + "BillingPrice";
-        String BillingCurrency = NAMESPACE_PROPERTIES + "BillingCurrency";
-        String BillingStatus = NAMESPACE_PROPERTIES + "BillingStatus";
-        String BillingResponse = NAMESPACE_PROPERTIES + "BillingResponse";
-        String BillingMessage = NAMESPACE_PROPERTIES + "BillingMessage";
 
         String IsLoginWithQRCode = NAMESPACE_PROPERTIES + "IsLoginWithQRCode";
         String GeneratedQRCode = NAMESPACE_PROPERTIES + "GeneratedQRCode";
@@ -723,17 +591,16 @@ public class MixPanelHelper {
         String VPN_CONNECT = NAMESPACE_EVENT + "VPNConnect";
         String VPN_CONNECTED = NAMESPACE_EVENT + "VPNConnected";
         String VPN_DISCONNECTED = NAMESPACE_EVENT + "VPNDisconnected";
+        String VPN_CONNECTION_CANCELLED = NAMESPACE_EVENT + "VPNConnectionCancelled";
         String LOGIN = NAMESPACE_EVENT + "Login";
         String LOGIN_FAILED = NAMESPACE_EVENT + "LoginFailed";
         String SUPPORT_TICKET = NAMESPACE_EVENT + "TicketSubmit";
         String UPDATE_NOW = NAMESPACE_EVENT + "UpdateNow";
         String FEEDBACK = NAMESPACE_EVENT + "Feedback";
         String IVACY_HELP = NAMESPACE_EVENT + "IvacyHelp";
-        String AppLaunch = NAMESPACE_EVENT + "AppLaunch";
-        String AppExit = NAMESPACE_EVENT + "AppExit";
-        String VPNConnectionCancelled = NAMESPACE_EVENT + "VPNConnectionCancelled";
-        String IKS = NAMESPACE_EVENT + "IKS";
-        String INAPP_BILLING = NAMESPACE_EVENT + "InAppBilling";
+        String APP_LAUNCH = NAMESPACE_EVENT + "AppLaunch";
+        String APP_EXIT = NAMESPACE_EVENT + "AppExit";
+        String IN_APP_BILLING = NAMESPACE_EVENT + "InAppBilling";
         String INVOICE_CREATED = NAMESPACE_EVENT + "InvoiceCreated";
         String QR_CODE_GENERATED = NAMESPACE_EVENT + "QRCodeGenerated";
     }

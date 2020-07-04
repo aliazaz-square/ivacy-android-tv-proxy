@@ -9,6 +9,6 @@ import com.datalayermodule.models.Channel;
 
 interface IMixpanelRepository {
 
-    void getAllMixpanels(CollectionsCallback<String> callback);
+    void getEvents(CollectionsCallback<String> callback);
 
 }

@@ -110,7 +110,6 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/medium_margin"
                     android:font='@{"Muli-Regular"}'
-                    android:text="@string/your_location"
                     android:textColor="#a1d0ff"
                     android:textSize="@dimen/medium_font" />
 

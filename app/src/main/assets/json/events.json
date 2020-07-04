@@ -1,0 +1,23 @@
+{
+  "header": {
+    "code": 0,
+    "message": "Success",
+    "response_code": 0
+  },
+  "body": [
+    "VPNApp_VPNUnableToConnect",
+    "VPNApp_VPNConnect",
+    "VPNApp_VPNDisconnected",
+    "VPNApp_VPNConnectionCancelled",
+    "VPNApp_VPNConnected",
+    "VPNApp_Login",
+    "VPNApp_LoginFailed",
+    "VPNApp_UpdateNow",
+    "VPNApp_TicketSubmit",
+    "VPNApp_Feedback",
+    "VPNApp_IvacyHelp",
+    "VPNApp_AppLaunch",
+    "VPNApp_AppExit",
+    "VPNApp_QRCodeGenerated"
+  ]
+}

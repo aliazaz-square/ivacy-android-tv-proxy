@@ -164,7 +164,6 @@ public class ProfilePresenter implements ProfileContract.Presenter {
             ConnectionProfile.getConnectingProfile().setsVPNPassword("");
             ConnectionProfile.getConnectingProfile().setsSKU("");
             ConnectionProfile.getConnectingProfile().setsGUID("");
-            ConnectionProfile.getConnectingProfile().setSelectedServerType("Smart Connect");
 
         } catch (Exception e) {
             com.ivacy.common.logger.Log.e("exception", e.toString());

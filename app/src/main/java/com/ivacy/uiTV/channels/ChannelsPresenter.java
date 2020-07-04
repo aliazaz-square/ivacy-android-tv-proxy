@@ -7,6 +7,7 @@ import android.text.TextUtils;
 
 import com.datalayermodule.models.Channel;
 import com.ivacy.AppController;
+import com.ivacy.ConnectionDetails;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.logger.Log;
@@ -18,6 +19,7 @@ import com.ivacy.ui.main.locations.countriesListBinder.CountriesListModel;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 import com.ivacy.uiTV.channels.channelsbinder.ChannelsBinder;
 import com.ivacy.uiTV.main.MainTVActivity;
+import com.purevpn.proxy.ProxyManager;
 
 /**
  * Created by asad on 8/24/17.
@@ -62,7 +64,7 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
 
     @Override
     public void gridViewTVItemClick(final int position) {
-        if(!Utilities.isVPNConnecting(activity)) {
+        if(!Utilities.isVPNConnected(activity)) {
             final Handler handler = new Handler();
             handler.postDelayed(new Runnable() {
                 @Override
@@ -86,22 +88,23 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
             }, 100);
         }else{
 
-            AppController.getInstance().getAtomManager().disconnect(activity);
-            final Handler handler = new Handler();
-            handler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-
-                    Channel channel = (Channel) tvBinding.lvChannels.getItemAtPosition(position);
-                    setConnectionProfile(channel);
-
-                    MainTVActivity.updateCountryInTvView(true);
-
-                    activity.finish();
-                    activity.overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit);
-
-                }
-            }, 600);
+            //AppController.getInstance().getAtomManager().disconnect(activity);
+//            ProxyManager.Companion.disconnect(activity);
+//            final Handler handler = new Handler();
+//            handler.postDelayed(new Runnable() {
+//                @Override
+//                public void run() {
+//
+//                    Channel channel = (Channel) tvBinding.lvChannels.getItemAtPosition(position);
+//                    setConnectionProfile(channel);
+//
+//                    MainTVActivity.updateCountryInTvView(true);
+//
+//                    activity.finish();
+//                    activity.overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit);
+//
+//                }
+//            }, 600);
         }
     }
 
@@ -109,17 +112,25 @@ public class ChannelsPresenter implements ChannelsContract.Presenter {
         if (!TextUtils.isEmpty(channel.getName())) {
 
             if(!TextUtils.isEmpty(channel.getPackageName())) {
-                ConnectionProfile.getConnectingProfile().setLaunchPackageName(channel.getPackageName());
+                ConnectionDetails.getConnectionDetails().setLaunchPackageName(channel.getPackageName());
             }
 
             if(!TextUtils.isEmpty(channel.getPackageName())) {
-                ConnectionProfile.getConnectingProfile().setLaunchPackageName(channel.getPackageName());
+                ConnectionDetails.getConnectionDetails().setLaunchPackageName(channel.getPackageName());
             }
-            ConnectionProfile.getConnectingProfile().setDialingCode(channel.getCode());
-            ConnectionProfile.getConnectingProfile().setChannelId(channel.getCode());
-            ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_STREAMING_TYPE);
-            ConnectionProfile.getConnectingProfile().setChannelName(channel.getName());
-            ConnectionProfile.getConnectingProfile().setSelectedServerType(Constants.CHANNEL_TYPE);
+            ConnectionDetails.getConnectionDetails().setDialingCode(channel.getCode());
+//            ConnectionDetails.getConnectionDetails().setChannelId(channel.getCode());
+            ConnectionDetails.getConnectionDetails().setChannelName(channel.getName());
+            ConnectionDetails.getConnectionDetails().setSelectedServerType(Constants.CHANNEL_TYPE);
+            ConnectionDetails.getConnectionDetails().setConnectionAttempts(1);
+            ConnectionDetails.getConnectionDetails().setServerAddress(channel.getFailoverHost());
+            if(!TextUtils.isEmpty(channel.getFailoverPort())) {
+                ConnectionDetails.getConnectionDetails().setServerPort(channel.getFailoverPort());
+                ConnectionDetails.getConnectionDetails().setDialedPort(Integer.parseInt(channel.getFailoverPort()));
+            }
+
+            ConnectionDetails.getConnectionDetails().setCountryName("");
+//            ConnectionDetails.getConnectionDetails().setCountryId("");
         }
     }
 }

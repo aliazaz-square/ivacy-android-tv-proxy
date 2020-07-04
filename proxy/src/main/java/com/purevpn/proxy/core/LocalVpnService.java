@@ -120,7 +120,7 @@ public class LocalVpnService extends VpnService implements Runnable {
         if (intent.getExtras().getString("hostPort") != null) {
             hostPort = intent.getExtras().getString("hostPort");
         }
-        Log.e(TAG, hostPort);
+        //Log.e(TAG, hostPort);
         return START_NOT_STICKY;
     }
 

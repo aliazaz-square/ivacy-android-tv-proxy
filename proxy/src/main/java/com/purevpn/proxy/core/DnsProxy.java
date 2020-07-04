@@ -71,13 +71,13 @@ public class DnsProxy implements Runnable {
             DatagramPacket packet = new DatagramPacket(RECEIVE_BUFFER, 28, RECEIVE_BUFFER.length - 28);
 
             while (m_Client != null && !m_Client.isClosed()) {
-
+                try {
                 packet.setLength(RECEIVE_BUFFER.length - 28);
                 m_Client.receive(packet);
 
                 dnsBuffer.clear();
                 dnsBuffer.limit(packet.getLength());
-                try {
+
                     DnsPacket dnsPacket = DnsPacket.FromBytes(dnsBuffer);
                     if (dnsPacket != null) {
                         OnDnsResponseReceived(ipHeader, udpHeader, dnsPacket);

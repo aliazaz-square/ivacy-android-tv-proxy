@@ -28,9 +28,10 @@
                     android:text="@string/quick_connect_tv"
                     android:textAllCaps="false"
                     android:focusable="false"
+                    android:layout_marginTop="@dimen/tiny_margin"
                     android:layout_centerHorizontal="true"
                     android:textColor="#96c6f5"
-                    android:textSize="26sp" />
+                    android:textSize="22sp" />
 
                 <TextView
                     android:id="@+id/fast"
@@ -38,8 +39,8 @@
                     android:layout_height="wrap_content"
                     android:font='@{"Muli-SemiBold"}'
                     android:text="@string/fast_unrestricted_access"
-                    android:layout_marginTop="@dimen/medium_margin"
-                    android:layout_marginBottom="@dimen/medium_margin"
+                    android:layout_marginTop="@dimen/small_mix_margin"
+                    android:layout_marginBottom="@dimen/small_mix_margin"
                     android:textAllCaps="false"
                     android:layout_below="@+id/quick"
                     android:focusable="false"
@@ -65,8 +66,8 @@
                         android:paddingRight="@dimen/mid_margin"
                         android:paddingLeft="@dimen/mid_margin"
                         android:text="@string/lbl_country"
-                        android:layout_marginBottom="@dimen/small_margin"
-                        android:layout_marginTop="@dimen/small_margin"
+                        android:layout_marginBottom="@dimen/tiny_margin"
+                        android:layout_marginTop="@dimen/tiny_margin"
                         android:layout_marginRight="@dimen/small_margin"
                         android:layout_marginLeft="@dimen/small_margin"
                         android:textAllCaps="false"
@@ -74,7 +75,7 @@
                         android:textColor="#fff"
                         android:font='@{"Muli-Regular"}'
                         android:background="@drawable/orange_btn_with_focused"
-                        android:textSize="@dimen/large_font"
+                        android:textSize="@dimen/medium_font"
                         android:gravity="left|center_vertical"/>
 
 
@@ -85,15 +86,15 @@
                         android:paddingRight="@dimen/mid_margin"
                         android:paddingLeft="@dimen/mid_margin"
                         android:text="@string/lbl_channel"
-                        android:layout_marginBottom="@dimen/small_margin"
-                        android:layout_marginTop="@dimen/small_margin"
+                        android:layout_marginBottom="@dimen/tiny_margin"
+                        android:layout_marginTop="@dimen/tiny_margin"
                         android:layout_marginRight="@dimen/small_margin"
                         android:layout_marginLeft="@dimen/small_margin"
                         android:textAllCaps="false"
                         android:focusable="true"
                         android:textColor="#fff"
                         android:font='@{"Muli-Regular"}'
-                        android:textSize="@dimen/large_font"
+                        android:textSize="@dimen/medium_font"
                         android:gravity="left|center_vertical"
                         android:background="@drawable/orange_btn_with_focused"
                         />
@@ -121,10 +122,10 @@
                         android:paddingLeft="@dimen/mid_margin"
                         android:drawableRight="@drawable/ic_drop_down_tv"
                         android:text="@string/automatic"
-                        android:layout_marginBottom="@dimen/m_large_margin"
-                        android:layout_marginTop="@dimen/m_large_margin"
-                        android:layout_marginRight="@dimen/m_large_margin"
-                        android:layout_marginLeft="@dimen/m_large_margin"
+                        android:layout_marginBottom="@dimen/mid_margin"
+                        android:layout_marginTop="@dimen/mid_margin"
+                        android:layout_marginRight="@dimen/mid_margin"
+                        android:layout_marginLeft="@dimen/mid_margin"
                         android:textAllCaps="false"
                         android:textColor="#565656"
                         android:font='@{"Muli-Regular"}'
@@ -142,7 +143,7 @@
                     android:gravity="center"
                     android:layout_centerHorizontal="true"
                     android:background="@null"
-                    android:layout_marginTop="@dimen/m_large_margin"
+                    android:layout_marginTop="@dimen/mid_margin"
                     android:layout_below="@+id/llCountrySelection">
 
                 <RelativeLayout
@@ -208,31 +209,15 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/connectContainer"
                     android:layout_centerHorizontal="true"
-                    android:layout_marginBottom="@dimen/medium_margin"
-                    android:layout_marginTop="@dimen/medium_margin"
+                    android:layout_marginBottom="@dimen/small_margin"
+                    android:layout_marginTop="@dimen/small_margin"
                     android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:font='@{"Muli-Bold"}'
-                        android:text="@string/your_location_colon"
-                        android:textAllCaps="false"
-                        android:focusable="false"
-                        android:gravity="center_vertical"
-                        android:drawableRight="@drawable/ic_location_tv"
-                        android:drawablePadding="12dp"
-                        android:layout_centerHorizontal="true"
-                        android:textColor="#96c6f5"
-                        android:textSize="@dimen/xm_medium_font" />
-
 
                     <TextView
                         android:id="@+id/tvLocation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:font='@{"Muli-Light"}'
-                        android:text="@string/anonymous"
                         android:textAllCaps="false"
                         android:layout_below="@+id/quick"
                         android:focusable="false"

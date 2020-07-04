@@ -15,16 +15,15 @@ import android.util.Log;
 import androidx.multidex.MultiDex;
 import androidx.multidex.MultiDexApplication;
 
-import com.atom.core.models.AtomConfiguration;
-import com.atom.sdk.android.AtomManager;
-import com.atom.sdk.android.exceptions.AtomValidationException;
 import com.crashlytics.android.Crashlytics;
 import com.google.android.gms.analytics.GoogleAnalytics;
 import com.google.android.gms.analytics.Tracker;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.mixpanel.MixPanelHelper;
+import com.ivacy.common.mixpanel.MixpanelValidator;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
 import com.ivacy.data.source.ApiUrlRequest;
@@ -42,7 +41,6 @@ public class AppController extends MultiDexApplication {
     private static final String TAG = "AppController";
     public static AppController instance;
     private AppComponent component;
-    public AtomManager atomManager;
     private MixpanelAPI mixpanelAPI;
 
 
@@ -77,8 +75,6 @@ public class AppController extends MultiDexApplication {
         instance = this;
 
         try {
-
-
             getDefaultTracker();
 
             ApiUrls mApiUrls = ApiUrls.getInstance(getApplicationContext());
@@ -91,23 +87,6 @@ public class AppController extends MultiDexApplication {
             mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey());
             MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
 
-            // configure the Atom SDK
-            AtomConfiguration.Builder atomConfigurationBuilder = new AtomConfiguration.Builder(StringsValues.getVPNSDKSecret());
-            AtomConfiguration atomConfiguration=null;
-
-            atomConfigurationBuilder.setVpnInterfaceName(getApplicationName(this));
-            atomConfiguration = atomConfigurationBuilder.build();
-
-            try {
-                AtomManager.initialize(this, atomConfiguration, new AtomManager.InitializeCallback() {
-                    @Override
-                    public void onInitialized(AtomManager mAtomManager) {
-                        atomManager = mAtomManager;
-                    }
-                });
-            } catch (AtomValidationException e) {
-                e.printStackTrace();
-            }
 
             FirebaseApp.initializeApp(this);
 
@@ -141,6 +120,7 @@ public class AppController extends MultiDexApplication {
                     if(response!=null) {
                         try {
                             ApiUrls apiUrls = Utilities.getObjectFromGSON(response, ApiUrls.class);
+
                             ApiUrls.setInstance(getApplicationContext(), apiUrls);
 
                             component = DaggerAppComponent.builder()
@@ -189,7 +169,7 @@ public class AppController extends MultiDexApplication {
 
 
         }catch (Exception  e){
-            e.printStackTrace();
+            //e.printStackTrace();
         }
 
     }
@@ -208,15 +188,13 @@ public class AppController extends MultiDexApplication {
         MultiDex.install(this);
     }
 
-    public AtomManager getAtomManager() {
-        return atomManager;
-    }
-
     public String getMixpanelKey() {
-        if (BuildConfig.DEBUG)
-            return StringsValues.getMixpanelKeyStaging();
-        else
-            return StringsValues.getMixpanelKeyProduction();
+
+        return StringsValues.getMixpanelKeyProduction();
+//        if (BuildConfig.DEBUG)
+//            return StringsValues.getMixpanelKeyStaging();
+//        else
+//            return StringsValues.getMixpanelKeyProduction();
     }
 
     public MixpanelAPI getMixpanelAPI() {

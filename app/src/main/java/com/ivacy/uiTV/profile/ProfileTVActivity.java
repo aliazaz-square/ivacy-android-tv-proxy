@@ -80,8 +80,7 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
         binding.btLogOut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!Utilities.isVPNConnecting(ProfileTVActivity.this)
-                        && !Utilities.isVPNConnected(ProfileTVActivity.this)) {
+                if(!Utilities.isVPNConnected(ProfileTVActivity.this)) {
                     mPresenter.logOutUserOnClick();
                 }else{
                     Utilities.toast(ProfileTVActivity.this, getString(R.string.disconnect_vpn_first));

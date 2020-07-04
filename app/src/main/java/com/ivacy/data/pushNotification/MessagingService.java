@@ -12,7 +12,6 @@ import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
-import com.atom.sdk.android.AtomManager;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.ivacy.AppController;
@@ -29,6 +28,8 @@ import com.ivacy.ui.Constants;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 import com.ivacy.uiTV.splash.SplashTVActivity;
 import com.ivacy.data.models.Header;
+import com.purevpn.proxy.ProxyManager;
+
 import javax.inject.Inject;
 
 
@@ -49,10 +50,10 @@ public class MessagingService extends FirebaseMessagingService {
 
     @Override
     public void onNewToken(String token) {
-        Log.e("NEW_TOKEN", token);
+        //Log.e("NEW_TOKEN", token);
         if(!TextUtils.isEmpty(token)) {
             Utilities.saveData(this, Constants.DEVICE_TOKEN, token);
-            Log.e(TAG, "FirebaseInstanceId: " + token);
+            //Log.e(TAG, "FirebaseInstanceId: " + token);
 
             MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
 
@@ -86,11 +87,11 @@ public class MessagingService extends FirebaseMessagingService {
 
         // TODO(developer): Handle FCM messages here.
         // Not getting messages here? See why this may be: https://goo.gl/39bRNJ
-        Log.d(TAG, "From: " + remoteMessage.getFrom());
+        //Log.d(TAG, "From: " + remoteMessage.getFrom());
 
         // Check if message contains a data payload.
 
-        Log.e(TAG, "Message data payload: " + remoteMessage.getData());
+        //Log.e(TAG, "Message data payload: " + remoteMessage.getData());
 
         if(remoteMessage.getData()!=null){
             if(remoteMessage.getData().containsKey("mp_message")){
@@ -162,7 +163,7 @@ public class MessagingService extends FirebaseMessagingService {
 
         if (newerVersion.compareTo(currentVersion) == 1) {
 
-            if(AppController.get(this).getAtomManager().getCurrentVpnStatus(getApplicationContext())!=null && AppController.get(this).getAtomManager().getCurrentVpnStatus(getApplicationContext()).equalsIgnoreCase(AtomManager.VPNStatus.CONNECTED)) {
+            if(ProxyManager.Companion.isConnected()) {
 
                 //if(Integer.parseInt(remoteMessage.getData().get("forceUpdate"))==1) {
                 Utilities.saveData(getApplicationContext(), Constants.UPDATED_VERSION, remoteMessage.getData().get("version"));
@@ -201,7 +202,7 @@ public class MessagingService extends FirebaseMessagingService {
 
     private void logOutUser(){
 
-        if(!Utilities.isVPNConnecting(this)){
+        if(!Utilities.isVPNConnected(this)){
 
             Utilities.saveBoolean(this
                     , Constants.LOG_OUT_USER_FROM_APP
@@ -230,7 +231,6 @@ public class MessagingService extends FirebaseMessagingService {
                 ConnectionProfile.getConnectingProfile().setsVPNPassword("");
                 ConnectionProfile.getConnectingProfile().setsSKU("");
                 ConnectionProfile.getConnectingProfile().setsGUID("");
-                ConnectionProfile.getConnectingProfile().setSelectedServerType("Smart Connect");
 
             } catch (Exception e) {
                 com.ivacy.common.logger.Log.e("exception", e.toString());
@@ -249,13 +249,16 @@ public class MessagingService extends FirebaseMessagingService {
 
     private void updateProfile(final String clientId){
 
-        AppController.getInstance().getAtomManager().disconnect(getApplicationContext());
+        //AppController.getInstance().getAtomManager().disconnect(getApplicationContext());
+        ProxyManager.Companion.disconnect(getApplicationContext());
+
 
         ivacyRepository.getProfile(clientId, null, new GeneralCallback<UserModel>() {
             @Override
             public void onSuccess(UserModel userResponseObject) {
 
-                AppController.getInstance().getAtomManager().disconnect(getApplicationContext());
+                ProxyManager.Companion.disconnect(getApplicationContext());
+                //AppController.getInstance().getAtomManager().disconnect(getApplicationContext());
 
                 Utilities.saveData(getApplicationContext()
                         , Constants.PROFILE_RESPONSE

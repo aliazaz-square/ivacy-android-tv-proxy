@@ -1,0 +1,99 @@
+{
+  "header": {
+    "code": 0,
+    "message": "Content found!"
+  },
+  "body": {
+    "helpContent": [
+      {
+        "id": 54,
+        "translation_id": 153,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "2018-03-15 17:46:43",
+        "updated_at": "2018-03-15 05:46:43",
+        "sort_order": 1,
+        "title": "Do I need a Premium account for Ivacy's Android TV app?",
+        "description": "<!DOCTYPE html><html> <head> <title>Page Title</title> <meta name='viewport' content='width=device-width'/> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>Q. Do I need a Premium account for Ivacy's Android TV app? </h2> <p style='font-size:18px;color:rgb(87,87,87);padding:0 15px;'> Yes, you will need a premium account to enjoy true internet freedom while being safe and secure online using Ivacy's Android TV app. </p></body></html>"
+      },
+      {
+        "id": 55,
+        "translation_id": 161,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "",
+        "updated_at": "2018-03-15 06:01:41",
+        "sort_order": 2,
+        "title": "Where can I get more details about my account within the app?",
+        "description": "<!DOCTYPE html><html> <head> <title>Page Title</title> <meta name='viewport' content='width=device-width'/> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>Q. Where can I get more details about my account within the app? </h2> <p style='font-size:18px;color:rgb(87,87,87);padding:0 15px;'> You can access all available details about your Ivacy account i.e. User ID, Plan, Expiration Date and Account status, from the My Account tab by selecting Menu from the top left side of the screen. </p></body></html>"
+      },
+      {
+        "id": 56,
+        "translation_id": 157,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "",
+        "updated_at": "2018-03-15 06:01:54",
+        "sort_order": 3,
+        "title": "How do I reset my password?",
+        "description": "<!DOCTYPE html><html> <head> <title>Page Title</title> <meta name='viewport' content='width=device-width'/> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>Q. How do I reset my password? </h2> <ul style='font-size:18px;color:rgb(87,87,87);'> <li>To reset your password you will need to select Menu from the top left side of the screen</li><li style='padding-top: 15px;'>Access <b>My Account.</b></li><li style='padding-top: 15px;'>In <b>My Account,</b> select <b>Log Out.</b></li><li style='padding-top: 15px;'>Once you have logged out, select <b> Forgot Password.</b></li></ul> </body></html>"
+      },
+      {
+        "id": 57,
+        "translation_id": 159,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "",
+        "updated_at": "2018-03-15 06:02:07",
+        "sort_order": 4,
+        "title": "What is Quick Connect?",
+        "description": "<!DOCTYPE html><html> <head> <title>Page Title?</title> <meta name='viewport' content='width=device-width'/> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>Q. What is Quick Connect?</h2> <ul style='font-size:18px;color:rgb(87,87,87);'> <li>Quick Connect is available by selecting Menu from the top left side of the screen. </li><li style='padding-top: 15px;'>A new screen will appear allowing you to access the best server quickly. </li></ul> </body></html>"
+      },
+      {
+        "id": 58,
+        "translation_id": 155,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "",
+        "updated_at": "2018-03-15 06:02:19",
+        "sort_order": 5,
+        "title": "Where can I get more details about my account within the app?",
+        "description": "<!DOCTYPE html><html> <head> <title>Page Title</title> <meta name='viewport' content='width=device-width'/> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>Q. Where can I get more details about my account within the app? </h2> <p style='font-size:18px;color:rgb(87,87,87);padding:0 15px;'> You can access all available details about your Ivacy account i.e. User ID, Plan, Expiration Date and Account status, from the My Account tab by selecting Menu from the top left side of the screen. </p></body></html>"
+      },
+      {
+        "id": 59,
+        "translation_id": 163,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "",
+        "updated_at": "2018-03-15 06:02:32",
+        "sort_order": 6,
+        "title": "How can I connect to access geo blocked streaming services?",
+"description": "<!DOCTYPE html><html> <head> <title>Page Title</title> <meta name='viewport' content='width=device-width'/> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>Q. How can I connect to access geo blocked streaming services?</h2> <ul style='font-size:18px;color:rgb(87,87,87);'> <li>Tap on the <b>Channels</b> tab on the home screen. </li><li style='padding-top: 15px;'>The next screen will display all available channels. </li><li style='padding-top: 15px;'>Tap on the channel of your choosing. </li></ul> </body></html>"
+      },
+      {
+        "id": 61,
+        "translation_id": 167,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "",
+        "updated_at": "2018-03-15 06:03:10",
+        "sort_order": 8,
+        "title": "How do I update the app?",
+        "description": "<!DOCTYPE html><html> <head> <title>Q. How do I update the app? </title> <meta name='viewport' content='width=device-width'/> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>Q. How do I update the app? </h2> <ul style='font-size:18px;color:rgb(87,87,87);'> <li>As soon as a new update is available, you will be notified by the Google Play Store. </li><li style='padding-top: 15px;'>If you do decide to update the Android TV App, do so from the Play Store.</li></ul> </body></html>"
+      },
+      {
+        "id": 71,
+        "translation_id": 190,
+        "is_deleted": 0,
+        "is_updated": 0,
+        "created_at": "",
+        "updated_at": "2018-03-16 03:29:07",
+        "sort_order": 9,
+        "title": "How to access TV app with QR Code?",
+        "description": "<!DOCTYPE html> <html><head> <meta http-equiv='content-type' content='text/html; charset=windows-1252'> <title>How to access TV app with QR Code?</title> <meta name='viewport' content='width=device-width'> <style>@import url('https://fonts.googleapis.com/css?family=Muli'); body{font-family: 'Muli', Arial, Helvetica, sans-serif}</style> </head> <body> <h2 style='font-size:24px;color:rgb(87,87,87);padding:0 15px'>How to access TV app with QR Code? </h2> <ul style='font-size:18px;color:rgb(87,87,87);'> <li>Open Ivacy mobile app.</li><li style='padding-top: 15px;'>Open Menu from the top left button.</li><li style='padding-top: 15px;'>Select TV Login from the left menu.</li><li style='padding-top: 15px;'>Scan the QR code on your TV with the mobile app. </li><li style='padding-top: 15px;'>Login and enjoy Ivacy.</li></ul> </body></html>"
+      }
+    ],
+    "sTimeStamp": "1593796668"
+  }
+}

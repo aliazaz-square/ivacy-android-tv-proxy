@@ -14,24 +14,6 @@ import java.io.Serializable;
 
 public class ConnectionProfile implements Serializable {
     private static ConnectionProfile connectionProfile;
-    private String purposeName ="";
-
-    private String channelId="";
-    private String channelName="";
-
-    private String dialingCode="";
-
-    private String countryId="";
-    private String countryName ="";
-    private int countryIcon;
-
-    private String iso2="";
-
-    private String launchPackageName="";
-
-    private int customPort;
-
-    private int connectionAttempt;
 
     // User Details
     private String email ="";
@@ -59,8 +41,6 @@ public class ConnectionProfile implements Serializable {
     private String sGUID;
 
     private String sSKU;
-
-    private String selectedServerType;
 
     private int iSubscriptionId;
 
@@ -92,52 +72,6 @@ public class ConnectionProfile implements Serializable {
     }
 
 
-    public String getPurposeName() {
-        return purposeName;
-    }
-
-    public void setPurposeName(String purposeName) {
-        this.purposeName = purposeName;
-        saveConnectionProfile();
-    }
-
-    public String getCountryId() {
-        return countryId;
-    }
-
-    public void setCountryId(String countryId) {
-        this.countryId = countryId;
-        saveConnectionProfile();
-    }
-
-    public String getCountryName() {
-        return countryName;
-    }
-
-    public void setCountryName(String countryName) {
-        this.countryName = countryName;
-        saveConnectionProfile();
-    }
-
-    public int getCountryIcon() {
-        return countryIcon;
-    }
-
-    public void setCountryIcon(int countryIcon) {
-        this.countryIcon = countryIcon;
-        saveConnectionProfile();
-    }
-
-
-    public String getChannelId() {
-        return channelId;
-    }
-
-    public void setChannelId(String channelId) {
-        this.channelId = channelId;
-        saveConnectionProfile();
-    }
-
     public String getEmail() {
         return email;
     }
@@ -153,33 +87,6 @@ public class ConnectionProfile implements Serializable {
 
     public void setClientId(String clientId) {
         this.clientId = clientId;
-        saveConnectionProfile();
-    }
-
-    public String getLaunchPackageName() {
-        return launchPackageName;
-    }
-
-    public void setLaunchPackageName(String launchPackageName) {
-        this.launchPackageName = launchPackageName;
-        saveConnectionProfile();
-    }
-
-    public String getIso2() {
-        return iso2;
-    }
-
-    public void setIso2(String iso2) {
-        this.iso2 = iso2;
-        saveConnectionProfile();
-    }
-
-    public int getCustomPort() {
-        return customPort;
-    }
-
-    public void setCustomPort(int customPort) {
-        this.customPort = customPort;
         saveConnectionProfile();
     }
 
@@ -286,36 +193,6 @@ public class ConnectionProfile implements Serializable {
         saveConnectionProfile();
     }
 
-    public String getSelectedServerType() {
-        if(TextUtils.isEmpty(selectedServerType)){
-            return Constants.COUNTRY_TYPE;
-        }
-        return selectedServerType;
-    }
-
-    public void setSelectedServerType(String selectedServerType) {
-        this.selectedServerType = selectedServerType;
-        saveConnectionProfile();
-    }
-
-    public String getChannelName() {
-        return channelName;
-    }
-
-    public void setChannelName(String channelName) {
-        this.channelName = channelName;
-        saveConnectionProfile();
-
-    }
-
-    public int getConnectionAttempt() {
-        return connectionAttempt;
-    }
-
-    public void setConnectionAttempt(int connectionAttempt) {
-        this.connectionAttempt = connectionAttempt;
-        saveConnectionProfile();
-    }
 
     public int getSubscriptionId() {
         return iSubscriptionId;
@@ -325,14 +202,5 @@ public class ConnectionProfile implements Serializable {
         this.iSubscriptionId = iSubscriptionId;
         saveConnectionProfile();
 
-    }
-
-    public String getDialingCode() {
-        return dialingCode;
-    }
-
-    public void setDialingCode(String dialingCode) {
-        this.dialingCode = dialingCode;
-        saveConnectionProfile();
     }
 }

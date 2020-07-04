@@ -1,0 +1,7 @@
+Executable : /home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja
+arguments : 
+-C
+/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleAndroidtvRelease/arm64-v8a
+StringsValues
+jvmArgs : 
+

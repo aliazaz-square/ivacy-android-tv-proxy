@@ -4,6 +4,7 @@ import androidx.annotation.Keep;
 
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
+import com.datalayermodule.models.EventsBean;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
@@ -39,6 +40,11 @@ public interface IvacyApi {
     @Keep
     @GET
     Call<CountriesBean> getAllCountries(@Url String url, @QueryMap Map<String, String> params);
+
+    @Keep
+    @FormUrlEncoded
+    @POST
+    Call<EventsBean> getAllEvents(@Url String url, @FieldMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST

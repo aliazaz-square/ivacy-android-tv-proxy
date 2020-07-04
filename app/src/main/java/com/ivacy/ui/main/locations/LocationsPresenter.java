@@ -5,16 +5,13 @@ import android.content.Intent;
 import android.os.Handler;
 import android.text.TextUtils;
 
-import com.datalayermodule.models.Channel;
 import com.datalayermodule.models.Country;
-import com.ivacy.AppController;
+import com.ivacy.ConnectionDetails;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
 import com.ivacy.databinding.TvActivityLocationBinding;
-import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.main.locations.countriesListBinder.CountriesBinder;
-import com.ivacy.ui.main.locations.countriesListBinder.CountriesListModel;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
 
@@ -42,26 +39,17 @@ public class LocationsPresenter implements LocationsContract.Presenter {
 
     }
 
-    /////////////////////// TV METHODS //////////////////////////////
-
     @Override
     public void listViewTVInit() {
         tvBinding.lvCountries.setEmptyView(tvBinding.empty);
         CountriesBinder list = new CountriesBinder(activity, true);
         tvBinding.setContext(activity);
         tvBinding.setCountriesList(list);
-
-//        new Handler().postDelayed(new Runnable(){
-//            @Override
-//            public void run() {
-//                mView.initSelectedViewForCountry();
-//            }
-//        }, 1000);
     }
 
     @Override
     public void gridViewTVItemClick(final int position) {
-        if(!Utilities.isVPNConnecting(activity)) {
+        if(!Utilities.isVPNConnected(activity)) {
             final Handler handler = new Handler();
             handler.postDelayed(new Runnable() {
                 @Override
@@ -83,36 +71,27 @@ public class LocationsPresenter implements LocationsContract.Presenter {
 
                 }
             }, 100);
-        }else{
-
-            AppController.getInstance().getAtomManager().disconnect(activity);
-            final Handler handler = new Handler();
-            handler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-
-                    Country country = (Country) tvBinding.lvCountries.getItemAtPosition(position);
-                    setConnectionProfile(country);
-
-                    MainTVActivity.updateCountryInTvView(true);
-
-                    activity.finish();
-                    activity.overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit);
-
-                }
-            }, 600);
         }
     }
 
 
     private void setConnectionProfile(Country country) {
         if (!TextUtils.isEmpty(country.getName())) {
-            ConnectionProfile.getConnectingProfile().setLaunchPackageName("");
-            ConnectionProfile.getConnectingProfile().setDialingCode(country.getCode());
-            ConnectionProfile.getConnectingProfile().setCountryId(country.getCode());
-            ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_LOCATION_TYPE);
-            ConnectionProfile.getConnectingProfile().setCountryName(country.getName());
-            ConnectionProfile.getConnectingProfile().setSelectedServerType(Constants.COUNTRY_TYPE);
+            ConnectionDetails.getConnectionDetails().setLaunchPackageName("");
+            ConnectionDetails.getConnectionDetails().setDialingCode(country.getCode());
+//            ConnectionDetails.getConnectionDetails().setCountryId(country.getCode());
+            ConnectionDetails.getConnectionDetails().setCountryName(country.getName());
+            ConnectionDetails.getConnectionDetails().setSelectedServerType(Constants.COUNTRY_TYPE);
+            ConnectionDetails.getConnectionDetails().setConnectionAttempts(1);
+            ConnectionDetails.getConnectionDetails().setServerAddress(country.getFailoverHost());
+            if(!TextUtils.isEmpty(country.getFailoverPort())) {
+                ConnectionDetails.getConnectionDetails().setServerPort(country.getFailoverPort());
+                ConnectionDetails.getConnectionDetails().setDialedPort(Integer.parseInt(country.getFailoverPort()));
+            }
+
+            ConnectionDetails.getConnectionDetails().setChannelName("");
+//            ConnectionDetails.getConnectionDetails().setChannelId("");
         }
+
     }
 }

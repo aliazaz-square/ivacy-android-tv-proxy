@@ -19,7 +19,9 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.gms.analytics.HitBuilders;
 import com.google.android.gms.analytics.Tracker;
 import com.ivacy.AppController;
+import com.ivacy.ConnectionDetails;
 import com.ivacy.R;
+import com.ivacy.common.StopWatch;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.common.mixpanel.MixpanelValidator;
@@ -54,19 +56,18 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
     private Tracker mTracker;
 
-    @Override
-    public void onAutoConnect() {
-        mTvPresenter.onConnectClick();
-    }
 
     @Override
     public void initPurposeStreamingForTv() {
-        if(TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getPurposeName())) {
-            ConnectionProfile.getConnectingProfile().setSelectedServerType(Constants.COUNTRY_TYPE);
-            ConnectionProfile.getConnectingProfile().setPurposeName(Constants.PURPOSE_LOCATION_TYPE);
-            ConnectionProfile.getConnectingProfile().setChannelName("United States");
-            ConnectionProfile.getConnectingProfile().setDialingCode("US");
-            ConnectionProfile.getConnectingProfile().setChannelId("US");
+        if(TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getSelectedServerType())) {
+            ConnectionDetails.getConnectionDetails().setSelectedServerType(Constants.COUNTRY_TYPE);
+            ConnectionDetails.getConnectionDetails().setCountryName("United States");
+            ConnectionDetails.getConnectionDetails().setDialingCode("US");
+            if(TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getServerAddress())) {
+                ConnectionDetails.getConnectionDetails().setServerAddress("prox-usla.pointtoserver.com");
+                ConnectionDetails.getConnectionDetails().setServerPort("10799");
+                ConnectionDetails.getConnectionDetails().setDialedPort(10799);
+            }
         }
     }
 
@@ -114,17 +115,16 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
         mPresenter.loadHelpContent(this);
 
+        initPurposeStreamingForTv();
+
         mTvPresenter = new MainTVPresenter(this, this, ivacyRepository, binding);
 
         if(Utilities.isVPNConnected(this)) {
             mTvPresenter.setupConnectedButtonState();
-        }else if(Utilities.isVPNConnecting(this)) {
-            mTvPresenter.disconnectVPN();
         }else{
             mTvPresenter.setupConnectButton();
         }
 
-        initPurposeStreamingForTv();
 
         updateCountryInTvView(false);
 
@@ -154,6 +154,13 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
             Utilities.saveBoolean(getApplicationContext(), Constants.NO_THANKS_CHK, false);
             Utilities.saveData(getApplicationContext(), Constants.APP_EXIT_TIME, Utilities.getCurrentAppTime());
             Utilities.saveData(getApplicationContext(), Constants.PREVIOUS_LAUNCH_TIME, Utilities.getSaveData(this, Constants.LAUNCH_TIME));
+
+            try {
+                StopWatch.getStopWatch().stop();
+                StopWatch.getStopWatch().removeListener();
+            }catch (Exception e){
+
+            }
         }
     }
 
@@ -319,9 +326,8 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
         binding.iAppBar.contentMain.llCountrySelection.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!Utilities.isVPNConnecting(MainTVActivity.this)
-                        && !Utilities.isVPNConnected(MainTVActivity.this)) {
-                    if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
+                if(!Utilities.isVPNConnected(MainTVActivity.this)) {
+                    if(ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
                         mPresenter.gotoChannelsTVActivity(MainTVActivity.this);
                     }else{
                         mPresenter.gotoCountryTVActivity(MainTVActivity.this);
@@ -359,8 +365,7 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
         binding.iAppBar.contentMain.btPurposeCountrySelection.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!Utilities.isVPNConnecting(MainTVActivity.this)
-                        && !Utilities.isVPNConnected(MainTVActivity.this)) {
+                if(!Utilities.isVPNConnected(MainTVActivity.this)) {
                     mPresenter.gotoCountryTVActivity(MainTVActivity.this);
                 }else{
                     Utilities.showSnackBarSingleline(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
@@ -372,8 +377,7 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
         binding.iAppBar.contentMain.btPurposeChannelSelection.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!Utilities.isVPNConnecting(MainTVActivity.this)
-                        && !Utilities.isVPNConnected(MainTVActivity.this)) {
+                if(!Utilities.isVPNConnected(MainTVActivity.this)) {
                     mPresenter.gotoChannelsTVActivity(MainTVActivity.this);
                 }else{
                     Utilities.showSnackBarSingleline(MainTVActivity.this, getString(R.string.disconnect_vpn_first));
@@ -388,17 +392,15 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
                 mTvPresenter.onConnectClick();
             }
         });
-
-        //mTvPresenter.getServer();
-
     }
 
     public static void updateCountryInTvView(boolean makeConnection) {
-        if(ConnectionProfile.getConnectingProfile().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
-            binding.iAppBar.contentMain.btCountrySelection.setText(ConnectionProfile.getConnectingProfile().getChannelName());
+        if(ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)){
+            binding.iAppBar.contentMain.btCountrySelection.setText(ConnectionDetails.getConnectionDetails().getChannelName());
         }else{
-            binding.iAppBar.contentMain.btCountrySelection.setText(ConnectionProfile.getConnectingProfile().getCountryName());
+            binding.iAppBar.contentMain.btCountrySelection.setText(ConnectionDetails.getConnectionDetails().getCountryName());
         }
+
         if(makeConnection){
             mTvPresenter.onConnectClick();
         }
@@ -418,6 +420,9 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
             super.onBackPressed();
             if(!Utilities.isVPNConnected(this)) {
                 mTvPresenter.disconnectVPN();
+
+                StopWatch.getStopWatch().stop();
+                StopWatch.getStopWatch().removeListener();
             }
         }
     }

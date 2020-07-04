@@ -99,23 +99,11 @@ public final class Constants {
 
     public static final String IVACY_VPN_USERNAME = "pure_vpn_username";
     public static final String IVACY_VPN_PASSWORD = "pure_vpn_password";
-    public static final String KEY_USER_PROTOCOL = "user_protocol";
-    public static final String KEY_SPLIT_TUNNELING = "key_split_tunneling";
-    public static final String KEY_IKS = "key_iks";
-    public static final String KEY_MULTI_PORT = "key_multi_port";
     public static final String KEY_CUSTOM_PORT = "key_manual_port_number";
-    public static final String KEY_AUTOMATIC_PORT = "key_random_port";
-    public static final String KEY_APPLICATION_PACKAGES = "packageSet";
     public static final String KEY_FIRST_LAUNCH = "first_launch" ;
-    public static final String KEY_SMART_CONNECT_SERVERS = "SmartConnectServers" ;
+    public static final String KEY_FIRST_PROXY_LAUNCH = "first_proxy_launch" ;
+
     public static final String LOCAL_LOCATION = "LocalLocation" ;
-    public static final String CONNECTED_LOCATION = "ConnectedLocation" ;
-
-    public static final String IVACY_DATA_UPDATED = "IvacyDataUpdatedAndroid" ;
-    public static final String IVACY_ASSET_UPDATED = "IvacyAssetUpdatedAndroid" ;
-    public static final String IVACY_FORCE_UPDATED = "IvacyForceUpdateAndroid" ;
-
-    public static final String IVACY_TV_DATA_UPDATED = "IvacyTvDataUpdatedAndroid";
 
     public final static String NO_THANKS_CHK = "no_thanks_chk";
 
@@ -124,5 +112,8 @@ public final class Constants {
 
     public final static String PURPOSE_STREAMING_TYPE = "Streaming";
     public final static String PURPOSE_LOCATION_TYPE = "Location";
+
+    public static final String LAST_CONNECTED_TIME = "lastConnectedTime";
+    public static final String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS";
 
 }

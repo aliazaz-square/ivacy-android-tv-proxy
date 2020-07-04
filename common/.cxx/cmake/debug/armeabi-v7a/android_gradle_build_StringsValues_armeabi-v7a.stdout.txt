@@ -1,0 +1,2 @@
+ninja: Entering directory `/home/muneeb/Munib/IvacyAndroidTV/common/.cxx/cmake/debug/armeabi-v7a'
+ninja: no work to do.

@@ -19,6 +19,7 @@ import com.ivacy.common.fragments.DialogClickListener;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.databinding.ActivityLoginBinding;
 import com.ivacy.databinding.TvActivityLoginBinding;
+import com.ivacy.modules.IvacyNetworkModule;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.authentication.login.LoginContract;
 import com.ivacy.ui.authentication.login.LoginPresenter;
@@ -54,6 +55,14 @@ public class LoginTVActivity extends BaseActionBarActivity implements LoginContr
             binding.llBg.setBackgroundResource(R.drawable.map_bg_4k);
         }
 
+        if(IvacyNetworkModule.okHttpClient!=null){
+            try {
+                IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
+            }catch (Exception e){
+
+            }
+        }
+
         AppController.get(this).getComponent().injectLoginTVActivity(this);
 
         AppController application = (AppController) getApplication();
@@ -76,6 +85,8 @@ public class LoginTVActivity extends BaseActionBarActivity implements LoginContr
         mTracker.setScreenName(getClass().getName());
         //sending the screen to analytics using ScreenViewBuilder() method
         mTracker.send(new HitBuilders.ScreenViewBuilder().build());
+
+
     }
 
     @Override

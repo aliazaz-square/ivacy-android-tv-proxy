@@ -208,7 +208,7 @@
 For this reason, please allow a VPN connection in the next dialog.
 Your internet traffic is not being sent to a remote VPN server.</string>
 
-    <string name="disconnect_vpn_first">Please disconnect VPN first</string>
+    <string name="disconnect_vpn_first">Please disconnect first</string>
     <string name="automatic">Automatic</string>
     <string name="lbl_country">Country</string>
     <string name="lbl_channel">Channel</string>
@@ -245,8 +245,8 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="user_id">User ID</string>
     <string name="plan">Plan</string>
     <string name="expires">Expires</string>
-    <string name="about_us_heading">All About Ivacy VPN and What We Stand For</string>
-    <string name="tv_about_desc">Ivacy is all about ingenuity, which is rooted throughout our product life cycle. We believe and support true internet freedom; while ensuring our existing and new users remain safe, secure and anonymous online, at all times.</string>
+    <string name="about_us_heading">All About Ivacy</string>
+    <string name="tv_about_desc">At Ivacy, ingenuity is engrained throughout our product development cycle. We believe in complete online freedom, with impenetrable security of our users.</string>
 
     <string name="account">Account</string>
     <string name="select_country">Select Country</string>
@@ -256,11 +256,12 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="anonymous">Anonymous</string>
     <string name="plan_upgrade_mesg">Kindly Upgrade Your VPN Plan</string>
     <string name="after_connected_message">Secure Streaming Now Enabled</string>
-    <string name="copyright_tv">Copyright:</string>
+    <string name="copyright_tv">© 2006 - 2020</string>
     <string name="ivacy_url_tv">www.ivacy.com</string>
     <string name="non_premium_user_message">You must be a Premium user to use Ivacy TV app. Become a premium user www.ivacy.com/order</string>
     <string name="regenerate_qr_code">Retry</string>
     <string name="qr_code_expired">QR Code Expired</string>
 
+    <string name="permission_denied">Permission Denied</string>
 
 </resources>

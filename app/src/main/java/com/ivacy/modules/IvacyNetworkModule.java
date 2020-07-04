@@ -4,9 +4,9 @@ import android.content.Context;
 import android.os.Build;
 import android.util.Log;
 
-import com.atom.sdk.android.common.ssl.IgnoreSSLTrustManager;
-import com.atom.sdk.android.common.ssl.Tls12SocketFactory;
 import com.ivacy.Singleton;
+import com.ivacy.common.ssl.IgnoreSSLTrustManager;
+import com.ivacy.common.ssl.Tls12SocketFactory;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -97,7 +97,7 @@ public class IvacyNetworkModule {
         return new HttpLoggingInterceptor.Logger() {
             @Override
             public void log(String message) {
-                Timber.d(message);
+                //Timber.d(message);
             }
         };
     }

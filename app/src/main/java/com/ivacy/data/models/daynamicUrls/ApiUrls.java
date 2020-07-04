@@ -7,7 +7,6 @@ import android.preference.PreferenceManager;
 import com.ivacy.common.Utilities;
 import com.ivacy.ui.Constants;
 
-
 public class ApiUrls {
 
     String base_url = "https://apiv3.ivacy.com/",
@@ -28,8 +27,6 @@ public class ApiUrls {
             home_getHelpContent = "getHelpContentForApp",
             feedback_requestChannel = "requestChannel",
             feedback_appFeedback = "captureSurvey",
-            home_smartConnect = "smartConnect",
-            get_failover = "getFailovers",
             capture_qrcode = "captureQRCode",
             verify_qrcode =  "verifyQRCode",
             insertEmailForVerification =   "insertEmailForVerification",
@@ -39,18 +36,11 @@ public class ApiUrls {
             home_getAllChannels =  "proxy/v1/channels",
             home_getAllCountries =  "proxy/v1/countries",
             home_getServer =  "proxy/v1/server",
-            home_getChannelServer =  "proxy/v1/netflix";
-
+            home_getChannelServer =  "proxy/v1/netflix",
+            home_getMixpanelEvents =  "mixpanel/events";
 
 
     private static ApiUrls instance;
-
-    public ApiUrls(ApiUrls apiUrls) {
-    }
-
-    public ApiUrls() {
-
-    }
 
     public static ApiUrls getInstance(Context context) {
         if (instance == null) {
@@ -130,10 +120,6 @@ public class ApiUrls {
         return feedback_appFeedback;
     }
 
-    public String getSmartConnect() {
-        return home_smartConnect;
-    }
-
     public String getCaptureQrCode() {
         return capture_qrcode;
     }
@@ -156,5 +142,9 @@ public class ApiUrls {
 
     public String getChannelServer() {
         return home_getChannelServer;
+    }
+
+    public String getHome_getMixpanelEvents() {
+        return home_getMixpanelEvents;
     }
 }

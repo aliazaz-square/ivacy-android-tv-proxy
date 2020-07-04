@@ -1,8 +1,6 @@
 package com.purevpn.proxy.tunnel.httpconnect;
 
 
-import android.util.Log;
-
 import com.purevpn.proxy.core.ProxyConfig;
 import com.purevpn.proxy.tunnel.Tunnel;
 
@@ -53,7 +51,6 @@ public class HttpConnectTunnel extends Tunnel {
     protected void afterReceived(ByteBuffer buffer) throws Exception {
         if (!m_TunnelEstablished) {
             String response = new String(buffer.array(), buffer.position(), 12);
-            Log.e("response",response);
             if (response.matches("^HTTP/1.[01] 200$")) {
                 buffer.limit(buffer.position());
             } else if (response.matches("^HTTP/1.[01] 407$")) {
