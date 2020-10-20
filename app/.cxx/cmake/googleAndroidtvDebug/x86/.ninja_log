@@ -1,3 +1,5 @@
 # ninja log v5
 0	142	1593811666	CMakeFiles/StringsValues.dir/StringsValues.c.o	dcab252fea1d092d
 142	359	1593811666	/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/googleAndroidtvDebug/obj/x86/libStringsValues.so	369aa97620a1b944
+0	107	1595082420	CMakeFiles/StringsValues.dir/StringsValues.c.o	dcab252fea1d092d
+108	255	1595082421	/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/googleAndroidtvDebug/obj/x86/libStringsValues.so	369aa97620a1b944

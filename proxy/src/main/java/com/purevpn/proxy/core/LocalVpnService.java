@@ -211,7 +211,7 @@ public class LocalVpnService extends VpnService implements Runnable {
             runVPN();
 
         } catch (InterruptedException e) {
-            Log.e(Constant.TAG, "Exception", e);
+            //Log.e(Constant.TAG, "Exception", e);
         } catch (Exception e) {
             e.printStackTrace();
             writeLog("Fatal error: %s", e.toString());

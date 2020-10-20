@@ -245,6 +245,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     ConnectionDetails.getConnectionDetails().setServerAddress(server.getProxyHost());
                     ConnectionDetails.getConnectionDetails().setServerPort(server.getProxyPort());
                     ConnectionDetails.getConnectionDetails().setDialedPort(Integer.parseInt(server.getProxyPort()));
+
 //
 //                    if (!TextUtils.isEmpty(server.getProxyPortHttps())) {
 //                        ConnectionDetails.getConnectionDetails().setServerPort(server.getProxyPortHttps());

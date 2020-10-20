@@ -13,6 +13,14 @@ import java.nio.ByteBuffer;
 import java.nio.channels.SelectionKey;
 import java.nio.channels.Selector;
 import java.nio.channels.SocketChannel;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLEngine;
 
 public abstract class Tunnel {
 
@@ -32,11 +40,32 @@ public abstract class Tunnel {
     }
 
     public Tunnel(InetSocketAddress serverAddress, Selector selector) throws IOException {
-        SocketChannel innerChannel = SocketChannel.open();
-        innerChannel.configureBlocking(false);
-        this.m_InnerChannel = innerChannel;
-        this.m_Selector = selector;
-        this.m_ServerEP = serverAddress;
+
+        SocketChannel socketChannel = SocketChannel.open(serverAddress);
+        socketChannel.configureBlocking(false);
+
+        SSLContext sslContext = null;
+        try {
+            sslContext = SSLContext.getInstance("TLSv1.2");
+            sslContext.init(null, null, null);
+            SSLEngine sslEngine = sslContext.createSSLEngine();
+            sslEngine.setUseClientMode(true);
+            ThreadPoolExecutor sslThreadPool = new ThreadPoolExecutor(250, 2000, 25, TimeUnit.SECONDS, new LinkedBlockingQueue<Runnable>()); // Thread pool for executing long-running SSL tasks
+            NioSslLogger logger = null ; // null disables logging
+
+            SSLSocketChannel innerChannel = new SSLSocketChannel(socketChannel, sslEngine, sslThreadPool, logger);
+            innerChannel.configureBlocking(false);
+            this.m_InnerChannel = innerChannel;
+            this.m_Selector = selector;
+            this.m_ServerEP = serverAddress;
+
+        } catch (NoSuchAlgorithmException | KeyManagementException e) {
+            e.printStackTrace();
+        }
+
+        Log.e("m_ServerEP",m_ServerEP.getHostName());
+        Log.e("m_ServerEP",m_ServerEP.getAddress().getHostName());
+
         SessionCount++;
     }
 
@@ -58,11 +87,8 @@ public abstract class Tunnel {
         if (LocalVpnService.Instance.protect(m_InnerChannel.socket())) {
             m_DestAddress = destAddress;
             m_InnerChannel.register(m_Selector, SelectionKey.OP_CONNECT, this);
-            try {
-                m_InnerChannel.connect(m_ServerEP);
-            } catch (Exception ex) {
-                ex.printStackTrace();
-            }
+            m_InnerChannel.connect(m_ServerEP);
+
         } else {
             throw new Exception("VPN protect socket failed.");
         }

@@ -388,6 +388,7 @@ public class Utilities {
             return diffSeconds;
 
         } catch (Exception e) {
+            Log.e("exc","ext");
             e.printStackTrace();
             return 0;
         }

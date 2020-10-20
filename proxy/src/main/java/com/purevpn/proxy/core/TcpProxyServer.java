@@ -65,26 +65,28 @@ public class TcpProxyServer implements Runnable {
     public void run() {
         try {
             while (true) {
-                m_Selector.select();
-                Iterator<SelectionKey> keyIterator = m_Selector.selectedKeys().iterator();
-                while (keyIterator.hasNext()) {
-                    SelectionKey key = keyIterator.next();
-                    if (key.isValid()) {
-                        try {
-                            if (key.isReadable()) {
-                                ((Tunnel) key.attachment()).onReadable(key);
-                            } else if (key.isWritable()) {
-                                ((Tunnel) key.attachment()).onWritable(key);
-                            } else if (key.isConnectable()) {
-                                ((Tunnel) key.attachment()).onConnectable();
-                            } else if (key.isAcceptable()) {
-                                onAccepted(key);
+                if(m_Selector!=null) {
+                    m_Selector.select();
+                    Iterator<SelectionKey> keyIterator = m_Selector.selectedKeys().iterator();
+                    while (keyIterator.hasNext()) {
+                        SelectionKey key = keyIterator.next();
+                        if (key.isValid()) {
+                            try {
+                                if (key.isReadable()) {
+                                    ((Tunnel) key.attachment()).onReadable(key);
+                                } else if (key.isWritable()) {
+                                    ((Tunnel) key.attachment()).onWritable(key);
+                                } else if (key.isConnectable()) {
+                                    ((Tunnel) key.attachment()).onConnectable();
+                                } else if (key.isAcceptable()) {
+                                    onAccepted(key);
+                                }
+                            } catch (Exception e) {
+                                Log.d(Constant.TAG, e.toString());
                             }
-                        } catch (Exception e) {
-                            Log.d(Constant.TAG, e.toString());
                         }
+                        keyIterator.remove();
                     }
-                    keyIterator.remove();
                 }
             }
         } catch (Exception e) {

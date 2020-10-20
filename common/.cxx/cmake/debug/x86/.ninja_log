@@ -1,3 +1,5 @@
 # ninja log v5
 1	209	1593811665	CMakeFiles/StringsValues.dir/StringsValues.c.o	a3b2bcbc88445774
 209	310	1593811666	/home/muneeb/Munib/IvacyAndroidTV/common/build/intermediates/cmake/debug/obj/x86/libStringsValues.so	e2cf12fd7f2dd459
+0	650	1595082420	CMakeFiles/StringsValues.dir/StringsValues.c.o	a3b2bcbc88445774
+650	940	1595082420	/home/muneeb/Munib/IvacyAndroidTV/common/build/intermediates/cmake/debug/obj/x86/libStringsValues.so	e2cf12fd7f2dd459
