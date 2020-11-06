@@ -43,3 +43,5 @@ captures/
 *.jks
 
 /.DS_Store
+
+/.cxx/
