@@ -13,7 +13,6 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 
-import com.crashlytics.android.Crashlytics;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.WriterException;
@@ -114,7 +113,6 @@ public class LoginPresenter implements LoginContract.Presenter {
 
     @Override
     public void onClickTvSignIn() {
-
         Utilities.hideKeyboard(mTvActivity);
 
         final String email = mView.getUsername();
@@ -185,17 +183,17 @@ public class LoginPresenter implements LoginContract.Presenter {
                         if (BuildConfig.DEBUG) {
 
                         }else{
-                            if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
-                                Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
-                            }
-
-                            if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
-                                Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
-                            }
-
-                            if(!TextUtils.isEmpty(userResponseObject.getClientId())) {
-                                Crashlytics.setUserIdentifier(userResponseObject.getClientId());
-                            }
+//                            if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
+//                                Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
+//                            }
+//
+//                            if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
+//                                Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
+//                            }
+//
+//                            if(!TextUtils.isEmpty(userResponseObject.getClientId())) {
+//                                Crashlytics.setUserIdentifier(userResponseObject.getClientId());
+//                            }
                         }
 
                         String timeStamp = Utilities.getSaveData(mTvActivity, RemoteDataSource.PRM_TIME_STAMP);
@@ -387,17 +385,17 @@ public class LoginPresenter implements LoginContract.Presenter {
                                 if (BuildConfig.DEBUG) {
 
                                 }else{
-                                    if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
-                                        Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
-                                    }
-
-                                    if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
-                                        Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
-                                    }
-
-                                    if(!TextUtils.isEmpty(userResponseObject.getClientId())) {
-                                        Crashlytics.setUserIdentifier(userResponseObject.getClientId());
-                                    }
+//                                    if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
+//                                        Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
+//                                    }
+//
+//                                    if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
+//                                        Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
+//                                    }
+//
+//                                    if(!TextUtils.isEmpty(userResponseObject.getClientId())) {
+//                                        Crashlytics.setUserIdentifier(userResponseObject.getClientId());
+//                                    }
                                 }
 
                                 new Handler().postDelayed(new Runnable() {

@@ -59,6 +59,8 @@ import java.util.UUID;
 
 import br.com.zbra.androidlinq.Linq;
 
+//import com.github.zbra-solutions:android-linq:1.1.0
+
 
 /**
  * Created by asad on 2/12/18.
