@@ -116,10 +116,6 @@
             android:value="@integer/google_play_services_version" />
 
 
-        <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="b50d7d732fabe21a8eb40ef62e746ca64cc14f12" />
-
         <meta-data android:name="com.mixpanel.android.MPConfig.DisableViewCrawler"
             android:value="true" />
 
