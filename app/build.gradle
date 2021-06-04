@@ -274,6 +274,10 @@ dependencies {
 
     implementation 'com.google.firebase:firebase-crashlytics:17.2.2'
 
+    implementation group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.64'
+
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
 }
 
 apply plugin: 'com.google.gms.google-services'

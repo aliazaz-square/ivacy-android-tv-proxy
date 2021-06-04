@@ -263,5 +263,6 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="qr_code_expired">QR Code Expired</string>
 
     <string name="permission_denied">Permission Denied</string>
+    <string name="authentication_failed">Authentication Failed</string>
 
 </resources>

@@ -1,5 +1,6 @@
 package com.ivacy.data.source.remote;
 
+import com.ivacy.data.source.ApiHelper;
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -123,11 +124,13 @@ public class RemoteDataSource implements RemoteDataInterface {
     private final String API_FAIL_ERROR = "Something went wrong, Please try again later!";
     public Context context;
     private IvacyApi mApi;
+    private ApiHelper apiHelper;
     private ApiUrls mApiUrls;
 
     @Inject
-    public RemoteDataSource(Context context, IvacyApi mApi) {
+    public RemoteDataSource(Context context, IvacyApi mApi, ApiHelper apiHelper) {
         this.mApi = mApi;
+        this.apiHelper = apiHelper;
         this.context = context;
         mApiUrls = ApiUrls.getInstance(context);
         ApiUrls.setInstance(context, mApiUrls);

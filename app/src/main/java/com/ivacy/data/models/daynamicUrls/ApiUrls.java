@@ -4,6 +4,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 
+import androidx.annotation.NonNull;
+
+import com.ivacy.AppController;
+import com.ivacy.common.CryptoHelper;
 import com.ivacy.common.Utilities;
 import com.ivacy.ui.Constants;
 
@@ -11,6 +15,12 @@ public class ApiUrls {
 
     String base_url = "https://apiv3.ivacy.com/",
             base_url_old ="https://apiv2.ivacy.com/",
+
+            secondary_base_url ="https://gateway.ivacy.com/",
+
+    //Authentication
+            auth_accessToken = "token/authorize",
+
             user_registerDevice = "registerDevice",
             user_login = "login",
             user_signup = "signUp",
@@ -37,6 +47,9 @@ public class ApiUrls {
             home_getAllCountries =  "proxy/v1/countries",
             home_getServer =  "proxy/v1/server",
             home_getChannelServer =  "proxy/v1/netflix",
+
+    //User Agent
+            ivacy_useragent ="ivacy-user-agent-android-5.12.0",
             home_getMixpanelEvents =  "mixpanel/events";
 
 
@@ -146,5 +159,35 @@ public class ApiUrls {
 
     public String getHome_getMixpanelEvents() {
         return home_getMixpanelEvents;
+    }
+
+    public String getAuth_accessToken() {
+        return auth_accessToken;
+    }
+
+    public void setAuth_accessToken(String auth_accessToken) {
+        this.auth_accessToken = auth_accessToken;
+    }
+
+    @NonNull
+    public String getSecondary_base_url() {
+        return secondary_base_url;
+    }
+
+    public void setSecondary_base_url(String secondary_base_url) {
+        this.secondary_base_url = secondary_base_url;
+    }
+
+    public String getIvacy_useragent() {
+        return ivacy_useragent;
+    }
+
+    public void setIvacy_useragent(String _ivacy_useragent) {
+        try {
+            Utilities.saveData(AppController.getInstance(), Constants.IVCUA, CryptoHelper.encrypt(_ivacy_useragent));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        this.ivacy_useragent = _ivacy_useragent;
     }
 }

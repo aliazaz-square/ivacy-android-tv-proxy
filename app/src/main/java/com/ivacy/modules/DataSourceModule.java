@@ -5,6 +5,7 @@ import android.content.Context;
 
 import com.datalayermodule.db.dataLayer.LocalDataSource;
 import com.ivacy.Singleton;
+import com.ivacy.data.source.ApiHelper;
 import com.ivacy.data.source.IvacyApi;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.remote.RemoteDataSource;
@@ -17,8 +18,8 @@ public class DataSourceModule {
 
     @Provides
     @Singleton
-    RemoteDataSource remoteDataSource(Context context, IvacyApi apiInterface) {
-        return new RemoteDataSource(context, apiInterface);
+    RemoteDataSource remoteDataSource(Context context, IvacyApi apiInterface, ApiHelper apiHelper) {
+        return new RemoteDataSource(context, apiInterface, apiHelper);
     }
 
     @Provides

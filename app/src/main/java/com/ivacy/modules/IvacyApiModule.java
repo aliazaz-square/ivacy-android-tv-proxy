@@ -1,6 +1,7 @@
 package com.ivacy.modules;
 
 import com.ivacy.Singleton;
+import com.ivacy.data.source.ApiHelper;
 import com.ivacy.data.source.IvacyApi;
 
 import javax.inject.Named;
@@ -18,6 +19,10 @@ public class IvacyApiModule {
         return retrofit.create(IvacyApi.class);
     }
 
-
+    @Provides
+    @Singleton
+    ApiHelper apiHelper(@Named("ivacy") Retrofit retrofit) {
+        return retrofit.create(ApiHelper.class);
+    }
 
 }

@@ -48,6 +48,8 @@ import com.nispok.snackbar.listeners.ActionClickListener;
 import com.nispok.snackbar.listeners.EventListener;
 import com.purevpn.proxy.ProxyManager;
 import com.purevpn.proxy.core.Constant;
+import com.squareup.moshi.JsonAdapter;
+import com.squareup.moshi.Moshi;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -135,6 +137,17 @@ public class Utilities {
     public static <T> T getObjectFromGSON(String object, Class<T> classOfT) {
         Gson gson = new Gson();
         return gson.fromJson(object, classOfT);
+    }
+
+    public static <T> T getObjectFromMoshi(String object, Class<T> classOfT) {
+        Moshi moshi = new Moshi.Builder().build();
+        JsonAdapter<T> jsonAdapter = moshi.adapter(classOfT);
+
+        try {
+            return jsonAdapter.fromJson(object);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
 
