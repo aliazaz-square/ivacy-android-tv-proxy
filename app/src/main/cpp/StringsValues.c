@@ -20,15 +20,11 @@ Java_com_ivacy_StringsValues_getMixpanelKeyStaging(JNIEnv *env,
 
 JNIEXPORT jstring JNICALL
 Java_com_ivacy_StringsValues_getSignatureSalt(JNIEnv *env, jclass type) {
-
-    // TODO
-    return (*env)->NewStringUTF(env, "ivacy");
+    return (*env)->NewStringUTF(env, "!V<+$!&9@t#+$@|");
 }
 
 JNIEXPORT jstring JNICALL
 Java_com_ivacy_StringsValues_getTokenSalt(JNIEnv *env, jclass type) {
-
-    // TODO
     return (*env)->NewStringUTF(env, "9It_S0E7~9/+ajS");
 }
 
@@ -55,14 +51,6 @@ Java_com_ivacy_StringsValues_getPESalt(JNIEnv *env,
                                        jobject instance) {
 
     return (*env)->NewStringUTF(env, "+PE$-IV@CY-2k19+");
-
-}
-
-JNIEXPORT jstring JNICALL
-Java_com_ivacy_StringsValues_getAFDevKey(JNIEnv *env,
-                                         jobject instance) {
-
-    return (*env)->NewStringUTF(env, "qHpcZWaNCe6iT4UGNZVTHk");
 
 }
 

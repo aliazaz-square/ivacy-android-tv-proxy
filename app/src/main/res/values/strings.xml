@@ -265,4 +265,6 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="permission_denied">Permission Denied</string>
     <string name="authentication_failed">Authentication Failed</string>
 
+    <string name="something_went_wrong">Something went wrong, Please try again later!</string>
+
 </resources>

@@ -3,6 +3,7 @@ package com.ivacy.data.source
 import androidx.annotation.Keep
 import okhttp3.ResponseBody
 import retrofit2.Call
+import retrofit2.Response
 import retrofit2.http.*
 
 open interface ApiHelper {
@@ -12,7 +13,7 @@ open interface ApiHelper {
         @Url url: String?,
         @HeaderMap headers: Map<String?, String?>?,
         @Body params: String?
-    ): Call<ResponseBody?>?
+    ): Call<Response<ResponseBody?>>?
 
     @Keep
     @GET
@@ -20,5 +21,5 @@ open interface ApiHelper {
         @Url url: String?,
         @HeaderMap headers: Map<String?, String?>?,
         @QueryMap options: Map<String?, String?>?
-    ): Call<ResponseBody?>?
+    ): Call<Response<ResponseBody?>>?
 }

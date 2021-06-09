@@ -25,6 +25,7 @@ import com.ivacy.data.retrofitResponses.UserResponse;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 
 import java.util.HashMap;
+import java.util.List;
 
 /**
  * Created by anas on 1/20/17.

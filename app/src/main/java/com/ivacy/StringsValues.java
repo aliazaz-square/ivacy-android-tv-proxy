@@ -8,7 +8,6 @@ public class StringsValues {
     public static native String getVPNSDKSecret();
     
     public static native String getPESalt();
-    public static native String getAFDevKey();
     public static native String getIVK();
     public static native String getHXK();
     public static native String getIVCSecret();

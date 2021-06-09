@@ -115,7 +115,7 @@ public class MessagingService extends FirebaseMessagingService {
                         String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
 
                         if(clientId != null)
-                            if(clientId.equals(remoteMessage.getData().get(RemoteDataSource.PRM_CLIENT_ID)))
+                            if(clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
                                 updateProfile(clientId);
                     }
                 }else if(action.equals("changePassword")) {
@@ -124,7 +124,7 @@ public class MessagingService extends FirebaseMessagingService {
                         String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
 
                         if(clientId != null)
-                            if(clientId.equals(remoteMessage.getData().get(RemoteDataSource.PRM_CLIENT_ID)))
+                            if(clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
                                 logOutUser();
 
 
@@ -134,7 +134,7 @@ public class MessagingService extends FirebaseMessagingService {
                         String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
 
                         if(clientId != null)
-                            if(clientId.equals(remoteMessage.getData().get(RemoteDataSource.PRM_CLIENT_ID)))
+                            if(clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
                                 logOutUser();
                     }
                 }
@@ -216,7 +216,7 @@ public class MessagingService extends FirebaseMessagingService {
                 SharedPreferences sp = getSharedPreferences(getPackageName(),
                         Context.MODE_PRIVATE);
                 sp.edit().remove(Constants.CLIENT_ID).apply();
-                sp.edit().remove(RemoteDataSource.PRM_TIME_STAMP).apply();
+                sp.edit().remove(IvacyRepository.PRM_TIME_STAMP).apply();
 
                 ConnectionProfile.getConnectingProfile().setEmail("");
                 ConnectionProfile.getConnectingProfile().setClientId("");

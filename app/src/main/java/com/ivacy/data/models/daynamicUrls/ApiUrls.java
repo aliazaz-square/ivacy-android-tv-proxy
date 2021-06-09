@@ -13,45 +13,39 @@ import com.ivacy.ui.Constants;
 
 public class ApiUrls {
 
-    String base_url = "https://apiv3.ivacy.com/",
-            base_url_old ="https://apiv2.ivacy.com/",
+    String base_url = "https://api.iwaysee.com/";
+    String secondary_base_url = "https://gateway.ivacy.com/";
 
-            secondary_base_url ="https://gateway.ivacy.com/",
+    String auth_accessToken = "token/authorize";
+    String user_registerDevice = "devices/register";
+    String user_login = "users/login";
+    String user_signup = "users/register";
+    String user_getProfile = "users/{id}/profile";
+    String user_verifyGUID = "users/{id}/verify-guid/{guid}";
+    String product_getProductPlans = "products/list";
+    String payment_addPayment = "addPayment";
+    String password_forgotPassword = "forgotPassword";
+    String notification_checkForUpdate = "applications/updates";
+    String home_getAllData = "getAllData";
+    String home_createTicketInZendesk = "createTicketInZendesk";
+    String home_generatePsk = "generatePsk";
+    String home_getHelpContent = "applications/help-content/list";
+    String feedback_appFeedback = "applications/feedback";
+    String capture_qrcode = "applications/captureQRCode";
+    String getQRCodeVerificationStatus = "getQRCodeVerificationStatus";
+    String home_getAllChannels = "proxy/v1/channels";
+    String home_getAllCountries = "proxy/v1/countries";
+    String home_getServer = "proxy/v1/server";
+    String home_getChannelServer = "proxy/v1/netflix";
 
-    //Authentication
-            auth_accessToken = "token/authorize",
+    String//User Agent
+            ivacy_useragent = "ivacy-user-agent-android-5.12.0";
+    String home_getMixpanelEvents = "mixpanel/events";
 
-            user_registerDevice = "registerDevice",
-            user_login = "login",
-            user_signup = "signUp",
-            user_getProfile = "getProfile",
-            user_verifyGUID = "verifyGUID",
-            product_getProductPlans = "getProductPlans",
-            payment_addPayment = "addPayment",
-            password_forgotPassword = "forgotPassword",
-            notification_getJson = "sendPushNotification",
-            notification_checkForUpdate = "checkForUpdate",
-            home_getAllData =  "getAllData",
-            home_createTicketInZendesk = "createTicketInZendesk",
-            home_generatePsk = "generatePsk",
-            home_getHelpContent = "getHelpContentForApp",
-            feedback_requestChannel = "requestChannel",
-            feedback_appFeedback = "captureSurvey",
-            capture_qrcode = "captureQRCode",
-            verify_qrcode =  "verifyQRCode",
-            insertEmailForVerification =   "insertEmailForVerification",
-            getVerificationStatus =   "getVerificationStatus",
-            verify_email =   "verifyEmail",
-            getQRCodeVerificationStatus =   "getQRCodeVerificationStatus",
-            home_getAllChannels =  "proxy/v1/channels",
-            home_getAllCountries =  "proxy/v1/countries",
-            home_getServer =  "proxy/v1/server",
-            home_getChannelServer =  "proxy/v1/netflix",
-
-    //User Agent
-            ivacy_useragent ="ivacy-user-agent-android-5.12.0",
-            home_getMixpanelEvents =  "mixpanel/events";
-
+    public final static class UrlTokens {
+        public final static String ID = "{id}";
+        public final static String GUID = "{guid}";
+    }
 
     private static ApiUrls instance;
 
