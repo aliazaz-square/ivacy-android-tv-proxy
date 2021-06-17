@@ -19,6 +19,7 @@ import com.ivacy.databinding.TvActivityProfileBinding;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.profile.ProfileContract;
 import com.ivacy.ui.profile.ProfilePresenter;
+
 import javax.inject.Inject;
 
 public class ProfileTVActivity extends BaseActionBarActivity implements ProfileContract.View {
@@ -80,9 +81,9 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
         binding.btLogOut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(!Utilities.isVPNConnected(ProfileTVActivity.this)) {
+                if (!Utilities.isVPNConnected(ProfileTVActivity.this)) {
                     mPresenter.logOutUserOnClick();
-                }else{
+                } else {
                     Utilities.toast(ProfileTVActivity.this, getString(R.string.disconnect_vpn_first));
                 }
 
@@ -94,19 +95,19 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
 
     @Override
     public void initProfileActivity(UserModel userModel) {
-        if(userModel != null){
+        if (userModel != null) {
             binding.tvEmail.setText(Utilities.getSaveData(this, Constants.EMAIL_ID));
 
-            if(userModel.getIsPremium()<1){
+            if (userModel.getIsPremium() < 1) {
                 binding.lblPremium.setText(getString(R.string.non_premium_user));
-            }else{
+            } else {
                 binding.lblPremium.setText(getString(R.string.premium_user));
                 binding.llaccountStatus.setVisibility(View.VISIBLE);
                 binding.tvaccountStatus.setVisibility(View.VISIBLE);
             }
             binding.tvPlan.setText(userModel.getPlan());
             binding.tvDate.setText(userModel.getExpiry());
-        }else{
+        } else {
             binding.tvEmail.setText(Utilities.getSaveData(this, Constants.EMAIL_ID));
             String password = Utilities.getSaveData(this, Constants.PASSWORD);
             binding.tvPass.setText(password);

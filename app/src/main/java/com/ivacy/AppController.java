@@ -100,20 +100,6 @@ public class AppController extends MultiDexApplication {
 
             if (BuildConfig.DEBUG) {
                 Timber.plant(new Timber.DebugTree());
-            } else {
-//                Fabric.with(this, new Crashlytics());
-//
-//                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
-//                    Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
-//                }
-//
-//                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
-//                    Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
-//                }
-//
-//                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getClientId())) {
-//                    Crashlytics.setUserIdentifier(ConnectionProfile.getConnectingProfile().getClientId());
-//                }
             }
 
             try {
@@ -204,12 +190,11 @@ public class AppController extends MultiDexApplication {
     }
 
     public String getMixpanelKey() {
-
-        return StringsValues.getMixpanelKeyProduction();
-//        if (BuildConfig.DEBUG)
-//            return StringsValues.getMixpanelKeyStaging();
-//        else
-//            return StringsValues.getMixpanelKeyProduction();
+        //return StringsValues.getMixpanelKeyProduction();
+        if (BuildConfig.DEBUG)
+            return StringsValues.getMixpanelKeyStaging();
+        else
+            return StringsValues.getMixpanelKeyProduction();
     }
 
     public MixpanelAPI getMixpanelAPI() {

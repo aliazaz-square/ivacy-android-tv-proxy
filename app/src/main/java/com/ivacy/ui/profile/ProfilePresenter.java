@@ -10,6 +10,7 @@ import android.view.View;
 
 import com.google.gson.Gson;
 import com.ivacy.R;
+import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.data.models.UserModel;
@@ -87,31 +88,8 @@ public class ProfilePresenter implements ProfileContract.Presenter {
         repository.getProfile(clientId, mActivity.progressDailog, new GeneralCallback<UserModel>() {
             @Override
             public void onSuccess(UserModel userResponseObject) {
-
-                Utilities.saveData(mActivity
-                        , Constants.PROFILE_RESPONSE
-                        , Utilities.getJSON(userResponseObject));
-
-                Utilities.saveData(mActivity
-                        , Constants.LOGIN_RESPONSE
-                        , Utilities.getJSON(userResponseObject));
-
-                ConnectionProfile.getConnectingProfile().setEmail(userResponseObject.getEmail());
-                ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
-                ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
-                ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
-                ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
-                ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
-                ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
-                ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
-                ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
-                ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());
-                ConnectionProfile.getConnectingProfile().setsGUID(userResponseObject.getsGUID());
-
+                Common.setUserProfile(mActivity, userResponseObject);
                 mView.initProfileActivity(userResponseObject);
-
             }
 
             @Override

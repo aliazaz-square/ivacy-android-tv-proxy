@@ -14,6 +14,8 @@ import android.text.TextUtils;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.ivacy.BuildConfig;
+import com.ivacy.data.models.UserModel;
+import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 
 import org.json.JSONObject;
@@ -145,7 +147,6 @@ public class Common {
     }
 
 
-
     public static <T> String getJSON(Object object, Class<T> classOfT) {
         Gson gson = new Gson();
         return gson.toJson(object, classOfT);
@@ -221,8 +222,6 @@ public class Common {
 
 
     }
-
-
 
 
     public static String getABI() {
@@ -339,17 +338,15 @@ public class Common {
         }
     }
 
-    public static HashMap<String, Float> sortHasMapByValue(HashMap<String, Float> hm)
-    {
+    public static HashMap<String, Float> sortHasMapByValue(HashMap<String, Float> hm) {
         // Create a list from elements of HashMap
-        List<Map.Entry<String, Float> > list =
-                new LinkedList<Map.Entry<String, Float> >(hm.entrySet());
+        List<Map.Entry<String, Float>> list =
+                new LinkedList<Map.Entry<String, Float>>(hm.entrySet());
 
         // Sort the list
-        Collections.sort(list, new Comparator<Map.Entry<String, Float> >() {
+        Collections.sort(list, new Comparator<Map.Entry<String, Float>>() {
             public int compare(Map.Entry<String, Float> o1,
-                               Map.Entry<String, Float> o2)
-            {
+                               Map.Entry<String, Float> o2) {
                 return (o1.getValue()).compareTo(o2.getValue());
             }
         });
@@ -640,6 +637,42 @@ public class Common {
 
         } // for now eat exceptions
         return "";
+    }
+
+    public static void setUserProfile(Context context, UserModel userResponseObject) {
+        Utilities.saveData(context
+                , Constants.CLIENT_ID
+                , userResponseObject.getClientId());
+
+        Utilities.saveData(context
+                , Constants.LOGIN_RESPONSE
+                , Utilities.getJSON(userResponseObject));
+
+        Utilities.saveData(context
+                , Constants.PROFILE_RESPONSE
+                , Utilities.getJSON(userResponseObject));
+
+        Utilities.saveBoolean(context
+                , Constants.LOGIN_CHK
+                , true);
+
+        ConnectionProfile.getConnectingProfile().setEmail(userResponseObject.getEmail());
+        ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
+        ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
+        ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
+        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
+        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
+        ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
+        ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
+        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
+        ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
+        ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
+        ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());
+        ConnectionProfile.getConnectingProfile().setsGUID(userResponseObject.getsGUID());
+
+        int subscriberId = userResponseObject.getSubscriberId();
+        if (subscriberId > 0)
+            ConnectionProfile.getConnectingProfile().setSubscriptionId(subscriberId);
     }
 
 }

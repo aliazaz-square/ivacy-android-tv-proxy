@@ -20,6 +20,7 @@ import com.google.zxing.common.BitMatrix;
 import com.ivacy.BuildConfig;
 import com.ivacy.R;
 import com.ivacy.StringsValues;
+import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.Version;
 import com.ivacy.common.activities.BaseActionBarActivity;
@@ -137,7 +138,6 @@ public class LoginPresenter implements LoginContract.Presenter {
 
 
                     if (userResponseObject.getIsPremium() == 1) {
-
                         Utilities.saveData(mTvActivity
                                 , Constants.EMAIL_ID
                                 , email);
@@ -146,70 +146,17 @@ public class LoginPresenter implements LoginContract.Presenter {
                                 , Constants.PASSWORD
                                 , password);
 
-                        Utilities.saveData(mTvActivity
-                                , Constants.CLIENT_ID
-                                , userResponseObject.getClientId());
-
-                        Utilities.saveData(mTvActivity
-                                , Constants.LOGIN_RESPONSE
-                                , Utilities.getJSON(userResponseObject));
-
-                        Utilities.saveData(mTvActivity
-                                , Constants.PROFILE_RESPONSE
-                                , Utilities.getJSON(userResponseObject));
-
-                        Utilities.saveBoolean(mTvActivity
-                                , Constants.LOGIN_CHK
-                                , true);
-
-                        ConnectionProfile.getConnectingProfile().setEmail(userResponseObject.getEmail());
-                        ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
-                        ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
-                        ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
-                        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
-                        ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
-                        ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
-                        ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
-                        ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
-                        ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());
-                        ConnectionProfile.getConnectingProfile().setsGUID(userResponseObject.getsGUID());
-                        ConnectionProfile.getConnectingProfile().setSubscriptionId(userResponseObject.getSubscriberId());
-
+                        Common.setUserProfile(mTvActivity, userResponseObject);
                         MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
-
-                        if (BuildConfig.DEBUG) {
-
-                        }else{
-//                            if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
-//                                Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
-//                            }
-//
-//                            if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
-//                                Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
-//                            }
-//
-//                            if(!TextUtils.isEmpty(userResponseObject.getClientId())) {
-//                                Crashlytics.setUserIdentifier(userResponseObject.getClientId());
-//                            }
-                        }
-
                         String timeStamp = Utilities.getSaveData(mTvActivity, IvacyRepository.PRM_TIME_STAMP);
 
-
-                        new Handler().postDelayed(new Runnable() {
-                            public void run() {
-                                try {
-                                    MixPanelHelper.trackLoginEvent(qrCode, false);
-                                } catch (JSONException e) {
-                                    e.printStackTrace();
-                                }
+                        new Handler().postDelayed(() -> {
+                            try {
+                                MixPanelHelper.trackLoginEvent(qrCode, false);
+                            } catch (JSONException e) {
+                                e.printStackTrace();
                             }
                         }, 1000);
-
-
-
 
                         if (mTvActivity.progressDailog != null) {
                             if (mTvActivity.progressDailog.isShowing()) {

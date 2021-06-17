@@ -11,6 +11,7 @@ import android.util.Log;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.EventsBean;
+import com.google.gson.Gson;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.Common;
@@ -86,10 +87,45 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
         if (!Utilities.getSavedBoolean(activity, Constants.KEY_FIRST_PROXY_LAUNCH)) {
             Utilities.clearSharedPreferences(activity);
-
             Utilities.saveBoolean(activity, Constants.KEY_FIRST_PROXY_LAUNCH, true);
         }
 
+        initProfileAccount();
+    }
+
+    public void initProfileAccount() {
+        String clientId = Utilities.getSaveData(activity, Constants.CLIENT_ID);
+
+        if (!Utilities.connection(activity) || !Utilities.isNetworkConnected()) {
+            Utilities.toast(activity, activity.getString(R.string.connect_internet_message));
+            return;
+        }else {
+            //if (mActivity.progressDailog != null && !mActivity.isFinishing()) {
+            //    mActivity.progressDailog.show();
+            //}
+        }
+
+        ivacyRepository.getProfile(clientId, null, new GeneralCallback<UserModel>() {
+            @Override
+            public void onSuccess(UserModel userResponseObject) {
+                Common.setUserProfile(activity, userResponseObject);
+            }
+
+            @Override
+            public void onError(String message) {
+
+            }
+
+            @Override
+            public void onError(int code, String message) {
+
+            }
+
+            @Override
+            public void onNetworkError(String message) {
+
+            }
+        });
     }
 
     @Override
@@ -290,37 +326,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
                                 , Constants.PASSWORD
                                 , password);
 
-                        Utilities.saveData(activity
-                                , Constants.CLIENT_ID
-                                , userResponseObject.getClientId());
-
-                        Utilities.saveData(activity
-                                , Constants.LOGIN_RESPONSE
-                                , Utilities.getJSON(userResponseObject));
-
-                        Utilities.saveBoolean(activity
-                                , Constants.LOGIN_CHK
-                                , true);
-
-                        Utilities.saveBoolean(activity
-                                , Constants.KEY_FIRST_LAUNCH
-                                , true);
-
-                        ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
-
-                        ConnectionProfile.getConnectingProfile().setEmail(userResponseObject.getEmail());
-                        ConnectionProfile.getConnectingProfile().setClientId(userResponseObject.getClientId());
-                        ConnectionProfile.getConnectingProfile().setUuid(userResponseObject.getUuid());
-                        ConnectionProfile.getConnectingProfile().setUsername(userResponseObject.getUsername());
-                        ConnectionProfile.getConnectingProfile().setFirstname(userResponseObject.getFirstName());
-                        ConnectionProfile.getConnectingProfile().setLastname(userResponseObject.getLastName());
-                        ConnectionProfile.getConnectingProfile().setPlan(userResponseObject.getPlan());
-                        ConnectionProfile.getConnectingProfile().setExpiry(userResponseObject.getExpiry());
-                        ConnectionProfile.getConnectingProfile().setiIsPremium(userResponseObject.getIsPremium());
-                        ConnectionProfile.getConnectingProfile().setsVPNUserName(userResponseObject.getsVPNUserName());
-                        ConnectionProfile.getConnectingProfile().setsVPNPassword(userResponseObject.getsVPNPassword());
-                        ConnectionProfile.getConnectingProfile().setsSKU(userResponseObject.getsSKU());
-                        ConnectionProfile.getConnectingProfile().setsGUID(userResponseObject.getsGUID());
+                        Common.setUserProfile(activity, userResponseObject);
 
                         ivacyRepository.registerDevice(Utilities.getSaveData(activity, Constants.DEVICE_TOKEN), userResponseObject.getClientId(), null, new GeneralCallback<Header>() {
                             @Override
