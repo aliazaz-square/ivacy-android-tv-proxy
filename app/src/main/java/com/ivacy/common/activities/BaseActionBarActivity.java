@@ -49,19 +49,8 @@ public class BaseActionBarActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Thread.setDefaultUncaughtExceptionHandler((paramThread, paramThrowable) ->
-                Log.e("UncaughtOnBaseActionBarActivity", paramThrowable.getMessage())
-        );
-
         FirebaseAnalytics.getInstance(this);
-
         AppController.get(this).getComponent().injectActionBarActivity(this);
-        //Thread.setDefaultUncaughtExceptionHandler(new ExceptionHandler(this));
-/*
-        getWindow().setBackgroundDrawableResource(R.drawable.bg_default);
-        getFragmentManager().addOnBackStackChangedListener(mOnBackStackChangedListener);
-        initializeLogging();
-*/
 
         progressDailog = new ProgressDialog(BaseActionBarActivity.this);
         progressDailog.setProgressStyle(R.style.MyAlertDialogStyle);
