@@ -10,21 +10,23 @@ import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
-import com.datalayermodule.db.dbModels.channels.ChannelsRepository;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.EventsBean;
-import com.datalayermodule.models.failovers.FailoverModel;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.StringsValues;
+import com.ivacy.common.CryptoHelper;
+import com.ivacy.common.GcmCryptoHelper;
 import com.ivacy.common.Utilities;
+import com.ivacy.data.models.AccessToken;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.Server;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
+import com.ivacy.data.retrofitResponses.AccessTokenResponse;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
@@ -39,1264 +41,453 @@ import com.ivacy.data.retrofitResponses.UserResponse;
 import com.ivacy.data.source.IvacyApi;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.ui.Constants;
+import com.squareup.moshi.JsonDataException;
+import com.squareup.moshi.JsonEncodingException;
 
-import java.io.File;
+import org.jetbrains.annotations.NotNull;
+import org.json.JSONObject;
+
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 import javax.inject.Inject;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class RemoteDataSource implements RemoteDataInterface {
-    public static final String PRM_CLIENT_ID = "iClientId";
-    public static final String PRM_DEVICE_TYPE = "sDeviceType";
-    public static final String PRM_LOCALE = "sLocale";
-    public static final String PRM_SIGNATURE = "sSignature";
-    public static final String PRM_DATETIME = "sDateTime";
-    public static final String PRM_TIME_STAMP = "sTimeStamp";
-    public static final String PRM_FAILOVER_TIME_STAMP = "sFailOverTimeStamp";
-    public static final String PRM_COUNTRY_ID = "iCountryId";
-    public static final String PRM_PROTOCOL_NUMBER_1 = "iProtocolNumber1";
-    public static final String PRM_PROTOCOL_NUMBER_2 = "iProtocolNumber2";
-    public static final String PRM_PROTOCOL_NUMBER_3 = "iProtocolNumber3";
-    public static final String PRM_MCS = "iMcs";
-    public static final String PRM_UUID = "uuid";
-    public static final String PRM_DATA_CENTERS = "sDataCenters";
-    public static final String PRM_EXTRAS = "sExtras";
-    public static final String PRM_EMAIL = "sEmail";
-    public static final String PRM_DEVICE_ID = "sDeviceId";
-    public static final String PRM_APP_TYPE = "sAppType";
-    public static final String PRM_TOKEN = "sToken";
-    public static final String PRM_CURRENCY = "sCurrency";
-    public static final String PRM_PACKAGE_PERIOD = "iPackagePeriod";
-    public static final String PRM_PACKAGE_PRICE = "dPackagePrice";
-    public static final String PRM_PRODUCT_ID = "iProductId";
-    public static final String PRM_PAYLOADER_HASH = "sPayloaderHash";
-    private static final String PRM_PASSWORD = "sPassword";
-    private static final String PRM_TRIAL = "iTrial";
-    private static final String PRM_RATING = "iRating";
-    private static final String PRM_FEEDBACK = "sFeedback";
-    private static final String PRM_CODE = "sCode";
-    private static final String PRM_MESSAGE = "sMessage";
-    private static final String PRM_BODY = "sBody";
-    private static final String PRM_DEVICE_TOKEN = "sDeviceToken";
-    private static final String PRM_LOCATION = "sLocation";
-    private static final String PRM_IP = "sIP";
-    private static final String PRM_CHANNEL_NAME = "sChannelName";
-    private static final String PRM_PACKAGE_CURRENCY = "sPackageCurrency";
-    private static final String PRM_TRANSACTION_ID = "sTransactionId";
-    private static final String PRM_TRANSACTION_PRICE = "dTransactionPrice";
-    private static final String PRM_TRANSACTION_CURRENCY = "sTransactionCurrency";
-    private static final String PRM_PAYMENT_SIGNATURE = "sPaymentSignature";
-    private static final String PRM_DUMP_DATA = "sDumpData";
-    private static final String PRM_APP_VERSION = "sVersion";
-    private static final String PRM_SKU = "sSKU";
-    public static final String PRM_GUID = "sGUID";
+import static androidx.core.util.Preconditions.checkNotNull;
 
-    private static final String PRM_QRCODE = "sQRCode";
-    private static final String PRM_APPS_VERSION = "sAppVersion";
+public class RemoteDataSource {
 
-    public static final String PRM_CITY_ID = "iCityId";
-    public static final String PRM_PURPOSE_ID = "iPurposeId";
-    public static final String PRM_CHANNEL_ID = "iChannelId";
-
-    public static final String PRM_USERNAME = "sUsername";
-    public static final String PRM_PURPOSE_CODE = "sPurposeCode";
-    public static final String PRM_COUNTRY_CODE = "countryCode";
-
-    String MODELNAME = android.os.Build.MODEL;
-    boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
-    boolean ISFIRETVSTICK = MODELNAME.equalsIgnoreCase("AFTM");
-    boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
-
-
-    private static String deviceId;
-    private final String API_FAIL_ERROR = "Something went wrong, Please try again later!";
     public Context context;
     private IvacyApi mApi;
-    private ApiUrls mApiUrls;
+
+
+    private static long ACCESS_TOKEN_INIT_TIME = 0;
+
+//    private static final String PRM_SECRET_KEY = "secretKey";
+//    private static final String PRM_GRANT_TYPE = "grantType";
+//    private static final String PRM_REFRESH_TOKEN = "refreshToken";
+
+    private static final String PRM_CLIENT_ID = "client_id";
+    private static final String PRM_CLIENT_SECRET = "client_secret";
+    private static final String PRM_SCOPE = "scope";
+    private static final String PRM_GRANT_TYPE = "grant_type";
+    private static final String PRM_REFRESH_TOKEN = "refresh_token";
+
+    private final class IvacyHeaders {
+        private final static String IVACY_USER_AGENT = "Ivacy-UserAgent";
+        private final static String IVACY_APP_ID = "Ivacy-AppID";
+        private final static String AUTHORIZATION = "authorization";
+        private final static String X_ACCESS_TOKEN = "X-AccessToken";
+        private final static String PACKAGE = "package";
+        private final static String PACKAGE_NAME = "com.android.ivacy";
+    }
 
     @Inject
     public RemoteDataSource(Context context, IvacyApi mApi) {
         this.mApi = mApi;
         this.context = context;
-        mApiUrls = ApiUrls.getInstance(context);
-        ApiUrls.setInstance(context, mApiUrls);
     }
 
-    private boolean isNetworkConnected() {
-        ConnectivityManager cm = (ConnectivityManager) AppController.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
+    @SuppressLint("RestrictedApi")
+    public void postApiWebRequest(@NonNull String baseUrl,
+                                  @NonNull String urlEndpoint,
+                                  HashMap<String, String> headers,
+                                  @NonNull String params,
+                                  @NonNull GeneralCallback callback, boolean retry) {
+        checkNotNull(callback, "callback cannot be null");
+        String url = baseUrl + urlEndpoint;
+        mApi.postApiCall(
+                url
+                , headers
+                , params)
+                .enqueue(new Callback<ResponseBody>() {
+                    @Override
+                    public void onResponse(@NonNull Call<ResponseBody> call, @NonNull Response<ResponseBody> response) {
 
-        if (cm != null) {
-            return cm.getActiveNetworkInfo() != null;
-        } else {
-            return false;
-        }
+                        if (response.code() == 200) {
+                            Utilities.saveData(AppController.getInstance(), Constants.IVACY_LAST_SUCCESS_URL, baseUrl);
+                            callback.onSuccess(response);
+                        } else {// response is not 200
+                            if (retry) {
+                                List<Boolean> retryChk = new ArrayList<>();
+                                retryChk.add(0, false);
+                                postApiWebRequest(getRetryDomainUrl(baseUrl, AppController.getInstance(), retryChk), urlEndpoint, headers, params, callback, retryChk.get(0));
+                            } else {
+                                callback.onError(response.code(), response.message());
+                            }
+                        }
+
+
+                    }
+
+
+                    @Override
+                    public void onFailure(Call call, Throwable t) {
+                        if (t instanceof JsonDataException || t instanceof JsonEncodingException) {
+                            callback.onError(getLocalizedMessage(t));
+                        } else {
+                            if (!Utilities.connection(context) || !Utilities.isNetworkConnected()) {
+                                callback.onNetworkError(getLocalizedMessage(t));
+                            } else {
+                                if (retry) {
+                                    List<Boolean> retryChk = new ArrayList<>();
+                                    retryChk.add(0, false);
+                                    postApiWebRequest(getRetryDomainUrl(baseUrl, AppController.getInstance(), retryChk), urlEndpoint, headers, params, callback, retryChk.get(0));
+                                } else {
+                                    callback.onNetworkError(getLocalizedMessage(t));
+                                }
+                            }
+                        }
+                    }
+
+                });
     }
 
-    @Override
-    public void signUp(String email, String password, final ProgressDialog progress, @NonNull final GeneralCallback<UserModel> callback) {
+    @SuppressLint("RestrictedApi")
+    public void postApiWebRequestWithAuth(@NonNull String baseUrl,
+                                          @NonNull String urlEndpoint,
+                                          @NonNull String params,
+                                          @NonNull GeneralCallback callback, boolean retry) {
+        checkNotNull(callback, "callback cannot be null");
 
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
+        getAccessToken(baseUrl, new GeneralCallback<AccessToken>() {
+            @Override
+            public void onSuccess(AccessToken responseObject) {
+                postApiWebRequest(baseUrl,
+                        urlEndpoint,
+                        getIvacyHeaders(responseObject.getTokenType() + " " + responseObject.getAccessToken()),
+                        params,
+                        callback, retry);
 
             }
 
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
+            @Override
+            public void onError(String message) {
+                callback.onError(context.getString(R.string.authentication_failed));
+            }
+
+            @Override
+            public void onError(int code, String message) {
+                callback.onError(message);
+            }
+
+            @Override
+            public void onNetworkError(String message) {
+                callback.onNetworkError(message);
+            }
+        });
+
+    }
+
+    @SuppressLint("RestrictedApi")
+    public void getApiWebRequest(@NonNull String baseUrl,
+                                 @NonNull String urlEndpoint,
+                                 HashMap<String, String> headers,
+                                 @NonNull HashMap<String, String> params,
+                                 @NonNull GeneralCallback callback, boolean retry) {
+        checkNotNull(callback, "callback cannot be null");
+        String url = baseUrl + urlEndpoint;
+        mApi.getApiCall(url, headers, params)
+                .enqueue(new Callback<ResponseBody>() {
+                    @Override
+                    public void onResponse(@NonNull Call<ResponseBody> call, @NonNull Response<ResponseBody> response) {
+
+                        if (response.code() == 200) {
+
+                            if(!urlEndpoint.equals("")){
+                                Utilities.saveData(AppController.getInstance(), Constants.IVACY_LAST_SUCCESS_URL, baseUrl);
+                            }
+
+                            callback.onSuccess(response);
+                        } else {// response is not 200
+                            if (retry) {
+                                List<Boolean> retryChk = new ArrayList<>();
+                                retryChk.add(0, false);
+                                getApiWebRequest(getRetryDomainUrl(baseUrl, AppController.getInstance(), retryChk), urlEndpoint, headers, params, callback, retryChk.get(0));
+                            } else {
+                                callback.onError(response.code(), response.message());
+                            }
+                        }
+
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull Call call, @NonNull Throwable t) {
+
+                        if (t instanceof JsonDataException || t instanceof JsonEncodingException) {
+                            callback.onError(getLocalizedMessage(t));
+                        } else {
+                            if (!Utilities.connection(context) || !Utilities.isNetworkConnected()) {
+                                callback.onNetworkError(getLocalizedMessage(t));
+                            } else {
+                                if (retry) {
+                                    List<Boolean> retryChk = new ArrayList<>();
+                                    retryChk.add(0, false);
+                                    getApiWebRequest(getRetryDomainUrl(baseUrl, AppController.getInstance(), retryChk), urlEndpoint, headers, params, callback, retryChk.get(0));
+                                } else {
+                                    callback.onNetworkError(getLocalizedMessage(t));
+                                }
+                            }
+                        }
+
+                    }
+
+                });
+    }
+
+    @SuppressLint("RestrictedApi")
+    public void getApiWebRequestWithAuth(@NonNull String baseUrl,
+                                         @NonNull String urlEndpoint,
+                                         @NonNull HashMap<String, String> params,
+                                         @NonNull GeneralCallback callback, boolean retry) {
+        checkNotNull(callback, "callback cannot be null");
+
+        getAccessToken(baseUrl, new GeneralCallback<AccessToken>() {
+            @Override
+            public void onSuccess(AccessToken responseObject) {
+                getApiWebRequest(baseUrl,
+                        urlEndpoint,
+                        getIvacyHeaders(responseObject.getTokenType() + " " + responseObject.getAccessToken()),
+                        params,
+                        callback, retry);
 
             }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
 
+            @Override
+            public void onError(String message) {
+                callback.onError(context.getString(R.string.authentication_failed));
+            }
+
+            @Override
+            public void onError(int code, String message) {
+                callback.onError(message);
+            }
+
+            @Override
+            public void onNetworkError(String message) {
+                callback.onNetworkError(message);
+            }
+        });
+
+    }
+
+    public void getAccessToken(@NonNull String baseUrl, @NonNull final GeneralCallback<AccessToken> callback) {
+        boolean isValid;
+        final AccessToken accessToken = AccessToken.getInstance();
+        isValid = !isTimeExpired();
+        if (accessToken == null) isValid = true;
+        if (accessToken != null && isValid) {
+            callback.onSuccess(accessToken);
             return;
         }
 
         HashMap<String, String> params = new HashMap<>();
 
-        params.put(PRM_EMAIL, email);
-        params.put(PRM_PASSWORD, password);
-        if (Utilities.getSaveData(context, Constants.DEVICE_TOKEN) == null) {
-            params.put(PRM_DEVICE_TOKEN, "");
-        } else {
-            params.put(PRM_DEVICE_TOKEN, Utilities.getSaveData(context, Constants.DEVICE_TOKEN));
-        }
+        //params.put(PRM_SECRET_KEY, secretKey);
+        //params.put(PRM_GRANT_TYPE, isValid ? "secret" : "refresh");
+        //params.put(PRM_REFRESH_TOKEN, isValid ? "" : accessToken.getRefreshToken());
 
-        Call<UserResponse> call = mApi.signUp(mApiUrls.getUserSignup(), getGeneralParams(params));
-        call.enqueue(new Callback<UserResponse>() {
+        params.put(PRM_CLIENT_ID, StringsValues.getIVCClient());
+        params.put(PRM_CLIENT_SECRET,  StringsValues.getIVCSecret());
+        params.put(PRM_SCOPE, StringsValues.getIVCScope());
+        params.put(PRM_GRANT_TYPE, isValid ? StringsValues.getIVCGrant() : PRM_REFRESH_TOKEN);
+        params.put(PRM_REFRESH_TOKEN, isValid ? "" : accessToken.getRefreshToken());
+
+        String plainText = new JSONObject(params).toString();
+
+        String encryptedText = GcmCryptoHelper.encrypt(plainText, GcmCryptoHelper.HexToByte(StringsValues.getHXK()), GcmCryptoHelper.HexToByte(StringsValues.getIVK())).replaceAll("[\\n\\t ]", "");
+
+        postApiWebRequest(baseUrl, ApiUrls.getInstance(context).getAuth_accessToken(), getIvacyHeaders(""), encryptedText, new GeneralCallback<Response<ResponseBody>>() {
             @Override
-            public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
+            public void onSuccess(Response<ResponseBody> responseObject) {
 
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
+                AccessTokenResponse response = Utilities.getObjectFromMoshi(getStringFromResponse(responseObject), AccessTokenResponse.class);
 
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body().getUserModel());
-                        else callback.onError(response.body().getHeader().getMessage());
+                if (response != null) {
+                    Header header = response.getHeader();
+                    if (header != null) {
+                        if (header.getCode() == 1) {
+
+                            if(response.getBody() != null && !TextUtils.isEmpty(response.getBody().getData())){
+
+                                String decryptedResponse = GcmCryptoHelper.decrypt(response.getBody().getData(), GcmCryptoHelper.HexToByte(StringsValues.getHXK()), GcmCryptoHelper.HexToByte(StringsValues.getIVK())).replaceAll("[\\n\\t ]", "");
+
+                                AccessToken accessTokenResponse = Utilities.getObjectFromMoshi(decryptedResponse, AccessToken.class);
+
+                                if(accessTokenResponse != null){
+                                    AccessToken.setInstance(accessTokenResponse);
+                                    saveCurrentTime(getCurrentTime());
+                                    callback.onSuccess(accessTokenResponse);
+                                } else {
+                                    onError("Data is null");
+                                }
+
+                            } else {
+                                onError("Body is null");
+                            }
+
+                        } else {
+                            onError(header.getMessage());
+                        }
                     } else {
-                        callback.onError(API_FAIL_ERROR);
+                        onError("Header is null");
                     }
+
                 } else {
-                    callback.onError(API_FAIL_ERROR);
+                    onError("Response is null");
                 }
+
             }
 
             @Override
-            public void onFailure(Call<UserResponse> call, Throwable t) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                callback.onNetworkError(t.getMessage());
+            public void onError(String message) {
+                callback.onError(message);
             }
-        });
 
+            @Override
+            public void onError(int code, String message) {
+                callback.onError(code, message);
+            }
+
+            @Override
+            public void onNetworkError(String message) {
+                callback.onNetworkError(message);
+            }
+        }, true);
 
     }
 
-    @Override
-    public void login(String userName, String password, ProgressDialog progress, @NonNull final GeneralCallback<UserModel> callback) {
+    private HashMap<String, String> getIvacyHeaders(String ivacyToken) {
+        HashMap<String, String> headers = new HashMap<String, String>();
 
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
+        headers.put(IvacyHeaders.IVACY_USER_AGENT, getIvacyUserAgent());
+        headers.put(IvacyHeaders.IVACY_APP_ID, getIvacyAppId());
+        headers.put(IvacyHeaders.PACKAGE, IvacyHeaders.PACKAGE_NAME);
 
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
+        if(!TextUtils.isEmpty(ivacyToken))
+            headers.put(IvacyHeaders.AUTHORIZATION, ivacyToken);
 
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
+        return headers;
+    }
 
-            return;
-        }
+    public HashMap<String, String> getAtomHeaders(String atomToken) {
+        HashMap<String, String> headers = new HashMap<String, String>();
+        headers.put(IvacyHeaders.X_ACCESS_TOKEN, atomToken);
+        return headers;
+    }
 
+    public static boolean isTimeExpired() {
+        Date lastTime = new Date(ACCESS_TOKEN_INIT_TIME);
+        Date currentTime = Calendar.getInstance().getTime();
+        Calendar calendar = new GregorianCalendar();
+        calendar.setTime(lastTime);
         try {
-            HashMap<String, String> params = new HashMap<>();
-            params.put(PRM_EMAIL, userName);
-            params.put(PRM_PASSWORD, password);
-            if (Utilities.getSaveData(context, Constants.DEVICE_TOKEN) == null) {
-                params.put(PRM_DEVICE_TOKEN, "");
+            if (AccessToken.getInstance() != null) {
+                calendar.add(GregorianCalendar.SECOND, AccessToken.getInstance().getExpiry());
             } else {
-                params.put(PRM_DEVICE_TOKEN, Utilities.getSaveData(context, Constants.DEVICE_TOKEN));
+                calendar.add(GregorianCalendar.SECOND, 3600);
             }
+        } catch (Exception e) {
+            e.printStackTrace();
+            calendar.add(GregorianCalendar.SECOND, 3600);
+        }
+        lastTime = calendar.getTime();
+        return currentTime.after(lastTime);
+    }
 
-            mApi.login(mApiUrls.getUserLogin(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
-                @Override
-                public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
-                    if (response.isSuccessful()) {
-                        if (response.body()!=null && response.body().getHeader() != null) {
-                            if (response.body().getHeader().getCode() == 0) {
-                                callback.onSuccess(response.body().getUserModel());
-                            } else {
-                                callback.onError(response.body().getHeader().getMessage());
-                            }
-                        } else {
-                            callback.onError(API_FAIL_ERROR);
-                        }
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }
+    private void saveCurrentTime(long currentTimeMilliseconds) {
+        ACCESS_TOKEN_INIT_TIME = currentTimeMilliseconds;
+    }
 
-                @Override
-                public void onFailure(Call<UserResponse> call, Throwable t) {
-                    callback.onNetworkError(t.getMessage());
-                }
-            });
+    private long getCurrentTime() {
+        return Calendar.getInstance().getTime().getTime();
+    }
+
+    @NotNull
+    private String getStringFromResponse(Response<ResponseBody> responseObject) {
+        String strResponse = "";
+        try {
+            if (responseObject.body() != null) {
+                strResponse = responseObject.body().string();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return strResponse;
+    }
+
+    public static String getLocalizedMessage(Throwable t) {
+        String localizedMessage = "";
+        try {
+            if (t != null && t.getMessage()!=null) {
+                localizedMessage = t.getMessage();
+            }else if (t != null && t.getLocalizedMessage()!=null) {
+                localizedMessage = t.getLocalizedMessage();
+            }
         } catch (Exception e) {
 
         }
+        return localizedMessage;
     }
 
-    @Override
-    public void getAllChannels(@NonNull final GeneralCallback<ChannelsBean> callback) {
+    private String getIvacyAppId(){
 
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
+        if(Utilities.getSaveData(context, Constants.IAID) == null
+                || TextUtils.isEmpty(Utilities.getSaveData(context, Constants.IAID))){
+            Utilities.saveData(context, Constants.IAID, UUID.randomUUID().toString());
         }
 
-        HashMap<String, String> params = new HashMap<>();
-
-        if (Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP) != null) {
-            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
-        }
-
-        mApi.getAllChannels(mApiUrls.getAllChannels(), getGeneralParams(params)).enqueue(new Callback<ChannelsBean>() {
-            @Override
-            public void onResponse(Call<ChannelsBean> call, Response<ChannelsBean> response) {
-                if (response.isSuccessful())
-                    if (response.body()!=null && response.body().getHeader()!=null) {
-                        if(response.body().getHeader().getCode() == 1)
-                            callback.onSuccess(response.body());
-                        else
-                            callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-            }
-
-            @Override
-            public void onFailure(Call<ChannelsBean> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-
+        return Utilities.getSaveData(context, Constants.IAID);
     }
 
-
-    @Override
-    public void getAllEvents(@NonNull final GeneralCallback<EventsBean> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        if (Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP) != null) {
-            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
-        }
-
-        mApi.getAllEvents(mApiUrls.getHome_getMixpanelEvents(), getGeneralParams(params)).enqueue(new Callback<EventsBean>() {
-            @Override
-            public void onResponse(Call<EventsBean> call, Response<EventsBean> response) {
-                if (response.isSuccessful())
-                    if (response.body()!=null && response.body().getHeader()!=null) {
-                        if(response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else
-                            callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-            }
-
-            @Override
-            public void onFailure(Call<EventsBean> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-
-    }
-
-    @Override
-    public void getAllCountries(@NonNull GeneralCallback<CountriesBean> callback) {
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        if (Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP) != null) {
-            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, RemoteDataSource.PRM_TIME_STAMP));
-        }
-
-        mApi.getAllCountries(mApiUrls.getAllCountries(), getGeneralParams(params)).enqueue(new Callback<CountriesBean>() {
-            @Override
-            public void onResponse(Call<CountriesBean> call, Response<CountriesBean> response) {
-                if (response.isSuccessful())
-                    if (response.body()!=null && response.body().getHeader()!=null) {
-                        if(response.body().getHeader().getCode() == 1)
-                            callback.onSuccess(response.body());
-                        else
-                            callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-            }
-
-            @Override
-            public void onFailure(Call<CountriesBean> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-
-    }
-
-    @Override
-    public void appFeedBack(int iRating, String feedback, String clientId, final ProgressDialog progress, @NonNull final GeneralCallback<Header> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
+    private String getIvacyUserAgent(){
+        if(!TextUtils.isEmpty(Utilities.getSaveData(AppController.getInstance(), Constants.IVCUA))){
             try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
+                return CryptoHelper.decrypt(Utilities.getSaveData(AppController.getInstance(), Constants.IVCUA));
             } catch (Exception e) {
-
+                e.printStackTrace();
+                return ApiUrls.getInstance(context).getIvacy_useragent();
             }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        params.put(PRM_CLIENT_ID, clientId);
-        params.put(PRM_MESSAGE, feedback);
-        mApi.appFeedBack(mApiUrls.getAppFeedback(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
-            @Override
-            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception ignored) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body().getHeader());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MessageResponse> call, Throwable t) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void registerDevice(String deviceToken, String clientId, final ProgressDialog progress, @NonNull final GeneralCallback<Header> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        params.put(PRM_DEVICE_TOKEN, deviceToken);
-        params.put(PRM_CLIENT_ID, clientId);
-        mApi.registerDevice(mApiUrls.getUserRegisterDevice(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
-            @Override
-            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body().getHeader());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MessageResponse> call, Throwable t) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-
-    @Override
-    public void getProfile(String clientId, final ProgressDialog progress, @NonNull final GeneralCallback<UserModel> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        params.put(PRM_CLIENT_ID, clientId);
-        mApi.getProfile(mApiUrls.getUserProfile(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
-            @Override
-            public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body().getUserModel());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<UserResponse> call, Throwable t) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void forgotPassword(String email, final ProgressDialog progress, @NonNull final GeneralCallback<Header> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-        params.put(PRM_EMAIL, email);
-        mApi.forgotPassword(mApiUrls.getForgotPassword(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
-            @Override
-            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if(response.body()!=null && response.body().getHeader()!=null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body().getHeader());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MessageResponse> call, Throwable t) {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void createTicketInZendesk(String clientId, String message, final ProgressDialog progress, @NonNull final GeneralCallback<MessageResponse> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        params.put(PRM_CLIENT_ID, clientId);
-        params.put(PRM_EMAIL, Utilities.getSaveData(context, Constants.EMAIL_ID));
-        //params.put("sSubject", "adas");
-        //params.put("sFirstName", "wqew");
-        params.put(PRM_BODY, message);
-        mApi.createTicketInZendesk(mApiUrls.getCreateTicketInZendesk(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
-            @Override
-            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-                if (response.isSuccessful()) {
-                    if(response.body()!=null && response.body().getHeader()!=null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MessageResponse> call, Throwable t) {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void getProductPlans(String clientId, String currency, final ProgressDialog progress, @NonNull final GeneralCallback<ProductPlanResponse> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-        if (!TextUtils.isEmpty(clientId)) {
-            params.put(PRM_CLIENT_ID, clientId);
-        }
-        params.put(PRM_CURRENCY, currency);
-        mApi.getProductPlans(mApiUrls.getProductPlans(), getGeneralParams(params)).enqueue(new Callback<ProductPlanResponse>() {
-            @Override
-            public void onResponse(Call<ProductPlanResponse> call, Response<ProductPlanResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader()!=null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ProductPlanResponse> call, Throwable t) {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void getHelpContent(final @NonNull GeneralCallback<HelpContentResponse> callback) {
-
-        try {
-            InputStream helpInputStream = context.getAssets().open("json/help_content.json");
-            String content = Utilities.convertStreamToString(helpInputStream);
-            if (!TextUtils.isEmpty(content)) {
-                Gson gson = new GsonBuilder().serializeNulls().create();
-                HelpContentResponse response = gson.fromJson(content, HelpContentResponse.class);
-                callback.onSuccess(response);
-            }
-        }catch (Exception e){
-
-        }
-
-//        if (!Utilities.connection(context) || !isNetworkConnected()) {
-//
-//            return;
-//        }
-//
-//        HashMap<String, String> params = new HashMap<>();
-//
-//        if (Utilities.getSaveData(context, "HelpContentTimeStamp") != null) {
-//            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, "HelpContentTimeStamp"));
-//        }
-//
-//        mApi.getHelpContent(mApiUrls.getHelpContent(), getGeneralParams(params)).enqueue(new Callback<HelpContentResponse>() {
-//            @Override
-//            public void onResponse(Call<HelpContentResponse> call, Response<HelpContentResponse> response) {
-//                if (response.isSuccessful()) {
-//                    if (response.body()!=null && response.body().getHeader()!=null) {
-//                        if (response.body().getHeader().getCode() == 0)
-//                            callback.onSuccess(response.body());
-//                        else callback.onError(response.body().getHeader().getMessage());
-//                    }else{
-//                        callback.onError(API_FAIL_ERROR);
-//                    }
-//                }else{
-//                    callback.onError(API_FAIL_ERROR);
-//                }
-//            }
-//
-//            @Override
-//            public void onFailure(Call<HelpContentResponse> call, Throwable t) {
-//                callback.onNetworkError(t.getMessage());
-//            }
-//        });
-    }
-
-    @Override
-    public void addPayLoader(String iClientId, int iPackagePeriod, int iProductId, String sPayloaderHash, String sVersion, String sDeviceId, String sDeviceToken, final ProgressDialog progress, HashMap<String, String> params, final @NonNull GeneralCallback<MessageResponse> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-
-        if (progress != null) {
-            progress.show();
-        }
-        params.put(PRM_CLIENT_ID, iClientId);
-        params.put(PRM_PACKAGE_PERIOD, String.valueOf(iPackagePeriod));
-        params.put(PRM_PRODUCT_ID, String.valueOf(iProductId));
-        params.put(PRM_PAYLOADER_HASH, sPayloaderHash);
-        params.put(PRM_APP_VERSION, sVersion);
-        params.put(PRM_DEVICE_ID, sDeviceId);
-        params.put(PRM_DEVICE_TOKEN, sDeviceToken);
-        mApi.addPayLoader(mApiUrls.getProductPlans(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
-            @Override
-            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<MessageResponse> call, Throwable t) {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void addPayment(String iClientId, int iPackagePeriod, double dPackagePrice, int iProductId, String sPackageCurrency, String sTransactionId, double dTransactionPrice, String sTransactionCurrency, String sPaymentSignature, String sPayloaderHash, String sDumpData, String sVersion, String sSKU, final ProgressDialog progress, final @NonNull GeneralCallback<UserResponse> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-
-
-        HashMap<String, String> params = new HashMap<>();
-        params.put(PRM_CLIENT_ID, iClientId);
-        params.put(PRM_PACKAGE_PERIOD, String.valueOf(iPackagePeriod));
-        params.put(PRM_PACKAGE_PRICE, String.valueOf(dPackagePrice));
-        params.put(PRM_PRODUCT_ID, String.valueOf(iProductId));
-        params.put(PRM_PACKAGE_CURRENCY, sPackageCurrency);
-        params.put(PRM_TRANSACTION_ID, sTransactionId);
-        params.put(PRM_TRANSACTION_PRICE, String.valueOf(dTransactionPrice));
-        params.put(PRM_TRANSACTION_CURRENCY, sTransactionCurrency);
-        params.put(PRM_PAYMENT_SIGNATURE, sPaymentSignature);
-        params.put(PRM_DUMP_DATA, sDumpData);
-        params.put(PRM_PAYLOADER_HASH, sPayloaderHash);
-        params.put(PRM_APP_VERSION, sVersion);
-        params.put(PRM_SKU, sSKU);
-        mApi.addPayment(mApiUrls.getAddPayment(), getGeneralParams(params)).enqueue(new Callback<UserResponse>() {
-            @Override
-            public void onResponse(Call<UserResponse> call, Response<UserResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if(response.body()!=null && response.body().getHeader()!=null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<UserResponse> call, Throwable t) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void verifyGuid(String guid, final ProgressDialog progress, @NonNull final GeneralCallback<GuidResponse> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                if (progress != null) {
-                    progress.dismiss();
-                }
-            } catch (Exception e) {
-
-            }
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        params.put(PRM_CLIENT_ID, Utilities.getSaveData(context, Constants.CLIENT_ID));
-        params.put(PRM_GUID, guid);
-        mApi.verifyGuid(mApiUrls.getVerifyGUID(), getGeneralParams(params)).enqueue(new Callback<GuidResponse>() {
-            @Override
-            public void onResponse(Call<GuidResponse> call, Response<GuidResponse> response) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader()!=null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                }else{
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<GuidResponse> call, Throwable t) {
-                try {
-                    if (progress != null) {
-                        progress.dismiss();
-                    }
-                } catch (Exception e) {
-
-                }
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void captureQRCode(String sQRCode, String sAppVersion, String sDeviceToken, final ProgressDialog progress, @NonNull final GeneralCallback<Header> callback) {
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        params.put(PRM_QRCODE, sQRCode);
-        if(sDeviceToken == null){
-            params.put(PRM_DEVICE_TOKEN, "");
-        }else{
-            params.put(PRM_DEVICE_TOKEN, sDeviceToken);
-        }
-
-        params.put(PRM_APPS_VERSION, sAppVersion);
-        mApi.captureQRCode(mApiUrls.getCaptureQrCode(), getGeneralParams(params)).enqueue(new Callback<MessageResponse>() {
-            @Override
-            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
-
-                if (response.isSuccessful()) {
-
-                        if (response.body() != null && response.body().getHeader() != null) {
-                            if (response.body().getHeader().getCode() == 0) {
-                                callback.onSuccess(response.body().getHeader());
-
-                            } else {
-                                callback.onError(response.body().getHeader().getMessage());
-                            }
-                        }else{
-                            callback.onError(API_FAIL_ERROR);
-                        }
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-            }
-
-            @Override
-            public void onFailure(Call<MessageResponse> call, Throwable t) {
-
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void getQRCodeVerificationStatus(String sQRCode,final @NonNull GeneralCallback<QRCodeVerificationStatusResponse> callback) {
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            callback.onNetworkError(context.getString(R.string.connect_internet_message));
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-        params.put(PRM_QRCODE, sQRCode);
-
-        mApi.getQRCodeVerificationStatus(mApiUrls.getGetQRCodeVerificationStatus(), getGeneralParams(params)).enqueue(new Callback<QRCodeVerificationStatusResponse>() {
-            @Override
-            public void onResponse(Call<QRCodeVerificationStatusResponse> call, Response<QRCodeVerificationStatusResponse> response) {
-                if (response.isSuccessful()) {
-                        if (response.body() != null && response.body().getHeader() != null) {
-                            if (response.body().getHeader().getCode() == 0) {
-                                callback.onSuccess(response.body());
-
-                            } else {
-                                callback.onError(response.body().getHeader().getMessage());
-                            }
-                        }else{
-                            callback.onError(API_FAIL_ERROR);
-                        }
-                    }else{
-                        callback.onError(API_FAIL_ERROR);
-                    }
-
-            }
-
-            @Override
-            public void onFailure(Call<QRCodeVerificationStatusResponse> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void getLocationFromIP(String ip, final @NonNull GeneralCallback<IpToLocationResponse> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-    }
-
-    @Override
-    public void generatePSK(HashMap<String, String> params, @NonNull final GeneralCallback<PskModel> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-
-        mApi.generatePSK(mApiUrls.getGeneratePsk(), getGeneralParams(params)).enqueue(new Callback<PSKResponse>() {
-            @Override
-            public void onResponse(Call<PSKResponse> call, Response<PSKResponse> response) {
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body().getPsk());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<PSKResponse> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void getServer(String type, HashMap<String, String> params, @NonNull GeneralCallback<Server> callback) {
-
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-
-        mApi.getServer(mApiUrls.getServer(),"test",  getGeneralParams(params)).enqueue(new Callback<ServerResponse>() {
-            @Override
-            public void onResponse(Call<ServerResponse> call, Response<ServerResponse> response) {
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 1)
-                            callback.onSuccess(response.body().getServer());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ServerResponse> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void getChannelServer(HashMap<String, String> params, @NonNull GeneralCallback<Server> callback) {
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-        mApi.getChannelServer(mApiUrls.getChannelServer(),"test", getGeneralParams(params)).enqueue(new Callback<ServerResponse>() {
-            @Override
-            public void onResponse(Call<ServerResponse> call, Response<ServerResponse> response) {
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 1)
-                            callback.onSuccess(response.body().getServer());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ServerResponse> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    @Override
-    public void checkForUpdate(@NonNull final GeneralCallback<CheckUpdateResponse> callback) {
-        if (!Utilities.connection(context) || !isNetworkConnected()) {
-            try {
-                Utilities.toast(context, context.getString(R.string.connect_internet_message));
-            } catch (Exception e) {
-
-            }
-            return;
-        }
-
-        HashMap<String, String> params = new HashMap<>();
-
-        mApi.checkForUpdate(mApiUrls.getNotificationCheckForUpdate(), getGeneralParams(params)).enqueue(new Callback<CheckUpdateResponse>() {
-            @Override
-            public void onResponse(Call<CheckUpdateResponse> call, Response<CheckUpdateResponse> response) {
-                if (response.isSuccessful()) {
-                    if (response.body()!=null && response.body().getHeader() != null) {
-                        if (response.body().getHeader().getCode() == 0)
-                            callback.onSuccess(response.body());
-                        else callback.onError(response.body().getHeader().getMessage());
-                    } else {
-                        callback.onError(API_FAIL_ERROR);
-                    }
-                } else {
-                    callback.onError(API_FAIL_ERROR);
-                }
-            }
-
-            @Override
-            public void onFailure(Call<CheckUpdateResponse> call, Throwable t) {
-                callback.onNetworkError(t.getMessage());
-            }
-        });
-    }
-
-    private HashMap<String, String> getGeneralParams(HashMap<String, String> params) {
-        String dateTime = getDateTime();
-
-        if (ISFIRETVSTICK || isAmazonDevice) {
-            params.put(PRM_DEVICE_TYPE, Constants.DEVICE_TYPE_FIRESTICK);
-        } else if (ISSONY) {
-            params.put(PRM_DEVICE_TYPE, Constants.DEVICE_TYPE_ANDROID_TV);
         } else {
-            params.put(PRM_DEVICE_TYPE, Constants.DEVICE_TYPE_ANDROID_TV);
+            return ApiUrls.getInstance(context).getIvacy_useragent();
         }
-
-        params.put(PRM_DEVICE_ID, getDeviceId());
-        params.put(PRM_APP_TYPE, Constants.APP_TYPE);
-        params.put(PRM_LOCALE, getLocale());
-        params.put(PRM_SIGNATURE, getSignature(dateTime));
-        params.put(PRM_DATETIME, dateTime);
-        params.put(PRM_APP_VERSION, Utilities.getAppVersion(context));
-        params.put(PRM_APPS_VERSION, Utilities.getAppVersion(context));
-
-        if (params.containsKey(PRM_CLIENT_ID))
-            params.put(PRM_TOKEN, getToken(params.get(PRM_CLIENT_ID)));
-
-        return params;
     }
 
-    public static String getDateTime() {
-        Date date = Calendar.getInstance().getTime();
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss", Locale.US);
-        return sdf.format(date);
-    }
+    String getRetryDomainUrl(@NonNull String baseUrl, @NonNull Context context, List<Boolean> retry) {
 
-    public static String getSignature(String dateTime) {
-        return md5(dateTime + StringsValues.getSignatureSalt());
-    }
-
-    public static String getToken(String clientId) {
-        return md5(clientId + StringsValues.getSignatureSalt());
-    }
-
-    public static String getLocale() {
-        return "en";//locale.toString();
-    }
-
-    @SuppressLint("HardwareIds")
-    public String getDeviceId() {
-        if (deviceId == null)
-//            generateDeviceId
-            deviceId = Settings.Secure.getString(context.getContentResolver(),
-                    Settings.Secure.ANDROID_ID);
-        return deviceId;
-    }
-
-    public static String md5(String s) {
-        try {
-            // Create MD5 Hash
-            MessageDigest digest = java.security.MessageDigest.getInstance("MD5");
-            digest.update(s.getBytes());
-            byte messageDigest[] = digest.digest();
-
-            // Create Hex String
-            StringBuilder hexString = new StringBuilder();
-            for (byte aMessageDigest : messageDigest) {
-                String h = Integer.toHexString(0xFF & aMessageDigest);
-                while (h.length() < 2)
-                    h = "0" + h;
-                hexString.append(h);
+        if(!TextUtils.isEmpty(Utilities.getSaveData(context, Constants.IVACY_LAST_SUCCESS_URL))){
+            if(Utilities.getSaveData(context, Constants.IVACY_LAST_SUCCESS_URL).equals(baseUrl)){
+                if(!baseUrl.equals(ApiUrls.getInstance(context).getBaseUrl())
+                        && !baseUrl.equals(ApiUrls.getInstance(context).getSecondary_base_url())){
+                    retry.set(0, true);
+                }
             }
-            return hexString.toString();
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
         }
-        return "";
+
+        if(!baseUrl.equals(ApiUrls.getInstance(context).getBaseUrl())){
+            //Log.e("RetryDomainUrl1", ApiUrls.getInstance(context).getBase_url());
+            return ApiUrls.getInstance(context).getBaseUrl();
+        }else if(!baseUrl.equals(ApiUrls.getInstance(context).getSecondary_base_url())) {
+            //Log.e("RetryDomainUrl2", ApiUrls.getInstance(context).getSecondary_base_url());
+            return ApiUrls.getInstance(context).getSecondary_base_url();
+        }
+
+        return baseUrl;
     }
+
 
 }

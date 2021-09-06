@@ -43,10 +43,6 @@ public class MixPanelHelper {
     private static String OPERATING_SYSTEM;
 
     private static String MODELNAME = android.os.Build.MODEL;
-    private static boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
-    private static boolean ISFIRETVSTICK = MODELNAME.equalsIgnoreCase("AFTM");
-    private static boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
-
 
     static {
         Field[] fields = Build.VERSION_CODES.class.getFields();
@@ -128,17 +124,7 @@ public class MixPanelHelper {
                     properties.put(EventProperties.VpnStatus, "Disconnected");
                 }
 
-                if (ISFIRETVSTICK || isAmazonDevice) {
-                    if(ISFIRETVSTICK){
-                        properties.put(EventProperties.DeviceType, Constants.DEVICE_TYPE_FIRESTICK);
-                    }else{
-                        properties.put(EventProperties.DeviceType, Constants.DEVICE_TYPE_FIRETV);
-                    }
-                } else if (ISSONY) {
-                    properties.put(EventProperties.DeviceType, Constants.DEVICE_TYPE_ANDROID_TV_SONY);
-                } else {
-                    properties.put(EventProperties.DeviceType, Constants.DEVICE_TYPE_ANDROID_TV);
-                }
+                properties.put(EventProperties.DeviceType, Constants.getDeviceType());
 
                 properties.put(EventProperties.VersionAndroid, Utilities.getAppVersion(context));
                 properties.put(EventProperties.OperatingSystem, OPERATING_SYSTEM);

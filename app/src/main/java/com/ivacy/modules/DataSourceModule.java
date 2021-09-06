@@ -17,8 +17,8 @@ public class DataSourceModule {
 
     @Provides
     @Singleton
-    RemoteDataSource remoteDataSource(Context context, IvacyApi apiInterface) {
-        return new RemoteDataSource(context, apiInterface);
+    RemoteDataSource remoteDataSource(Context context, IvacyApi ivacyApi) {
+        return new RemoteDataSource(context, ivacyApi);
     }
 
     @Provides
@@ -29,8 +29,8 @@ public class DataSourceModule {
 
     @Provides
     @Singleton
-    IvacyRepository ivacyRepository(RemoteDataSource tasksRemoteDataSource, LocalDataSource taskslocalDataSource) {
-        return new IvacyRepository(tasksRemoteDataSource, taskslocalDataSource);
+    IvacyRepository ivacyRepository(RemoteDataSource tasksRemoteDataSource, LocalDataSource taskslocalDataSource, Context context) {
+        return new IvacyRepository(tasksRemoteDataSource, taskslocalDataSource, context);
     }
 
 

@@ -9,7 +9,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 
-
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -19,6 +18,7 @@ import com.github.nitrico.fontbinder.FontBinder;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.ivacy.AppController;
 import com.ivacy.R;
+import com.ivacy.common.Utilities;
 import com.ivacy.common.fragments.AlertDialogFragment;
 import com.ivacy.common.fragments.DialogClickListener;
 import com.ivacy.common.fragments.DialogListener;
@@ -50,14 +50,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         FirebaseAnalytics.getInstance(this);
-
         AppController.get(this).getComponent().injectActionBarActivity(this);
-        //Thread.setDefaultUncaughtExceptionHandler(new ExceptionHandler(this));
-/*
-        getWindow().setBackgroundDrawableResource(R.drawable.bg_default);
-        getFragmentManager().addOnBackStackChangedListener(mOnBackStackChangedListener);
-        initializeLogging();
-*/
 
         progressDailog = new ProgressDialog(BaseActionBarActivity.this);
         progressDailog.setProgressStyle(R.style.MyAlertDialogStyle);

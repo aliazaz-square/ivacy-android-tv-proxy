@@ -1,8 +1,10 @@
 package com.ivacy.ui;
 
 import android.graphics.Bitmap;
+import android.os.Build;
 
 import com.ivacy.R;
+import com.ivacy.common.mixpanel.MixPanelHelper;
 
 /**
  * Created by asad on 3/9/17.
@@ -19,9 +21,27 @@ public final class Constants {
     public final static String PURPOSE_ID = "purpose_id";
     public final static String API_URLS = "ivacy_api_urls";
     public final static String FEEDBACK_POLICY = "feedback_policy";
+    public final static String AppsFlyerCD = "apps_flyer_cd";
 
 
-    //public final static String CONNECTION_PROFILE = "connection_profile";
+    private static String MODELNAME = android.os.Build.MODEL;
+    private static boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
+    private static boolean ISFIRETVSTICK = MODELNAME.equalsIgnoreCase("AFTM");
+    private static boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
+
+    public static String getDeviceType() {
+        if (ISFIRETVSTICK || isAmazonDevice) {
+            if(ISFIRETVSTICK){
+                return DEVICE_TYPE_FIRESTICK;
+            }else{
+                return DEVICE_TYPE_FIRETV;
+            }
+        } else if (ISSONY) {
+            return DEVICE_TYPE_ANDROID_TV_SONY;
+        } else {
+            return DEVICE_TYPE_ANDROID_TV;
+        }
+    }
 
     public static Bitmap COUNTRY_BG = null;
     public final static String DEVICE_TYPE = "android";
@@ -115,5 +135,11 @@ public final class Constants {
 
     public static final String LAST_CONNECTED_TIME = "lastConnectedTime";
     public static final String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS";
+
+    public static final String IVACY_LAST_SUCCESS_URL = "ivacy_last_success_url";
+
+    public final static String IAID = "ivacy_IAID";
+
+    public final static String IVCUA = "ivacy_IVCUA";
 
 }
