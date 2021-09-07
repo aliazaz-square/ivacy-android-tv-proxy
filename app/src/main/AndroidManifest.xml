@@ -57,7 +57,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="allowBackup">
-        <activity android:name=".uiTV.authentication.signup.SignupActivity"></activity>
+
         <activity
             android:name=".ui.language.LanguageActivity"
             android:screenOrientation="portrait" />
@@ -74,7 +74,7 @@
         <activity
             android:name=".ui.forceupdate.ForceUpdateActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Translucent"></activity> <!-- <service -->
+            android:theme="@style/Theme.AppCompat.Translucent" /> <!-- <service -->
         <!-- android:name="com.purevpn.ikslibrary.SinkholeService" -->
         <!-- android:label="@string/app_name" -->
         <!-- android:permission="android.permission.BIND_VPN_SERVICE"> -->
@@ -153,40 +153,45 @@
         <activity
             android:name=".uiTV.main.MainTVActivity"
             android:screenOrientation="landscape"
-            android:theme="@style/AppThemeMainActivity"></activity>
+            android:theme="@style/AppThemeMainActivity" />
+        <activity android:name=".uiTV.pricing.PricingTVActivity"
+            android:screenOrientation="landscape"/>
         <activity
             android:name=".uiTV.profile.ProfileTVActivity"
-            android:screenOrientation="landscape"></activity>
+            android:screenOrientation="landscape" />
         <activity
             android:name=".uiTV.aboutivacy.AboutIvacyTVActivity"
-            android:screenOrientation="landscape"></activity>
+            android:screenOrientation="landscape" />
         <activity
             android:name=".uiTV.help.HelpTVActivity"
-            android:screenOrientation="landscape"></activity>
+            android:screenOrientation="landscape" />
         <activity
             android:name=".uiTV.authentication.resetpassword.ResetPasswordTVActivity"
             android:screenOrientation="landscape"
-            android:windowSoftInputMode="adjustPan|stateHidden"></activity>
+            android:windowSoftInputMode="adjustPan|stateHidden" />
         <activity
             android:name=".uiTV.supportTicket.SupportTicketTVActivity"
             android:screenOrientation="landscape"
-            android:windowSoftInputMode="adjustPan|stateHidden"></activity>
+            android:windowSoftInputMode="adjustPan|stateHidden" />
         <activity
             android:name=".uiTV.feedback.FeedbackTVActivity"
             android:screenOrientation="landscape"
-            android:windowSoftInputMode="adjustPan|stateHidden"></activity>
+            android:windowSoftInputMode="adjustPan|stateHidden" />
         <activity
             android:name=".uiTV.authentication.login.LoginTVActivity"
             android:screenOrientation="landscape"
-            android:windowSoftInputMode="adjustResize|stateHidden"></activity>
+            android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
             android:name=".uiTV.location.LocationTVActivity"
             android:screenOrientation="landscape"
-            android:theme="@style/AppThemeTvLocation"></activity>
+            android:theme="@style/AppThemeTvLocation" />
         <activity
             android:name=".uiTV.channels.ChannelsTVActivity"
             android:screenOrientation="landscape"
             android:theme="@style/AppThemeTvLocation" />
+        <activity
+            android:name=".uiTV.authentication.signup.SignUpActivity"
+            android:screenOrientation="landscape" />
     </application>
 
 </manifest>

@@ -96,6 +96,9 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
     public void initProfileAccount() {
         String clientId = Utilities.getSaveData(activity, Constants.CLIENT_ID);
 
+        if (clientId == null)
+            return;
+
         if (!Utilities.connection(activity) || !Utilities.isNetworkConnected()) {
             Utilities.toast(activity, activity.getString(R.string.connect_internet_message));
             return;

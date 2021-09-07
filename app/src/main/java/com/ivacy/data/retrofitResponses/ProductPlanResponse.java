@@ -17,7 +17,7 @@ public class ProductPlanResponse implements Parcelable
     private Header header;
     @SerializedName("body")
     @Expose
-    private Body body;
+    private ProductBody body;
     public final static Creator<ProductPlanResponse> CREATOR = new Creator<ProductPlanResponse>() {
 
 
@@ -37,7 +37,7 @@ public class ProductPlanResponse implements Parcelable
 
     protected ProductPlanResponse(Parcel in) {
         this.header = ((Header) in.readValue((Header.class.getClassLoader())));
-        this.body = ((Body) in.readValue((Body.class.getClassLoader())));
+        this.body = (ProductBody) in.readValue((Body.class.getClassLoader()));
     }
 
     public ProductPlanResponse() {
@@ -51,11 +51,11 @@ public class ProductPlanResponse implements Parcelable
         this.header = header;
     }
 
-    public Body getBody() {
+    public ProductBody getBody() {
         return body;
     }
 
-    public void setBody(Body body) {
+    public void setBody(ProductBody body) {
         this.body = body;
     }
 

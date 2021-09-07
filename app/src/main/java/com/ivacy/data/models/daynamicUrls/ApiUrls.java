@@ -27,15 +27,15 @@ public class ApiUrls {
     String password_forgotPassword = "forgotPassword";
     String notification_checkForUpdate = "applications/updates";
     String home_getAllData = "getAllData";
-    String home_createTicketInZendesk = "createTicketInZendesk";
+    String home_createTicketInZendesk = "applications/createTicketInZendesk";
     String home_generatePsk = "generatePsk";
     String home_getHelpContent = "applications/help-content/list";
     String feedback_appFeedback = "applications/feedback";
     String capture_qrcode = "applications/captureQRCode";
-    String getQRCodeVerificationStatus = "getQRCodeVerificationStatus";
-    String home_getAllChannels = "proxy/v1/channels";
-    String home_getAllCountries = "proxy/v1/countries";
-    String home_getServer = "proxy/v1/server";
+    String getQRCodeVerificationStatus = "applications/getQRCodeVerificationStatus";
+    String home_getAllChannels = "applications/proxy-channels";
+    String home_getAllCountries = "applications/proxy-countries";
+    String home_getServer = "applications/proxy-server";
     String home_getChannelServer = "proxy/v1/netflix";
 
     String//User Agent

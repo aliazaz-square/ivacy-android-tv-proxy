@@ -73,10 +73,6 @@ public class AppController extends MultiDexApplication {
     public void onCreate() {
         super.onCreate();
 
-        Thread.setDefaultUncaughtExceptionHandler((paramThread, paramThrowable) ->
-                Log.e("UncaughtOnAppController", paramThrowable.getMessage())
-        );
-
         try {
             mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey());
             MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable
+            name="context"
+            type="android.content.Context" />
+        <variable
+            name="pricingList"
+            type="com.ivacy.uiTV.pricing.pricingListBinder.PricingBinderList" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#ffffff"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ListView
+                android:id="@+id/list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@null"
+                android:dividerHeight="1dp"
+                android:layout_marginTop="@dimen/m_medium_margin"
+                android:scrollbarSize="2dp"
+                android:scrollbarThumbVertical="@null"/>
+
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</layout>

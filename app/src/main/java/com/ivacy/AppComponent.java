@@ -13,11 +13,13 @@ import com.ivacy.ui.language.LanguageActivity;
 import com.ivacy.ui.main.quickConnect.QuickConnectFragment;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 import com.ivacy.uiTV.authentication.resetpassword.ResetPasswordTVActivity;
+import com.ivacy.uiTV.authentication.signup.SignUpActivity;
 import com.ivacy.uiTV.channels.ChannelsTVActivity;
 import com.ivacy.uiTV.feedback.FeedbackTVActivity;
 import com.ivacy.uiTV.help.HelpTVActivity;
 import com.ivacy.uiTV.location.LocationTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
+import com.ivacy.uiTV.pricing.PricingTVActivity;
 import com.ivacy.uiTV.profile.ProfileTVActivity;
 import com.ivacy.uiTV.splash.SplashTVActivity;
 import com.ivacy.uiTV.supportTicket.SupportTicketTVActivity;
@@ -60,4 +62,7 @@ public interface AppComponent {
 
     void injectChannelsTVActivity(ChannelsTVActivity activity);
 
+    void injectSignUpActivity(SignUpActivity signUpActivity);
+
+    void injectPricingTVActivity(PricingTVActivity activity);
 }

@@ -5,6 +5,7 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -1009,6 +1010,7 @@ public class IvacyRepository {
             @Override
             public void onSuccess(Response<ResponseBody> responseObject) {
 
+                Log.e("responseObject", getStringFromResponse(responseObject));
                 ProductPlanResponse response = Utilities.getObjectFromMoshi(getStringFromResponse(responseObject), ProductPlanResponse.class);
 
                 if (response != null) {

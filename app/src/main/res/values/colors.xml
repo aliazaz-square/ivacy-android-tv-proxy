@@ -25,6 +25,7 @@
 
     <color name="black">#000000</color>
     <color name="white">#ffffff</color>
+    <color name="dark_gray">#6b6b6b</color>
 
 
     <color name="logo_light_blue_color">#29D9FF</color>
@@ -38,7 +39,10 @@
     <color name="orange_color">#F27624</color>
     <color name="green_color">#007f00</color>
 
+    <color name="dark_yellow">#ffb000</color>
+    <color name="light_yellow">#ecff00</color>
 
+    <color name="pricing_gray">#787b7c</color>
 
 
 </resources>

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/headingLay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvStartTrial"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:font='@{"Mont-Bold"}'
+            android:layout_marginRight="@dimen/mid_margin"
+            android:layout_marginLeft="@dimen/mid_margin"
+            android:layout_marginTop="@dimen/medium_margin"
+            android:layout_marginBottom="@dimen/medium_margin"
+            android:gravity="center"
+            android:layout_gravity="center_horizontal"
+            android:textColor="#000000"
+            android:textSize="@dimen/medium_font" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="@dimen/m_large_margin"
+            android:layout_marginLeft="@dimen/m_large_margin"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2.0"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.0"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_smart_connect_xxxhdpi"
+                        android:layout_margin="@dimen/small_margin"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:font='@{"Mont-SemiBold"}'
+                        android:layout_gravity="center_vertical"
+                        android:text="@string/smart_connect"
+                        android:textColor="@color/pricing_gray"
+                        android:textSize="@dimen/small_font"  />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:layout_marginLeft="@dimen/tiny_margin"
+                    android:layout_marginRight="@dimen/medium_margin"
+                    android:background="@color/light_grey_bg"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.0"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_support_xxxhdpi"
+                        android:layout_margin="@dimen/small_margin"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:font='@{"Mont-SemiBold"}'
+                        android:layout_gravity="center_vertical"
+                        android:text="@string/support_txt"
+                        android:textColor="@color/pricing_gray"
+                        android:textSize="@dimen/small_font"  />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="@dimen/small_margin"
+                android:layout_marginRight="@dimen/small_margin"
+                android:background="@color/light_grey_bg"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2.0"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.0"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_servers_xxxhdpi"
+                        android:layout_margin="@dimen/small_margin"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:font='@{"Mont-SemiBold"}'
+                        android:layout_gravity="center_vertical"
+                        android:text="@string/thousand_servers"
+                        android:textColor="@color/pricing_gray"
+                        android:textSize="@dimen/small_font"  />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="@dimen/small_margin"
+                    android:layout_marginLeft="@dimen/tiny_margin"
+                    android:layout_marginRight="@dimen/medium_margin"
+                    android:background="@color/light_grey_bg"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.0"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_no_logs_xxxhdpi"
+                        android:layout_margin="@dimen/small_margin"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:font='@{"Mont-SemiBold"}'
+                        android:layout_gravity="center_vertical"
+                        android:text="@string/no_logs_policy"
+                        android:textColor="@color/pricing_gray"
+                        android:textSize="@dimen/small_font"  />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/medium_margin"
+            android:layout_marginLeft="@dimen/m_medium_margin"
+            android:layout_marginRight="@dimen/m_medium_margin"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:src="@drawable/left_sep_tick" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:font='@{"Mont-SemiBold"}'
+                android:gravity="center"
+                android:lineSpacingExtra="1dp"
+                android:text="@string/auto_recurring_desc"
+                android:layout_gravity="center_horizontal"
+                android:textColor="#000000"
+                android:textSize="@dimen/x_small_font" />
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:src="@drawable/right_sep_tick" />
+
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+
+</layout>

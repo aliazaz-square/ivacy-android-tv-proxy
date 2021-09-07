@@ -31,6 +31,7 @@ import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.main.MainActivityContract;
 import com.ivacy.ui.main.MainActivityPresenter;
+import com.ivacy.uiTV.authentication.signup.SignUpActivity;
 import com.squareup.picasso.Picasso;
 
 import javax.inject.Inject;
@@ -55,6 +56,9 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
     boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
 
     private Tracker mTracker;
+
+    public static void updateDrawerHeader(SignUpActivity mActivity) {
+    }
 
 
     @Override

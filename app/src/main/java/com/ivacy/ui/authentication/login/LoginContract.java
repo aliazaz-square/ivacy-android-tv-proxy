@@ -27,6 +27,7 @@ public class LoginContract {
     public interface Presenter extends BasePresenter {
         void onClickTvSignIn();
         void onClickTvForgotPass();
+        void onClickTvNavToSignup();
         void generateQRCode();
         void getQRCodeVerificationToLogin();
     }

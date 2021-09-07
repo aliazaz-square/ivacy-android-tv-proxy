@@ -9,6 +9,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
@@ -24,7 +25,6 @@ import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.Version;
 import com.ivacy.common.activities.BaseActionBarActivity;
-import com.ivacy.common.logger.Log;
 import com.ivacy.common.mixpanel.MixPanelHelper;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.UserModel;
@@ -38,6 +38,7 @@ import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.authentication.resetPassword.ResetPasswordActivity;
 import com.ivacy.uiTV.authentication.resetpassword.ResetPasswordTVActivity;
+import com.ivacy.uiTV.authentication.signup.SignUpActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 
@@ -234,6 +235,13 @@ public class LoginPresenter implements LoginContract.Presenter {
     @Override
     public void onClickTvForgotPass() {
         Intent intent = new Intent(mTvActivity, ResetPasswordTVActivity.class);
+        mTvActivity.startActivity(intent);
+        mTvActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
+    }
+
+    @Override
+    public void onClickTvNavToSignup() {
+        Intent intent = new Intent(mTvActivity, SignUpActivity.class);
         mTvActivity.startActivity(intent);
         mTvActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
     }

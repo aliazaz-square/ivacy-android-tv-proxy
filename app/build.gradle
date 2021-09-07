@@ -12,8 +12,8 @@ gradle.projectsEvaluated {
 
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion "29.0.3"
+    compileSdkVersion 30
+    buildToolsVersion "30.0.2"
 
     lintOptions {
         abortOnError false
@@ -36,7 +36,7 @@ android {
     defaultConfig {
         applicationId "com.ivacy"
         minSdkVersion 15
-        targetSdkVersion 29
+        targetSdkVersion 30
         versionCode 34
         versionName "5.0.8"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -151,6 +151,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    ndkVersion '22.1.7171670'
 
 //    configurations{
 //        all*.exclude module: 'okhttp'

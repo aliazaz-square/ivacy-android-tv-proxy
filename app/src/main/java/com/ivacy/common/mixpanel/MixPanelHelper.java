@@ -519,6 +519,13 @@ public class MixPanelHelper {
         return sdf.format(calendar.getTime());
     }
 
+    public static void trackSignUpEvent() {
+    }
+
+    public static void trackViewPaymentEvent() {
+
+    }
+
     @StringDef({})
     @Retention(RetentionPolicy.SOURCE)
     @interface EventProperties {

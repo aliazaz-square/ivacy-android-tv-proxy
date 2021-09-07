@@ -30,10 +30,13 @@ public final class Constants {
     private static boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
 
     public static String getDeviceType() {
+        if (true)
+            return "android";
+
         if (ISFIRETVSTICK || isAmazonDevice) {
-            if(ISFIRETVSTICK){
+            if (ISFIRETVSTICK) {
                 return DEVICE_TYPE_FIRESTICK;
-            }else{
+            } else {
                 return DEVICE_TYPE_FIRETV;
             }
         } else if (ISSONY) {
@@ -79,14 +82,14 @@ public final class Constants {
     public final static String PROFILE_RESPONSE = "resend_verify_response";
     public final static String SHOW_COACHMARK = "show_coachmark";
     public final static String FORCE_UPDATE = "force_update";
-    public final static String UPDATED_VERSION= "updated_version";
+    public final static String UPDATED_VERSION = "updated_version";
     public final static String APP_OPEN = "app_open";
     public final static String APP_LAUNCH_EVENT_CHK = "app_launch_event_chk";
     public final static String SUCCESSFUL_CONNCTED_COUNT = "connected_count";
 
     public final static String LOG_OUT_USER_FROM_APP = "log_out_user_from_app";
-    public final static String OLD_VERSION= "old_version";
-    public final static String NEW_VERSION= "new_version";
+    public final static String OLD_VERSION = "old_version";
+    public final static String NEW_VERSION = "new_version";
 
 
     public final static String MODE_ASSET_URL = "/default_moods/";
@@ -94,15 +97,15 @@ public final class Constants {
     public final static String COUNTRY_BG_ASSET_URL = "/country_backgrounds/";
     public final static String ITEM_ASSET_URL = "/default_category_items/";
 
-    public final static String SCREEN_DIMENSION= "screen_dimen";
+    public final static String SCREEN_DIMENSION = "screen_dimen";
 
     public final static String DIMEN_1080 = "1080";
-    public final static String DIMEN_1440= "1440";
-    public final static String DIMEN_720= "720";
-    public final static String DIMEN_480= "480";
-    public final static String DIMEN_1536= "1536";
+    public final static String DIMEN_1440 = "1440";
+    public final static String DIMEN_720 = "720";
+    public final static String DIMEN_480 = "480";
+    public final static String DIMEN_1536 = "1536";
 
-    public final static String CONNECTED_PROFILE= "CONNECTED_PROFILE";
+    public final static String CONNECTED_PROFILE = "CONNECTED_PROFILE";
 
     //Used in dailer xn api
     public final static String METHOD_TYPE = "json";
@@ -120,10 +123,10 @@ public final class Constants {
     public static final String IVACY_VPN_USERNAME = "pure_vpn_username";
     public static final String IVACY_VPN_PASSWORD = "pure_vpn_password";
     public static final String KEY_CUSTOM_PORT = "key_manual_port_number";
-    public static final String KEY_FIRST_LAUNCH = "first_launch" ;
-    public static final String KEY_FIRST_PROXY_LAUNCH = "first_proxy_launch" ;
+    public static final String KEY_FIRST_LAUNCH = "first_launch";
+    public static final String KEY_FIRST_PROXY_LAUNCH = "first_proxy_launch";
 
-    public static final String LOCAL_LOCATION = "LocalLocation" ;
+    public static final String LOCAL_LOCATION = "LocalLocation";
 
     public final static String NO_THANKS_CHK = "no_thanks_chk";
 

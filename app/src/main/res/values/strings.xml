@@ -266,5 +266,27 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="authentication_failed">Authentication Failed</string>
 
     <string name="something_went_wrong">Something went wrong, Please try again later!</string>
+    <string name="pass_match_error_mesg">Note: Password should be minimum 12 characters long with at least 1 number, 1 lowercase, 1 uppercase &amp; 1 special character: (!@#$%&amp;^_+{}.,).</string>
+    <string name="lbl_terms_label">By checking the box, you agree to our</string>
+    <string name="invalid_password">Invalid Password</string>
+    <string name="nav_to_signup_label"><u>Don’t have an account? SIGN UP!</u></string>
+    <string name="free_trial">FREE TRIAL</string>
+    <string name="network_error">Network Error</string>
 
+    <string name="smart_connect">Smart Connect</string>
+    <string name="support_txt">24/7 Support</string>
+    <string name="thousand_servers">1000+ Servers</string>
+    <string name="no_logs_policy">No Logs Policy</string>
+    <string name="auto_recurring_desc">All Plans Include Auto Recurring\nCancel Anytime, For Any Reason</string>
+    <string name="existing_user_login"><u>Existing User? Login</u></string>
+
+
+    <string name="trial_desc_start">Start free</string>
+    <string name="trial_desc_end">days trial</string>
+
+    <string name="trial_desc2_start">Start</string>
+    <string name="trial_desc2_end">days free trial</string>
+
+    <string name="trial_desc3_start">You won\'t be charged for</string>
+    <string name="trial_desc3_end">days. Cancel anytime.</string>
 </resources>

@@ -44,6 +44,8 @@ public class ConnectionProfile implements Serializable {
 
     private int iSubscriptionId;
 
+    private int isTrialAvailable;
+
     public static ConnectionProfile getConnectingProfile() {
         if (connectionProfile == null) {
             connectionProfile = new ConnectionProfile();
@@ -202,5 +204,9 @@ public class ConnectionProfile implements Serializable {
         this.iSubscriptionId = iSubscriptionId;
         saveConnectionProfile();
 
+    }
+
+    public int getIsTrialAvailable() {
+        return isTrialAvailable;
     }
 }

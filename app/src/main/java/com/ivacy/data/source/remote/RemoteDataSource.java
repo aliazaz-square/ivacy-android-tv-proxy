@@ -77,10 +77,6 @@ public class RemoteDataSource {
 
     private static long ACCESS_TOKEN_INIT_TIME = 0;
 
-//    private static final String PRM_SECRET_KEY = "secretKey";
-//    private static final String PRM_GRANT_TYPE = "grantType";
-//    private static final String PRM_REFRESH_TOKEN = "refreshToken";
-
     private static final String PRM_CLIENT_ID = "client_id";
     private static final String PRM_CLIENT_SECRET = "client_secret";
     private static final String PRM_SCOPE = "scope";
@@ -130,10 +126,7 @@ public class RemoteDataSource {
                                 callback.onError(response.code(), response.message());
                             }
                         }
-
-
                     }
-
 
                     @Override
                     public void onFailure(Call call, Throwable t) {
