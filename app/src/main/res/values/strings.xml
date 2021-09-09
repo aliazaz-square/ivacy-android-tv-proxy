@@ -174,6 +174,7 @@
 
     <!-- Sign Up -->
     <string name="sign_up">Sign Up</string>
+    <string name="sign_up_now">Sign Up Now</string>
     <string name="confirm_password">Confirm Password</string>
     <string name="proceed_to_payment">Proceed To Payment</string>
     <string name="password_not_match">Password does not match</string>
@@ -266,5 +267,12 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="authentication_failed">Authentication Failed</string>
 
     <string name="something_went_wrong">Something went wrong, Please try again later!</string>
+    <string name="password_note"><![CDATA[Note: Password should be minimum 12 characters long with at least 1 number, 1 lowercase, 1 uppercase & 1 special character: (!@#$%^&*_+{}.,).]]></string>
+    <string name="subscribe_best_vpn">Subscribe To Award-Winning Best VPN</string>
+    <string name="no_logs_policy">No Logs Policy</string>
+    <string name="_3500_servers">3500+ Servers</string>
+    <string name="_24_7_support">24/7 Support</string>
+    <string name="recurring_cancel">All Plans Include Auto Recurring Cancel Anytime, For Any Reason</string>
+    <string name="plans_description"><![CDATA[All Plans unblock BBC iPlayer Disney+, Amazon Prime, Hulu & 7 major Netflix Regions including US, FR, JP,UK, Aus, De & Ca.]]></string>
 
 </resources>

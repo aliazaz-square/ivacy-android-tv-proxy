@@ -37,6 +37,7 @@ import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.authentication.resetPassword.ResetPasswordActivity;
 import com.ivacy.uiTV.authentication.resetpassword.ResetPasswordTVActivity;
+import com.ivacy.uiTV.authentication.signup.SignupTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
 import com.ivacy.uiTV.authentication.login.LoginTVActivity;
 
@@ -290,6 +291,15 @@ public class LoginPresenter implements LoginContract.Presenter {
         mTvActivity.startActivity(intent);
         mTvActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
     }
+
+
+    @Override
+    public void onClickTvSignUp() {
+        Intent intent = new Intent(mTvActivity, SignupTVActivity.class);
+        mTvActivity.startActivity(intent);
+        mTvActivity.overridePendingTransition(R.anim.enter, R.anim.exit);
+    }
+
 
     @Override
     public void generateQRCode() {

@@ -29,5 +29,6 @@ public class LoginContract {
         void onClickTvForgotPass();
         void generateQRCode();
         void getQRCodeVerificationToLogin();
+        void onClickTvSignUp();
     }
 }

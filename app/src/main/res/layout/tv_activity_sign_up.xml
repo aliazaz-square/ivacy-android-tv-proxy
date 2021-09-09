@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="callback"
+            type="android.view.View.OnClickListener" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/clBackground"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                tools:context=".uiTV.authentication.signup.SignupTVActivity">
+
+                <ImageView
+                    android:id="@+id/ivLogo"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="@dimen/large_margin"
+                    android:src="@drawable/img_logo"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/ivBack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/small_margin"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:onClick="@{(v) -> callback.onClick(v)}"
+                    android:src="@drawable/ic_back_vertor_32"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="400dp"
+                    android:layout_height="45dp"
+                    android:layout_marginLeft="@dimen/m_large_margin"
+                    android:layout_marginTop="@dimen/large_margin"
+                    android:layout_marginRight="@dimen/m_large_margin"
+                    android:layout_marginBottom="@dimen/small_margin"
+                    android:background="@drawable/selecter_edittext"
+                    android:drawableLeft="@drawable/ic_email"
+                    android:font='@{"Muli-Light"}'
+                    android:gravity="center"
+                    android:hint="@string/username"
+                    android:paddingLeft="@dimen/mid_margin"
+                    android:paddingRight="@dimen/mid_margin"
+                    android:singleLine="true"
+                    android:textColor="#000"
+                    android:textColorHint="#9f9f9f"
+                    android:textCursorDrawable="@drawable/color_cursor"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ivLogo" />
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="400dp"
+                    android:layout_height="45dp"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:layout_marginBottom="@dimen/small_margin"
+                    android:background="@drawable/selecter_edittext"
+                    android:drawableLeft="@drawable/ic_password"
+                    android:font='@{"Muli-Light"}'
+                    android:gravity="center"
+                    android:hint="@string/password"
+                    android:inputType="textPassword"
+                    android:paddingLeft="@dimen/mid_margin"
+                    android:paddingRight="@dimen/mid_margin"
+                    android:singleLine="true"
+                    android:textColor="#000"
+                    android:textColorHint="#9f9f9f"
+                    android:textCursorDrawable="@drawable/color_cursor"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etUsername" />
+
+
+                <EditText
+                    android:id="@+id/etConfirmPassword"
+                    android:layout_width="400dp"
+                    android:layout_height="45dp"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:layout_marginBottom="@dimen/small_margin"
+                    android:background="@drawable/selecter_edittext"
+                    android:drawableLeft="@drawable/ic_password"
+                    android:font='@{"Muli-Light"}'
+                    android:gravity="center"
+                    android:hint="@string/confirm_password"
+                    android:inputType="textPassword"
+                    android:paddingLeft="@dimen/mid_margin"
+                    android:paddingRight="@dimen/mid_margin"
+                    android:singleLine="true"
+                    android:textColor="#000"
+                    android:textColorHint="#9f9f9f"
+                    android:textCursorDrawable="@drawable/color_cursor"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etPassword" />
+
+                <TextView
+                    android:id="@+id/tvNote"
+                    android:layout_width="425dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="12sp"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:textColor="@color/orange_color"
+                    app:layout_constraintTop_toBottomOf="@id/etConfirmPassword"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:text="@string/password_note"/>
+
+                <Button
+                    android:id="@+id/btSignUp"
+                    android:layout_width="400dp"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:background="@drawable/gray_circle_background"
+                    android:clickable="false"
+                    android:font='@{"Muli-Regular"}'
+                    android:onClick="@{(v) -> callback.onClick(v)}"
+                    android:paddingLeft="@dimen/small_margin"
+                    android:paddingRight="@dimen/small_margin"
+                    android:text="@string/sign_up_now"
+                    android:textColor="#fff"
+                    android:textSize="@dimen/medium_font"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvNote" />
+
+                <ProgressBar
+                    android:id="@+id/pbSignUp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etConfirmPassword" />
+
+                <CheckBox
+                    android:id="@+id/cbTerms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/small_margin"
+                    android:font='@{"Muli-Regular"}'
+                    android:text="I accept the terms and conditions"
+                    android:textColor="#9f9f9f"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/btSignUp" />
+
+                <TextView
+                    android:id="@+id/tvForgetPass"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:font='@{"Muli-Light"}'
+                    android:onClick="@{(v) -> callback.onClick(v)}"
+                    android:text="@string/forget_password"
+                    android:textColor="#575757"
+                    android:textSize="@dimen/medium_font"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/cbTerms" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
+

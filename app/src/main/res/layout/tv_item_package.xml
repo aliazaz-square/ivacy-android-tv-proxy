@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
+        android:layout_width="180dp"
+        android:id="@+id/itemView"
+        android:layout_marginHorizontal="8dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/gray_outline">
+
+        <Button
+            android:id="@+id/btPlanName"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/gray_circle_background"
+            android:paddingHorizontal="14dp"
+            android:text="1 Month Plan"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvPlanPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/btPlanName"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/small_margin"
+            android:text="$10.99"
+            android:fontFamily="sans-serif"
+            android:textColor="#D6D5D5"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvPlanPrice"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/small_margin"
+            android:fontFamily="sans-serif"
+            android:text="Billed Monthly"
+            android:textColor="#D6D5D5"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvBillDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvDesc"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif"
+            android:text="For just $ 10.99/month"
+            android:textColor="#D6D5D5"
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/tvSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvBillDesc"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif"
+            android:text="Save None"
+            android:textColor="#D6D5D5"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btBuyNow"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_below="@id/tvSave"
+            android:layout_marginHorizontal="@dimen/small_margin"
+            android:layout_marginTop="@dimen/small_margin"
+            android:background="@drawable/gray_circle_background"
+            android:text="BUY NOW"
+            android:textColor="@color/white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/btBuyNow"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="@dimen/small_margin"
+            android:gravity="center"
+            android:text="30 Days Money-back \nQuarantee"
+            android:textColor="#D6D5D5"
+            android:textSize="10sp" />
+
+    </RelativeLayout>
+
+</layout>
