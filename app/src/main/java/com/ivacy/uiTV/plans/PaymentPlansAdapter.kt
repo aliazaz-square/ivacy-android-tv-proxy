@@ -4,16 +4,19 @@ import android.content.Context
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.appcompat.view.menu.MenuView
 import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.ivacy.R
 import com.ivacy.databinding.TvItemPackageBinding
 
-class PaymentPlansAdapter(val context: Context) : RecyclerView.Adapter<PaymentPlansAdapter.ItemViewHolder>() {
+class PaymentPlansAdapter(val context: Context, val listener: PackagePlanClickListener) : RecyclerView.Adapter<PaymentPlansAdapter.ItemViewHolder>() {
 
     private var lastCheckedPosition = -1
+
+    interface PackagePlanClickListener {
+        fun onPackageClicked()
+    }
 
     inner class ItemViewHolder(
             private val parent: ViewGroup,
@@ -35,6 +38,7 @@ class PaymentPlansAdapter(val context: Context) : RecyclerView.Adapter<PaymentPl
                     lastCheckedPosition = adapterPosition
                     notifyItemChanged(copyOfLastCheckedPosition)
                     notifyItemChanged(lastCheckedPosition)
+                    listener.onPackageClicked()
                     notifyDataSetChanged()
                 }
 

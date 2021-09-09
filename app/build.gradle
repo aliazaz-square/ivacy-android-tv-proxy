@@ -282,6 +282,9 @@ dependencies {
 
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
+    //aws dependencies
+
+
 }
 
 apply plugin: 'com.google.gms.google-services'

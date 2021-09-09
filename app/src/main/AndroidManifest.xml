@@ -141,6 +141,14 @@
                 <action android:name="com.android.vending.INSTALL_REFERRER" />
             </intent-filter>
         </receiver> <!-- TV Activities -->
+
+        <receiver android:name = "com.amazon.device.iap.ResponseReceiver"
+            android:permission = "com.amazon.inapp.purchasing.Permission.NOTIFY" >
+            <intent-filter>
+                <action android:name = "com.amazon.inapp.purchasing.NOTIFY" />
+            </intent-filter>
+        </receiver>
+
         <activity
             android:name=".uiTV.splash.SplashTVActivity"
             android:screenOrientation="landscape">
