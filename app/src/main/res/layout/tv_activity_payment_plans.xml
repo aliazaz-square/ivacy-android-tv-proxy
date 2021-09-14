@@ -39,7 +39,7 @@
             android:layout_marginStart="@dimen/small_margin"
             android:layout_marginTop="@dimen/small_margin"
             android:onClick="@{(v) -> callback.onClick(v)}"
-            android:src="@drawable/ic_back_vertor_32"
+            android:src="@drawable/ic_back_vector_32"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -61,10 +61,11 @@
 
                 <ImageView
                     android:id="@+id/ivSmartConnect"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:foregroundGravity="center_horizontal"
-                    android:src="@drawable/ic_quick_connect_tv" />
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:padding="2dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/ic_turn_off" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -93,10 +94,10 @@
 
                 <ImageView
                     android:id="@+id/ivSupport"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:foregroundGravity="center_horizontal"
-                    android:src="@drawable/ic_quick_connect_tv" />
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/ic_support" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -125,10 +126,10 @@
 
                 <ImageView
                     android:id="@+id/ivServers"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:foregroundGravity="center_horizontal"
-                    android:src="@drawable/ic_quick_connect_tv" />
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/ic_servers" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -157,10 +158,10 @@
 
                 <ImageView
                     android:id="@+id/ivLogs"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:foregroundGravity="center_horizontal"
-                    android:src="@drawable/ic_quick_connect_tv" />
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/ic_policy" />
 
                 <TextView
                     android:layout_width="match_parent"

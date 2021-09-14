@@ -46,3 +46,8 @@ fun View.gone() {
         visibility = View.GONE
     }
 }
+
+fun FragmentActivity.finishWithPendingTransition() {
+    finish()
+    overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit)
+}

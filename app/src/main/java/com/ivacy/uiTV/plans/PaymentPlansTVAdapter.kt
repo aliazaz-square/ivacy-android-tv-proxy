@@ -1,5 +1,6 @@
 package com.ivacy.uiTV.plans
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.view.LayoutInflater
@@ -8,16 +9,20 @@ import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.ivacy.R
+import com.ivacy.common.gone
+import com.ivacy.common.visible
 import com.ivacy.databinding.TvItemPackageBinding
 
-class PaymentPlansAdapter(val context: Context, val listener: PackagePlanClickListener) : RecyclerView.Adapter<PaymentPlansAdapter.ItemViewHolder>() {
+class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClickListener) : RecyclerView.Adapter<PaymentPlansTVAdapter.ItemViewHolder>() {
 
     private var lastCheckedPosition = -1
+    var packagesList: ArrayList<com.ivacy.data.retrofitResponses.APackage> = ArrayList()
 
     interface PackagePlanClickListener {
-        fun onPackageClicked()
+        fun onPackageClicked(aPackage:com.ivacy.data.retrofitResponses.APackage)
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     inner class ItemViewHolder(
             private val parent: ViewGroup,
             private val binding: TvItemPackageBinding = DataBindingUtil.inflate(
@@ -38,18 +43,34 @@ class PaymentPlansAdapter(val context: Context, val listener: PackagePlanClickLi
                     lastCheckedPosition = adapterPosition
                     notifyItemChanged(copyOfLastCheckedPosition)
                     notifyItemChanged(lastCheckedPosition)
-                    listener.onPackageClicked()
+                    listener.onPackageClicked(aPackage = packagesList[adapterPosition])
                     notifyDataSetChanged()
                 }
 
             }
         }
 
+        @SuppressLint("SetTextI18n")
         fun bind(position: Int) {
+            if(packagesList[position].iIsBestSeller == 1){
+                setUIForSelectedItem()
+                lastCheckedPosition = position
+            }
+
             if (position == lastCheckedPosition) {
                 setUIForSelectedItem()
             } else {
                 setUIForUnselectedItem()
+            }
+
+            binding.apply {
+                tvPlanPrice.text = packagesList[position].sPackageCurrencySymbol + packagesList[position].dPackagePrice.toString()
+                btPlanName.text = packagesList[position].sEventTitle
+                tvSave.text = packagesList[position].sPackageDiscountText
+                tvDesc.text = "Billed ${packagesList[position].sPackageSubtitle}"
+                tvBillDesc.text = "For just ${packagesList[position].sPackageCurrencySymbol}" +
+                        "${packagesList[position].dPackagePrice} ${packagesList[position].sPackageSubtitle}"
+
             }
 
         }
@@ -63,6 +84,7 @@ class PaymentPlansAdapter(val context: Context, val listener: PackagePlanClickLi
                 tvBillDesc.setTextColor(Color.WHITE)
                 tvDesc.setTextColor(Color.WHITE)
                 tvPlanPrice.setTextColor(Color.WHITE)
+                ivTick.visible()
             }
         }
 
@@ -75,6 +97,7 @@ class PaymentPlansAdapter(val context: Context, val listener: PackagePlanClickLi
                 tvDesc.setTextColor(Color.parseColor("#D6D5D5"))
                 tvBillDesc.setTextColor(Color.parseColor("#D6D5D5"))
                 tvPlanPrice.setTextColor(Color.parseColor("#D6D5D5"))
+                ivTick.gone()
             }
         }
 
@@ -97,7 +120,14 @@ class PaymentPlansAdapter(val context: Context, val listener: PackagePlanClickLi
     }
 
     override fun getItemCount(): Int {
-        return 3
+        return packagesList.size
     }
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun setPackagesList(packagesList: List<com.ivacy.data.retrofitResponses.APackage>) {
+        this.packagesList = packagesList as ArrayList<com.ivacy.data.retrofitResponses.APackage>
+        notifyDataSetChanged()
+    }
+
 
 }

@@ -274,5 +274,11 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="_24_7_support">24/7 Support</string>
     <string name="recurring_cancel">All Plans Include Auto Recurring Cancel Anytime, For Any Reason</string>
     <string name="plans_description"><![CDATA[All Plans unblock BBC iPlayer Disney+, Amazon Prime, Hulu & 7 major Netflix Regions including US, FR, JP,UK, Aus, De & Ca.]]></string>
+    <string name="billed_monthly">Billed Monthly</string>
+    <string name="money_back_text">30 Days Money-back \nQuarantee</string>
+    <string name="save_none">Save None</string>
+    <string name="example_bill">For just $ 10.99/month</string>
+    <string name="example_plan">1 Month Plan</string>
+    <string name="example_price">$10.99</string>
 
 </resources>

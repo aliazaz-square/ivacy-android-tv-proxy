@@ -5,11 +5,11 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
 import com.datalayermodule.db.dataLayer.LocalDataSource;
-import com.datalayermodule.models.AllJsonModel;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
 import com.ivacy.AppController;
@@ -26,6 +26,7 @@ import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
 import com.ivacy.data.retrofitResponses.MessageResponse;
+import com.ivacy.data.retrofitResponses.PaymentPlanResponse;
 import com.ivacy.data.retrofitResponses.ProductPlanResponse;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
 import com.ivacy.data.retrofitResponses.ServerResponse;
@@ -894,7 +895,7 @@ public class IvacyRepository {
         }, true);
     }
 
-    private void loadProductsFromS3(ProgressDialog progress, @NonNull GeneralCallback<ProductPlanResponse> callback) {
+    public void loadProductsFromS3(ProgressDialog progress, @NonNull GeneralCallback<PaymentPlanResponse> callback) {
         if (!Utilities.connection(context) || !Utilities.isNetworkConnected()) {
             try {
                 if (progress != null) {
@@ -924,7 +925,7 @@ public class IvacyRepository {
 
                 }
 
-                ProductPlanResponse response = Utilities.getObjectFromMoshi(getStringFromResponse(responseObject), ProductPlanResponse.class);
+                PaymentPlanResponse response = Utilities.getObjectFromMoshi(getStringFromResponse(responseObject), PaymentPlanResponse.class);
 
                 if (response != null) {
                     if (responseObject.isSuccessful()) {
@@ -978,7 +979,7 @@ public class IvacyRepository {
         }, false);
     }
 
-    public void getProductPlans(String clientId, String currency, String trial, ProgressDialog progress, @NonNull GeneralCallback<ProductPlanResponse> callback) {
+    public void getProductPlans(String clientId, String currency, String trial, ProgressDialog progress, @NonNull GeneralCallback<PaymentPlanResponse> callback) {
         if (!Utilities.connection(context) || !Utilities.isNetworkConnected()) {
             try {
                 if (progress != null) {
@@ -1009,7 +1010,8 @@ public class IvacyRepository {
             @Override
             public void onSuccess(Response<ResponseBody> responseObject) {
 
-                ProductPlanResponse response = Utilities.getObjectFromMoshi(getStringFromResponse(responseObject), ProductPlanResponse.class);
+                PaymentPlanResponse response = Utilities.getObjectFromMoshi(getStringFromResponse(responseObject), PaymentPlanResponse.class);
+                Log.i("Response of packages",getStringFromResponse(responseObject));
 
                 if (response != null) {
                     if (responseObject.isSuccessful()) {
@@ -1287,8 +1289,9 @@ public class IvacyRepository {
         params.put(PRM_LOCALE, getLocale());
         params.put(PRM_SIGNATURE, getSignature(dateTime));
         params.put(PRM_DATETIME, dateTime);
-        params.put(PRM_APP_TYPE, Constants.APP_TYPE);
-        params.put(PRM_APP_VERSION, Utilities.getAppVersion(AppController.getInstance()));
+        params.put(PRM_APP_TYPE, "swagger");//Constants.APP_TYPE);
+//        params.put(PRM_APP_VERSION, Utilities.getAppVersion(AppController.getInstance()));
+        params.put(PRM_APP_VERSION, "5.5.0");
         params.put(PRM_OLD_APP_VERSION, Utilities.getAppVersion(AppController.getInstance()));
 
         if (params.containsKey(PRM_CLIENT_ID))

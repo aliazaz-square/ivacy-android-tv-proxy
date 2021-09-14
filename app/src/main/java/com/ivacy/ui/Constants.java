@@ -30,17 +30,19 @@ public final class Constants {
     private static boolean ISSONY = MODELNAME.equalsIgnoreCase("BRAVIA*");
 
     public static String getDeviceType() {
-        if (ISFIRETVSTICK || isAmazonDevice) {
-            if(ISFIRETVSTICK){
-                return DEVICE_TYPE_FIRESTICK;
-            }else{
-                return DEVICE_TYPE_FIRETV;
-            }
-        } else if (ISSONY) {
-            return DEVICE_TYPE_ANDROID_TV_SONY;
-        } else {
-            return DEVICE_TYPE_ANDROID_TV;
-        }
+        //TODO
+        return "android";
+//        if (ISFIRETVSTICK || isAmazonDevice) {
+//            if(ISFIRETVSTICK){
+//                return DEVICE_TYPE_FIRESTICK;
+//            }else{
+//                return DEVICE_TYPE_FIRETV;
+//            }
+//        } else if (ISSONY) {
+//            return DEVICE_TYPE_ANDROID_TV_SONY;
+//        } else {
+//            return DEVICE_TYPE_ANDROID_TV;
+//        }
     }
 
     public static Bitmap COUNTRY_BG = null;

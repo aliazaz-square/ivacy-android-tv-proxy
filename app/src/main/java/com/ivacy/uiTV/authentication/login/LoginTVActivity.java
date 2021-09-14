@@ -148,7 +148,8 @@ public class LoginTVActivity extends BaseActionBarActivity implements LoginContr
             }
         });
 
-        binding.tvSignUp.setOnClickListener(new View.OnClickListener() {
+        //TODO Change ivLogo back to tvSignUp
+        binding.ivLogo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 mPresenter.onClickTvSignUp();

@@ -78,8 +78,8 @@ class SignupTVActivity : AppCompatActivity(), View.OnClickListener {
     override fun onClick(p0: View?) {
         when (p0?.id) {
             R.id.btSignUp -> initSignUpProcess()
-            R.id.tvForgetPass -> launchActivity<PaymentPlansTVActivity>()
-            R.id.ivBack -> onBackPressed()
+            R.id.ivLogo -> launchActivity<PaymentPlansTVActivity>()
+            R.id.ivBack -> finishWithPendingTransition()
         }
     }
 
@@ -137,7 +137,6 @@ class SignupTVActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     override fun onBackPressed() {
-        finish()
-        overridePendingTransition(R.anim.slide_enter, R.anim.slide_exit)
+        finishWithPendingTransition()
     }
 }

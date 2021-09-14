@@ -9,7 +9,7 @@ import com.ivacy.data.source.IvacyRepository
 import com.ivacy.data.source.callbacks.GeneralCallback
 import javax.inject.Inject
 
-class SignUpTVRepository  {
+class SignUpTVRepository {
 
     @Inject
     lateinit var ivacyRepository: IvacyRepository
@@ -26,20 +26,20 @@ class SignUpTVRepository  {
         signUpResponse.postValue(ResourceResult.Loading())
 
         ivacyRepository.signUp(email, password, null, object : GeneralCallback<UserModel> {
-            override fun onSuccess(responseObject: UserModel?) {
-                signUpResponse.postValue(ResourceResult.Success(responseObject!!))
+            override fun onSuccess(responseObject: UserModel) {
+                signUpResponse.postValue(ResourceResult.Success(responseObject))
             }
 
-            override fun onError(message: String?) {
-                signUpResponse.postValue(ResourceResult.Error(message ?: "", null))
+            override fun onError(message: String) {
+                signUpResponse.postValue(ResourceResult.Error(message, null))
             }
 
-            override fun onError(code: Int, message: String?) {
-                signUpResponse.postValue(ResourceResult.Error(message ?: "", null))
+            override fun onError(code: Int, message: String) {
+                signUpResponse.postValue(ResourceResult.Error(message, null))
             }
 
-            override fun onNetworkError(message: String?) {
-                signUpResponse.postValue(ResourceResult.Error(message ?: "", null))
+            override fun onNetworkError(message: String) {
+                signUpResponse.postValue(ResourceResult.Error(message, null))
             }
 
         })

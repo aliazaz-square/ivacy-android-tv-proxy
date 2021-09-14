@@ -19,6 +19,9 @@ public class APackage implements Parcelable
     @SerializedName("sPackageCurrency")
     @Expose
     private String sPackageCurrency;
+    @SerializedName("sPackageCurrencySymbol")
+    @Expose
+    private String sPackageCurrencySymbol;
     @SerializedName("sPackageSubtitle")
     @Expose
     private String sPackageSubtitle;
@@ -49,6 +52,10 @@ public class APackage implements Parcelable
     @SerializedName("iSortOrder")
     @Expose
     private int iSortOrder;
+    @SerializedName("sPackageDiscountText")
+    @Expose
+    private String dPackageDiscount;
+
     public final static Creator<APackage> CREATOR = new Creator<APackage>() {
 
 
@@ -69,6 +76,7 @@ public class APackage implements Parcelable
         this.sPackageTitle = ((String) in.readValue((String.class.getClassLoader())));
         this.dPackagePrice = ((float) in.readValue((String.class.getClassLoader())));
         this.sPackageCurrency = ((String) in.readValue((String.class.getClassLoader())));
+        this.sPackageCurrencySymbol = ((String) in.readValue((String.class.getClassLoader())));
         this.sPackageSubtitle = ((String) in.readValue((String.class.getClassLoader())));
         this.iPackagePeriod = ((int) in.readValue((int.class.getClassLoader())));
         this.iIsPackageBilledPrice = ((String) in.readValue((String.class.getClassLoader())));
@@ -79,6 +87,7 @@ public class APackage implements Parcelable
         this.sSKU = ((String) in.readValue((String.class.getClassLoader())));
         this.iIsSubscription = ((String) in.readValue((String.class.getClassLoader())));
         this.iSortOrder = ((Integer) in.readValue((Integer.class.getClassLoader())));
+        this.dPackageDiscount = ((String) in.readValue((String.class.getClassLoader())));
     }
 
     public APackage() {
@@ -94,6 +103,14 @@ public class APackage implements Parcelable
 
     public float getDPackagePrice() {
         return dPackagePrice;
+    }
+
+    public String getSPackageCurrencySymbol() {
+        return sPackageCurrencySymbol;
+    }
+
+    public void setSPackageCurrencySymbol(String sPackageCurrencySymbol) {
+        this.sPackageCurrencySymbol = sPackageCurrencySymbol;
     }
 
     public void setDPackagePrice(float dPackagePrice) {
@@ -180,6 +197,14 @@ public class APackage implements Parcelable
         this.iIsSubscription = iIsSubscription;
     }
 
+    public String getDPackageDiscount() {
+        return dPackageDiscount;
+    }
+
+    public void setDPackageDiscount(String dPackageDiscount) {
+        this.dPackageDiscount = dPackageDiscount;
+    }
+
     public int getiSortOrder() {
         return iSortOrder;
     }
@@ -192,6 +217,7 @@ public class APackage implements Parcelable
         dest.writeValue(sPackageTitle);
         dest.writeValue(dPackagePrice);
         dest.writeValue(sPackageCurrency);
+        dest.writeValue(sPackageCurrencySymbol);
         dest.writeValue(sPackageSubtitle);
         dest.writeValue(iPackagePeriod);
         dest.writeValue(iIsPackageBilledPrice);
@@ -202,6 +228,7 @@ public class APackage implements Parcelable
         dest.writeValue(sSKU);
         dest.writeValue(iIsSubscription);
         dest.writeValue(iSortOrder);
+        dest.writeValue(dPackageDiscount);
     }
 
     public int describeContents() {
