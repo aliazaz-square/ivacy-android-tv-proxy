@@ -45,7 +45,7 @@ public class MessagingService extends FirebaseMessagingService {
     @Override
     public void onCreate() {
         super.onCreate();
-        AppController.get(this).getComponent().injectMessagingService(this);
+//        AppController.get(this).getComponent().injectMessagingService(this);
     }
 
     @Override

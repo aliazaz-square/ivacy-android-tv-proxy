@@ -1,22 +1,14 @@
 package com.ivacy.uiTV.authentication.signup
 
-import android.content.Context
 import androidx.lifecycle.MutableLiveData
-import com.ivacy.AppController
 import com.ivacy.common.ResourceResult
 import com.ivacy.data.models.UserModel
 import com.ivacy.data.source.IvacyRepository
 import com.ivacy.data.source.callbacks.GeneralCallback
-import javax.inject.Inject
 
-class SignUpTVRepository {
-
-    @Inject
-    lateinit var ivacyRepository: IvacyRepository
-
-    init {
-        AppController.getInstance().component.injectSignUpTVRepository(this)
-    }
+class SignUpTVRepository constructor(
+        private val ivacyRepository: IvacyRepository
+) {
 
     val signUpResponse: MutableLiveData<ResourceResult<UserModel>> = MutableLiveData()
 

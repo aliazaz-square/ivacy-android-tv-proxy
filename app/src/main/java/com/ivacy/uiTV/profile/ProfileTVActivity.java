@@ -26,9 +26,6 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
     private ProfileContract.Presenter mPresenter;
     TvActivityProfileBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
     private Tracker mTracker;
 
     @Override
@@ -37,7 +34,7 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
 
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_profile);
 
-        AppController.get(this).getComponent().injectProfileTVActivity(this);
+//        AppController.get(this).getComponent().injectProfileTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
 

@@ -50,11 +50,11 @@ public class HelpPresenter implements HelpContract.Presenter {
 
     TvActivityHelpBinding tvBinding;
 
-    public HelpPresenter(HelpContract.View mView, HelpTVActivity mActivity, TvActivityHelpBinding tvBinding) {
+    public HelpPresenter(HelpContract.View mView, HelpTVActivity mActivity, TvActivityHelpBinding tvBinding, IvacyRepository ivacyRepository) {
         this.mView = mView;
         this.mActivity = mActivity;
         this.tvBinding = tvBinding;
-        ivacyRepository = mActivity.ivacyRepository;
+        this.ivacyRepository = ivacyRepository;
     }
 
     @Override

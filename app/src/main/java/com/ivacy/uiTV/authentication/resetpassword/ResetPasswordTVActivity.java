@@ -30,8 +30,6 @@ public class ResetPasswordTVActivity  extends BaseActionBarActivity implements R
     private ResetPasswordContract.Presenter mPresenter;
     TvActivityResetPasswordBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
 
     String MODELNAME = android.os.Build.MODEL;
     boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
@@ -54,7 +52,7 @@ public class ResetPasswordTVActivity  extends BaseActionBarActivity implements R
             binding.rlBg.setBackgroundResource(R.drawable.map_bg_4k);
         }
 
-        AppController.get(this).getComponent().injectResetPasswordTVActivity(this);
+//        AppController.get(this).getComponent().injectResetPasswordTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
         mPresenter = new ResetPasswordPresenter(this, this, ivacyRepository, binding);

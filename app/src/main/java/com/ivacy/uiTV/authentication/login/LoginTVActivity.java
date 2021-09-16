@@ -26,13 +26,12 @@ import com.ivacy.ui.authentication.login.LoginPresenter;
 
 import javax.inject.Inject;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
 public class LoginTVActivity extends BaseActionBarActivity implements LoginContract.View {
 
     public static LoginContract.Presenter mPresenter;
     TvActivityLoginBinding binding;
-
-    @Inject
-    public IvacyRepository ivacyRepository;
 
     String MODELNAME = android.os.Build.MODEL;
     boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
@@ -55,15 +54,15 @@ public class LoginTVActivity extends BaseActionBarActivity implements LoginContr
             binding.llBg.setBackgroundResource(R.drawable.map_bg_4k);
         }
 
-        if(IvacyNetworkModule.okHttpClient!=null){
+       if (IvacyNetworkModule.INSTANCE.getOkHttpClient() != null) {
             try {
-                IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
-            }catch (Exception e){
+                IvacyNetworkModule.INSTANCE.getOkHttpClient().connectionPool().evictAll();
+            } catch (Exception e) {
 
             }
         }
 
-        AppController.get(this).getComponent().injectLoginTVActivity(this);
+//        AppController.get(this).getComponent().injectLoginTVActivity(this);
 
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
@@ -149,7 +148,7 @@ public class LoginTVActivity extends BaseActionBarActivity implements LoginContr
         });
 
         //TODO Change ivLogo back to tvSignUp
-        binding.ivLogo.setOnClickListener(new View.OnClickListener() {
+        binding.tvSignUp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 mPresenter.onClickTvSignUp();

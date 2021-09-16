@@ -26,13 +26,13 @@ import org.json.JSONException;
 
 import javax.inject.Inject;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
 public class SplashTVActivity extends BaseActionBarActivity implements SplashActivityContract.View {
 
     private SplashActivityContract.Presenter mPresenter;
     private TvActivitySplashBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
 
     String MODEL_NAME = android.os.Build.MODEL;
     boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
@@ -55,11 +55,11 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
             binding.llBg.setBackgroundResource(R.drawable.map_bg_4k);
         }
 
-        AppController.get(this).getComponent().injectSplashTVActivity(this);
+//        AppController.get(this).getComponent().injectSplashTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
 
-        mPresenter = new SplashActivityPresenter(this, this, binding, ivacyRepository);
+        mPresenter =  new SplashActivityPresenter(this, this, binding, ivacyRepository);
         mPresenter.start();
 
         if (Utilities.getSavedBoolean(this, Constants.LOG_OUT_USER_FROM_APP)) {

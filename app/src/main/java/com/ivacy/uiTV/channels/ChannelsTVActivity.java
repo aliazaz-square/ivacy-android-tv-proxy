@@ -35,9 +35,6 @@ public class ChannelsTVActivity extends BaseActionBarActivity implements Channel
     ChannelsContract.Presenter mPresenter;
     TvActivityChannelsBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
     String MODELNAME = Build.MODEL;
     boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
     boolean ISFIRETVSTICK = MODELNAME.equalsIgnoreCase("AFTM");
@@ -59,7 +56,7 @@ public class ChannelsTVActivity extends BaseActionBarActivity implements Channel
             binding.rlBg.setBackgroundResource(R.drawable.map_bg_4k);
         }
         
-        AppController.get(this).getComponent().injectChannelsTVActivity(this);
+//        AppController.get(this).getComponent().injectChannelsTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
 

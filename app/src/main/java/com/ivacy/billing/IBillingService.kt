@@ -28,7 +28,7 @@ abstract class IBillingService {
 
 
 
-    fun productOwned(sku: String?, isRestore: Boolean) {
+    fun productOwned(sku: String, isRestore: Boolean) {
         findUiHandler().post {
             productOwnedInternal(sku, isRestore)
         }
@@ -40,12 +40,12 @@ abstract class IBillingService {
         }
     }
 
-    private fun productOwnedInternal(sku: String?, isRestore: Boolean) {
+    private fun productOwnedInternal(sku: String, isRestore: Boolean) {
         for (purchaseServiceListener in purchaseServiceListeners) {
             if (isRestore) {
-                purchaseServiceListener.onProductRestored(sku?:"")
+                purchaseServiceListener.onProductRestored(sku)
             } else {
-                purchaseServiceListener.onProductPurchased(sku?:"")
+                purchaseServiceListener.onProductPurchased(sku)
             }
         }
     }

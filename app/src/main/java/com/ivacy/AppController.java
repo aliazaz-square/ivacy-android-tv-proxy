@@ -6,6 +6,7 @@
 package com.ivacy;
 
 import android.app.Activity;
+import android.app.Application;
 import android.app.Service;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -29,19 +30,20 @@ import com.ivacy.common.mixpanel.MixpanelValidator;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
 import com.ivacy.data.source.ApiUrlRequest;
-import com.ivacy.modules.ApplicationModule;
 import com.ivacy.modules.IvacyNetworkModule;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
 
+import dagger.hilt.android.HiltAndroidApp;
 import timber.log.Timber;
 
+@HiltAndroidApp
 public class AppController extends MultiDexApplication {
 
     private static final String TAG = "AppController";
     public static AppController instance;
-    private AppComponent component;
+//    private AppComponent component;
     private MixpanelAPI mixpanelAPI;
 
 
@@ -88,9 +90,9 @@ public class AppController extends MultiDexApplication {
             ApiUrls mApiUrls = ApiUrls.getInstance(getApplicationContext());
             ApiUrls.setInstance(getApplicationContext(), mApiUrls);
 
-            component = DaggerAppComponent.builder()
-                    .applicationModule(new ApplicationModule(this))
-                    .ivacyNetworkModule(new IvacyNetworkModule(mApiUrls.getBaseUrl())).build();
+//            component = DaggerAppComponent.builder()
+//                    .applicationModule(new ApplicationModule(this))
+//                    .ivacyNetworkModule(new IvacyNetworkModule(mApiUrls.getBaseUrl())).build();
 
             FirebaseApp.initializeApp(this);
 
@@ -189,9 +191,9 @@ public class AppController extends MultiDexApplication {
         System.loadLibrary(Utilities.LIB_NAME);
     }
 
-    public AppComponent getComponent() {
-        return component;
-    }
+//    public AppComponent getComponent() {
+//        return component;
+//    }
 
     @Override
     protected void attachBaseContext(Context newBase) {

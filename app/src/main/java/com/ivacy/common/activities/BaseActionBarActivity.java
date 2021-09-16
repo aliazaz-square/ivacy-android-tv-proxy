@@ -18,21 +18,26 @@ import com.github.nitrico.fontbinder.FontBinder;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.ivacy.AppController;
 import com.ivacy.R;
-import com.ivacy.common.Utilities;
 import com.ivacy.common.fragments.AlertDialogFragment;
 import com.ivacy.common.fragments.DialogClickListener;
 import com.ivacy.common.fragments.DialogListener;
 import com.ivacy.common.logger.Log;
 import com.ivacy.common.logger.LogWrapper;
+import com.ivacy.data.source.IvacyRepository;
 import com.squareup.picasso.Picasso;
 
 import javax.inject.Inject;
 
+import dagger.hilt.android.AndroidEntryPoint;
 
+@AndroidEntryPoint
 public class BaseActionBarActivity extends AppCompatActivity {
     private static final String TAG = "Base Activity";
 
     public ProgressDialog progressDailog;
+
+    @Inject
+    protected IvacyRepository ivacyRepository;
 
     @Inject
     Picasso picasso;
@@ -50,7 +55,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         FirebaseAnalytics.getInstance(this);
-        AppController.get(this).getComponent().injectActionBarActivity(this);
+//        AppController.get(this).getComponent().injectActionBarActivity(this);
 
         progressDailog = new ProgressDialog(BaseActionBarActivity.this);
         progressDailog.setProgressStyle(R.style.MyAlertDialogStyle);

@@ -19,7 +19,7 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
     var packagesList: ArrayList<com.ivacy.data.retrofitResponses.APackage> = ArrayList()
 
     interface PackagePlanClickListener {
-        fun onPackageClicked(aPackage:com.ivacy.data.retrofitResponses.APackage)
+        fun onPackageClicked(aPackage: com.ivacy.data.retrofitResponses.APackage)
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -35,34 +35,25 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
 
         init {
             binding.itemView.setOnClickListener {
-                if (adapterPosition == lastCheckedPosition) {
-                    lastCheckedPosition = -1
-                    notifyDataSetChanged()
-                } else {
-                    val copyOfLastCheckedPosition = lastCheckedPosition
-                    lastCheckedPosition = adapterPosition
-                    notifyItemChanged(copyOfLastCheckedPosition)
-                    notifyItemChanged(lastCheckedPosition)
-                    listener.onPackageClicked(aPackage = packagesList[adapterPosition])
-                    notifyDataSetChanged()
-                }
+//                if (adapterPosition == lastCheckedPosition) {
+//                    lastCheckedPosition = -1
+//                    notifyDataSetChanged()
+//                } else {
+//                    val copyOfLastCheckedPosition = lastCheckedPosition
+//                    lastCheckedPosition = adapterPosition
+//                    notifyItemChanged(copyOfLastCheckedPosition)
+//                    notifyItemChanged(lastCheckedPosition)
+//                    listener.onPackageClicked(aPackage = packagesList[adapterPosition])
+//                    notifyDataSetChanged()
+//                }
+
+                listener.onPackageClicked(aPackage = packagesList[adapterPosition])
 
             }
         }
 
         @SuppressLint("SetTextI18n")
         fun bind(position: Int) {
-            if(packagesList[position].iIsBestSeller == 1){
-                setUIForSelectedItem()
-                lastCheckedPosition = position
-            }
-
-            if (position == lastCheckedPosition) {
-                setUIForSelectedItem()
-            } else {
-                setUIForUnselectedItem()
-            }
-
             binding.apply {
                 tvPlanPrice.text = packagesList[position].sPackageCurrencySymbol + packagesList[position].dPackagePrice.toString()
                 btPlanName.text = packagesList[position].sEventTitle
@@ -72,6 +63,21 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
                         "${packagesList[position].dPackagePrice} ${packagesList[position].sPackageSubtitle}"
 
             }
+//
+//            if (packagesList[position].iIsBestSeller == 1) {
+//                setUIForSelectedItem()
+//                lastCheckedPosition = position
+//            }
+//
+//            if (position == lastCheckedPosition) {
+//                setUIForSelectedItem()
+//            } else {
+//                setUIForUnselectedItem()
+//            }
+            binding.itemView.setOnFocusChangeListener { view, b ->
+                if(b) setUIForSelectedItem() else setUIForUnselectedItem()
+            }
+
 
         }
 

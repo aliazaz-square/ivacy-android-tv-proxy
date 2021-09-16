@@ -431,9 +431,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             e.printStackTrace();
         }
 
-        if (IvacyNetworkModule.okHttpClient != null) {
+        if (IvacyNetworkModule.INSTANCE.getOkHttpClient() != null) {
             try {
-                IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
+                IvacyNetworkModule.INSTANCE.getOkHttpClient().connectionPool().evictAll();
             } catch (Exception e) {
 
             }
@@ -528,9 +528,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
             resetMixPanelProperties();
 
-            if (IvacyNetworkModule.okHttpClient != null) {
+            if (IvacyNetworkModule.INSTANCE.getOkHttpClient() != null) {
                 try {
-                    IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
+                    IvacyNetworkModule.INSTANCE.getOkHttpClient().connectionPool().evictAll();
                 } catch (Exception e) {
 
                 }

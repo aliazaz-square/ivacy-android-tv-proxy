@@ -21,9 +21,6 @@ public class AboutIvacyActivity extends BaseActionBarActivity implements AboutIv
     private AboutIvacyContract.Presenter mPresenter;
     ActivityAboutIvacyBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
     private Tracker mTracker;
 
     @Override
@@ -32,7 +29,7 @@ public class AboutIvacyActivity extends BaseActionBarActivity implements AboutIv
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_about_ivacy);
 
-        AppController.get(this).getComponent().injectAboutIvacyActivity(this);
+//        AppController.get(this).getComponent().injectAboutIvacyActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
         mPresenter = new AboutIvacyPresenter(this, this, binding);

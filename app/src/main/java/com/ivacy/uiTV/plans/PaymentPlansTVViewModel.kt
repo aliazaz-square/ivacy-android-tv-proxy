@@ -1,25 +1,28 @@
 package com.ivacy.uiTV.plans
 
+import android.app.Activity
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import com.ivacy.common.ResourceResult
 import com.ivacy.data.retrofitResponses.PaymentPlanResponse
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class PaymentPlansTVViewModel : ViewModel() {
+@HiltViewModel
+class PaymentPlansTVViewModel @Inject constructor(
+        private val repository: PaymentPlansTVRepository
+) : ViewModel() {
 
-    private val repository = PaymentPlansTVRepository()
     val amazonPaymentResponse: LiveData<ResourceResult<String>> = repository.amazonPaymentResponse
-    val productPlansResponse : LiveData<ResourceResult<PaymentPlanResponse>> = repository.productPlansResponse
-    var number : Int = 3
+    val productPlansResponse: LiveData<ResourceResult<PaymentPlanResponse>> = repository.productPlansResponse
 
 
-
-    fun getProductPlans(){
+    fun getProductPlans() {
         repository.getProductPlans()
     }
 
-    fun initAmazonPayment(sSKU: String) {
-        repository.initAmazonIAP(sSKU)
+    fun initAmazonPayment(activity: Activity, sSKU: String) {
+        repository.initAmazonIAP(activity, sSKU)
     }
 
 

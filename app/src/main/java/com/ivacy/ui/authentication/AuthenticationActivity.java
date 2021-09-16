@@ -22,9 +22,6 @@ public class AuthenticationActivity extends BaseActionBarActivity implements Aut
     private AuthenticationContract.Presenter mPresenter;
     ActivityAuthenticationBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
     private Tracker mTracker;
 
     @Override
@@ -33,7 +30,7 @@ public class AuthenticationActivity extends BaseActionBarActivity implements Aut
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_authentication);
 
-        AppController.get(this).getComponent().injectAuthenticationActivity(this);
+//        AppController.get(this).getComponent().injectAuthenticationActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
         mPresenter = new AuthenticationPresenter(this, this, binding);

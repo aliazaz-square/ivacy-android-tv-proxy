@@ -17,7 +17,7 @@ import javax.inject.Inject;
 
 
 public class DefaultPreference {
-    @Inject
+
     SharedPreferences preferences;
 
     public DefaultPreference(@NonNull SharedPreferences preferences) {

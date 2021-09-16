@@ -32,9 +32,6 @@ public class FeedbackTVActivity extends BaseActionBarActivity implements Feedbac
     private FeedbackContract.Presenter mPresenter;
     TvActivityFeedbackBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
     private Tracker mTracker;
 
     @Override
@@ -43,7 +40,7 @@ public class FeedbackTVActivity extends BaseActionBarActivity implements Feedbac
 
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_feedback);
 
-        AppController.get(this).getComponent().injectFeedbackTVActivity(this);
+//        AppController.get(this).getComponent().injectFeedbackTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
         mPresenter = new FeedbackPresenter(this, this, ivacyRepository, binding);

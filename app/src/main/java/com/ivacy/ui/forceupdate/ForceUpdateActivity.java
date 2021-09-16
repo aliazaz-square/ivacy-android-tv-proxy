@@ -29,8 +29,6 @@ public class ForceUpdateActivity extends BaseActionBarActivity implements ForceU
     private ForceUpdateContract.Presenter mPresenter;
     ActivityForceUpdateBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,7 +36,7 @@ public class ForceUpdateActivity extends BaseActionBarActivity implements ForceU
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_force_update);
 
-        AppController.get(this).getComponent().injectForceUpdateActivity(this);
+//        AppController.get(this).getComponent().injectForceUpdateActivity(this);
         mPresenter = new ForceUpdatePresenter(this, this, binding);
 
         onClickInit();

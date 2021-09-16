@@ -2,7 +2,8 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'com.google.firebase.crashlytics'
-
+apply plugin: 'kotlin-kapt'
+apply plugin: 'dagger.hilt.android.plugin'
 
 gradle.projectsEvaluated {
     tasks.withType(JavaCompile) {
@@ -218,10 +219,15 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:4.2.2'
     implementation 'com.squareup.okio:okio:2.2.2'
     implementation 'com.jakewharton.timber:timber:4.7.1'
+//
+//    implementation 'com.google.dagger:dagger:2.25.2'
+//    //implementation 'com.google.dagger:dagger-compiler:2.25.2'
+//    annotationProcessor 'com.google.dagger:dagger-compiler:2.25.2'
 
-    implementation 'com.google.dagger:dagger:2.25.2'
-    //implementation 'com.google.dagger:dagger-compiler:2.25.2'
-    annotationProcessor 'com.google.dagger:dagger-compiler:2.25.2'
+
+    implementation "com.google.dagger:hilt-android:$hilt_version"
+    kapt "com.google.dagger:hilt-android-compiler:$hilt_version"
+
     //implementation 'org.glassfish:javax.annotation:10.0-b28'
 
     //Rx java
@@ -282,9 +288,15 @@ dependencies {
 
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
-    //aws dependencies
+    //viewmodel
+    implementation "androidx.activity:activity-ktx:1.2.3"
 
 
+
+}
+
+kapt {
+    correctErrorTypes true
 }
 
 apply plugin: 'com.google.gms.google-services'

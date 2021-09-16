@@ -42,11 +42,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.AndroidEntryPoint;
+
 
 /**
  * Created by asad on 8/23/17.
  */
-
 public class SplashActivityPresenter implements SplashActivityContract.Presenter {
 
     public enum LOCAL_FILENAME {
@@ -117,9 +120,9 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
     @Override
     public void getAllDataDBPopulate(final Context context, final boolean tv) {
 
-        if (IvacyNetworkModule.okHttpClient != null) {
+        if (IvacyNetworkModule.INSTANCE.getOkHttpClient() != null) {
             try {
-                IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
+                IvacyNetworkModule.INSTANCE.getOkHttpClient().connectionPool().evictAll();
             } catch (Exception e) {
 
             }

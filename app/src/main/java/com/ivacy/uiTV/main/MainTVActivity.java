@@ -42,9 +42,6 @@ import javax.inject.Inject;
 public class MainTVActivity extends BaseActionBarActivity implements MainActivityContract.View, MainTVContract.View {
 
 
-    @Inject
-    Picasso picasso;
-
     public static MainTVContract.Presenter mTvPresenter;
 
     public static ConnectionButtonState connectionButtonState;
@@ -81,8 +78,6 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
     private MainActivityContract.Presenter mPresenter;
     private static TvActivityMainBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
 
     ActionBarDrawerToggle mDrawerToggle;
 
@@ -106,7 +101,7 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
         binding.iAppBar.contentMain.tvChronometer.setVisibility(View.GONE);
 
-        AppController.get(this).getComponent().injectMainTVActivity(this);
+//        AppController.get(this).getComponent().injectMainTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
 

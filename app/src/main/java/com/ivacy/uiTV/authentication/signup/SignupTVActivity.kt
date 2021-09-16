@@ -1,23 +1,22 @@
 package com.ivacy.uiTV.authentication.signup
 
-import android.app.Activity
 import android.os.Build
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.ViewModelProvider
 import com.ivacy.R
-import com.ivacy.ViewModelFactory
 import com.ivacy.common.*
+import com.ivacy.common.activities.BaseActionBarActivity
 import com.ivacy.databinding.TvActivitySignUpBinding
 import com.ivacy.uiTV.plans.PaymentPlansTVActivity
 
-class SignupTVActivity : AppCompatActivity(), View.OnClickListener {
+
+class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
 
     private lateinit var binding: TvActivitySignUpBinding
-    private lateinit var viewModel: SignUpTVViewModel
+    private val viewModel: SignUpTVViewModel by viewModels()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,60 +24,64 @@ class SignupTVActivity : AppCompatActivity(), View.OnClickListener {
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_sign_up)
         setBackgroundBasedOnModel()
         initListeners()
+        subscribeObservers()
+    }
 
-        val viewModelFactory = ViewModelFactory(SignUpTVViewModel())
-
-        viewModel = ViewModelProvider(this, viewModelFactory).get(SignUpTVViewModel::class.java)
-
+    private fun subscribeObservers() {
         viewModel.signupResponse.observe(this, { response ->
             when (response) {
                 is ResourceResult.Success -> {
-                    hideProgressbar()
-                    print(response.data)
+                    displayProgressbar(false)
                     toast("Success")
                 }
                 is ResourceResult.Error -> {
-                    hideProgressbar()
+                    displayProgressbar(false)
                     toast(response.message ?: "Something went wrong")
                 }
-                is ResourceResult.Loading -> showProgressBar()
+                is ResourceResult.Loading -> displayProgressbar(true)
             }
         })
     }
 
-    private fun hideProgressbar() {
-        binding.pbSignUp.gone()
-        binding.btSignUp.visible()
+    private fun displayProgressbar(isDisplayed: Boolean) {
+        binding.apply {
+            if (isDisplayed) {
+                pbSignUp.visible()
+                btSignUp.invisible()
+            } else {
+                pbSignUp.gone()
+                btSignUp.visible()
+            }
+        }
     }
 
-    private fun showProgressBar() {
-        binding.pbSignUp.visible()
-        binding.btSignUp.invisible()
+    private fun enableButton(isEnabled: Boolean) {
+        binding.apply {
+            btSignUp.isClickable = isEnabled
+            if (isEnabled)
+                btSignUp.background = ContextCompat.getDrawable(this@SignupTVActivity, R.drawable.orange_btn_with_focused)
+            else
+                btSignUp.background = ContextCompat.getDrawable(this@SignupTVActivity, R.drawable.gray_btn_with_focused)
+        }
     }
 
     private fun initListeners() {
         binding.callback = this
         binding.btSignUp.isClickable = false
+
         binding.cbTerms.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) enableSignUpButton() else disableSignUpButton()
+            enableButton(isChecked)
+        }
+
+        binding.ivBack.setOnFocusChangeListener { view, isFocused ->
+            if(isFocused) binding.ivBack.addCircleRipple()
         }
     }
-
-    private fun disableSignUpButton() {
-        binding.btSignUp.isClickable = false
-        binding.btSignUp.background = ContextCompat.getDrawable(this, R.drawable.gray_circle_background)
-    }
-
-    private fun enableSignUpButton() {
-        binding.btSignUp.isClickable = true
-        binding.btSignUp.background = ContextCompat.getDrawable(this, R.drawable.orange_round_btn)
-    }
-
 
     override fun onClick(p0: View?) {
         when (p0?.id) {
             R.id.btSignUp -> initSignUpProcess()
-            R.id.ivLogo -> launchActivity<PaymentPlansTVActivity>()
+            R.id.tvForgetPass -> launchActivity<PaymentPlansTVActivity>()
             R.id.ivBack -> finishWithPendingTransition()
         }
     }
@@ -91,7 +94,6 @@ class SignupTVActivity : AppCompatActivity(), View.OnClickListener {
             )
         }
     }
-
 
     private fun setBackgroundBasedOnModel() {
 

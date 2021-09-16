@@ -24,8 +24,6 @@ public class ResetPasswordActivity extends BaseActionBarActivity implements Rese
     private ResetPasswordContract.Presenter mPresenter;
     ActivityResetPasswordBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
 
     private Tracker mTracker;
 
@@ -35,7 +33,7 @@ public class ResetPasswordActivity extends BaseActionBarActivity implements Rese
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_reset_password);
 
-        AppController.get(this).getComponent().injectResetPasswordActivity(this);
+//        AppController.get(this).getComponent().injectResetPasswordActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
         mPresenter = new ResetPasswordPresenter(this, this, ivacyRepository, binding);

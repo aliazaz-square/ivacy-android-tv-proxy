@@ -14,12 +14,23 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.ivacy.R;
+import com.ivacy.data.source.IvacyRepository;
+import com.squareup.picasso.Picasso;
 
+import javax.inject.Inject;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public abstract class BaseFragment extends Fragment {
 
     public static boolean sDisableFragmentAnimations = false;
 
+    @Inject
+    IvacyRepository ivacyRepository;
+
+    @Inject
+    Picasso picasso;
 
     protected void setTitle(String title) {
         getActionBar().setTitle(title);

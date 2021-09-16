@@ -20,9 +20,6 @@ public class LanguageActivity extends BaseActionBarActivity implements LanguageC
     private LanguageContract.Presenter mPresenter;
     ActivityLanguageBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
     private Tracker mTracker;
 
     @Override
@@ -31,7 +28,7 @@ public class LanguageActivity extends BaseActionBarActivity implements LanguageC
 
         binding = DataBindingUtil.setContentView(this, R.layout.activity_language);
 
-        AppController.get(this).getComponent().injectLanguageActivity(this);
+//        AppController.get(this).getComponent().injectLanguageActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
         mPresenter = new LanguagePresenter(this, this, binding);

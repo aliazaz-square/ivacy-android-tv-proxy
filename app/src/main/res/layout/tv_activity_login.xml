@@ -184,16 +184,18 @@
                         android:text="Don't have an account?"
                         android:textSize="16dp" />
 
-                    <TextView
+                    <Button
                         android:id="@+id/tvSignUp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="12dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:background="@drawable/general_btn_with_focused"
                         android:font='@{"Muli-Light"}'
+                        android:paddingLeft="@dimen/medium_margin"
+                        android:paddingRight="@dimen/medium_margin"
                         android:text="@string/sign_up"
-                        android:textSize="16dp"
-                        android:textStyle="bold" />
+                        android:textAllCaps="false"
+                        android:textColor="#575757"
+                        android:textSize="@dimen/xm_medium_font" />
 
                 </LinearLayout>
 

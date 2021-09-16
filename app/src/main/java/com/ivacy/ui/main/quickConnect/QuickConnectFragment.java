@@ -28,11 +28,6 @@ import javax.inject.Inject;
 
 public class QuickConnectFragment extends BaseFragment implements QuickConnectContract.View {
 
-    @Inject
-    IvacyRepository ivacyRepository;
-    @Inject
-    Picasso picasso;
-
     private QuickConnectContract.Presenter mPresenter;
 
     FragmentQuickConnectBinding binding;
@@ -61,7 +56,7 @@ public class QuickConnectFragment extends BaseFragment implements QuickConnectCo
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        AppController.get(getActivity()).getComponent().injectQuickConnectFragment(this);
+//        AppController.get(getActivity()).getComponent().injectQuickConnectFragment(this);
         mPresenter.startTextAnimation();
         mPresenter.startBottomAnimation();
 

@@ -29,9 +29,6 @@ public class SupportTicketTVActivity extends BaseActionBarActivity implements Su
     private SupportTicketContract.Presenter mPresenter;
     TvActivitySupportTicketBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
     private Tracker mTracker;
 
     @Override
@@ -40,7 +37,7 @@ public class SupportTicketTVActivity extends BaseActionBarActivity implements Su
 
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_support_ticket);
 
-        AppController.get(this).getComponent().injectSupportTicketTVActivity(this);
+//        AppController.get(this).getComponent().injectSupportTicketTVActivity(this);
 
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();

@@ -34,10 +34,6 @@ public class HelpTVActivity extends BaseActionBarActivity implements HelpContrac
     HelpContract.Presenter mPresenter;
     TvActivityHelpBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
-
-
     private Tracker mTracker;
 
 
@@ -47,11 +43,11 @@ public class HelpTVActivity extends BaseActionBarActivity implements HelpContrac
 
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_help);
 
-        AppController.get(this).getComponent().injectHelpTVActivity(this);
+//        AppController.get(this).getComponent().injectHelpTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
 
-        mPresenter = new HelpPresenter(this, this, binding);
+        mPresenter = new HelpPresenter(this, this, binding,ivacyRepository);
         setupToolbarForTV(binding.toolbar, getResources().getString(R.string.help));
         onClickInit();
         gotoHelpFrag();

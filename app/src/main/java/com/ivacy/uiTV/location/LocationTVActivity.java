@@ -34,8 +34,6 @@ public class LocationTVActivity extends BaseActionBarActivity implements Locatio
     LocationsContract.Presenter mPresenter;
     TvActivityLocationBinding binding;
 
-    @Inject
-    public IvacyRepository ivacyRepository;
 
     String MODELNAME = android.os.Build.MODEL;
     boolean isAmazonDevice = Build.MANUFACTURER.equalsIgnoreCase("amazon");
@@ -58,7 +56,7 @@ public class LocationTVActivity extends BaseActionBarActivity implements Locatio
             binding.rlBg.setBackgroundResource(R.drawable.map_bg_4k);
         }
         
-        AppController.get(this).getComponent().injectLocationTVActivity(this);
+//        AppController.get(this).getComponent().injectLocationTVActivity(this);
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
 
