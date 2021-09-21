@@ -11,16 +11,16 @@ import com.ivacy.data.source.IvacyRepository
 import com.ivacy.data.source.callbacks.GeneralCallback
 
 class PaymentPlansTVRepository constructor(
-        private val ivacyRepository: IvacyRepository
+    private val ivacyRepository: IvacyRepository
 ) {
 
     val amazonPaymentResponse: MutableLiveData<ResourceResult<String>> = MutableLiveData()
-    val productPlansResponse: MutableLiveData<ResourceResult<PaymentPlanResponse>> = MutableLiveData()
+    val productPlansResponse: MutableLiveData<ResourceResult<PaymentPlanResponse>> =
+        MutableLiveData()
 
     fun getProductPlans() {
 
         productPlansResponse.postValue(ResourceResult.Loading())
-
         ivacyRepository.loadProductsFromS3(null, object : GeneralCallback<PaymentPlanResponse> {
 
             override fun onSuccess(responseObject: PaymentPlanResponse) {

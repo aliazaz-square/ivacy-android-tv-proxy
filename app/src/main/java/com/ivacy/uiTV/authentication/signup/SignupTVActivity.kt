@@ -56,12 +56,12 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
     }
 
     private fun enableButton(isEnabled: Boolean) {
-        binding.apply {
-            btSignUp.isClickable = isEnabled
-            if (isEnabled)
-                btSignUp.background = ContextCompat.getDrawable(this@SignupTVActivity, R.drawable.orange_btn_with_focused)
-            else
-                btSignUp.background = ContextCompat.getDrawable(this@SignupTVActivity, R.drawable.gray_btn_with_focused)
+        binding.btSignUp.apply {
+            isClickable = isEnabled
+            background = ContextCompat.getDrawable(
+                this@SignupTVActivity,
+                if (isEnabled) R.drawable.orange_btn_with_focused else R.drawable.gray_btn_with_focused
+            )
         }
     }
 
@@ -74,7 +74,7 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
         }
 
         binding.ivBack.setOnFocusChangeListener { view, isFocused ->
-            if(isFocused) binding.ivBack.addCircleRipple()
+            if (isFocused) binding.ivBack.addCircleRipple()
         }
     }
 
@@ -89,8 +89,8 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
     private fun initSignUpProcess() {
         if (areAllFieldsValid()) {
             viewModel.initSignUpProcess(
-                    binding.etUsername.text.toString(),
-                    binding.etPassword.text.toString()
+                binding.etUsername.text.toString(),
+                binding.etPassword.text.toString()
             )
         }
     }
@@ -102,13 +102,11 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
         val isFireTvStick = modelName.equals("AFTM", ignoreCase = true)
         val isSony = modelName.equals("BRAVIA*", ignoreCase = true)
 
-        if (isFireTvStick || isAmazonDevice) {
-            binding.clBackground.setBackgroundResource(R.drawable.bg_map_1080)
-        } else if (isSony) {
-            binding.clBackground.setBackgroundResource(R.drawable.bg_map_1080)
-        } else {
-            binding.clBackground.setBackgroundResource(R.drawable.map_bg_4k)
-        }
+        binding.clBackground.setBackgroundResource(
+            if (isFireTvStick || isAmazonDevice) R.drawable.bg_map_1080
+            else if (isSony) R.drawable.bg_map_1080
+            else R.drawable.map_bg_4k
+        )
     }
 
     private fun areAllFieldsValid(): Boolean {
