@@ -58,7 +58,7 @@
         android:theme="@style/AppTheme"
         tools:replace="allowBackup">
         <activity
-            android:name=".uiTV.plans.PaymentPlansTVActivity"
+            android:name=".uiTV.products.PaymentPlansTVActivity"
             android:exported="true" />
         <activity
             android:name=".uiTV.authentication.signup.SignupTVActivity"

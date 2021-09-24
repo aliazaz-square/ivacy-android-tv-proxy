@@ -291,7 +291,18 @@ dependencies {
     //viewmodel
     implementation "androidx.activity:activity-ktx:1.2.3"
 
+    implementation project(':service')
+    implementation project(':core')
+    implementation project(':network')
 
+    implementation "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:0.9.2"
+
+
+    //koin
+    implementation "org.koin:koin-android:1.0.2"
+    implementation "org.koin:koin-android-scope:1.0.2"
+    implementation "org.koin:koin-android-viewmodel:1.0.2"
+    implementation "org.koin:koin-android-architecture:1.0.0-alpha-12"
 
 }
 

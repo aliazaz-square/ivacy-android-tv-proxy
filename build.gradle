@@ -30,7 +30,6 @@ buildscript {
         classpath 'com.google.firebase:firebase-crashlytics-gradle:2.2.0'
         classpath "com.google.dagger:hilt-android-gradle-plugin:$hilt_version"
 
-
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
@@ -84,7 +83,7 @@ ext {
     playServicesMessagingVersion = '20.2.0'
     playServicesCrashVersion = '16.2.1'
     playServicesAnalyticsVersion = '17.0.0'
-    gsonVersion = '2.8.2'
+    gsonVersion = '2.8.5'
     retrofitVersion = '2.4.0'
     mockitoVersion = '1.10.19'
     powerMockito = '1.6.2'

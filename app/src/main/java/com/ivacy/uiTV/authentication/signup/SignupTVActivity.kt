@@ -10,7 +10,7 @@ import com.ivacy.R
 import com.ivacy.common.*
 import com.ivacy.common.activities.BaseActionBarActivity
 import com.ivacy.databinding.TvActivitySignUpBinding
-import com.ivacy.uiTV.plans.PaymentPlansTVActivity
+import com.ivacy.uiTV.products.PaymentPlansTVActivity
 
 
 class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {

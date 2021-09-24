@@ -12,6 +12,7 @@ import com.ivacy.common.Utilities;
 import com.ivacy.common.logger.Log;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
+import com.ivacy.uiTV.supportTicket.IvacyTVApp;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
 import com.purevpn.proxy.ProxyManager;
 
@@ -83,15 +84,10 @@ public class MixPanelHelper {
 
         AppController.getInstance().getMixpanelAPI()
                 .getPeople().identify(distinctId);
-        // Sets up GCM registration and handling of GCM messages
-        // for Google API project number '607084264279'
+        IvacyTVApp.Companion.getInstance().getMixpanelAPI()
+                .getPeople().identify(distinctId);
 
-//        MixpanelAPI.People people = AppController.getInstance().getMixpanelAPI()
-//                .getPeople();
 
-//        //Ivacy Project Id
-//        AppController.getInstance().getMixpanelAPI()
-//                .getPeople().initPushHandling("1030884229546");
 
         if (!TextUtils.isEmpty(Utilities.getSaveData(AppController.getInstance(), Constants.DEVICE_TOKEN))) {
             AppController.getInstance().getMixpanelAPI()

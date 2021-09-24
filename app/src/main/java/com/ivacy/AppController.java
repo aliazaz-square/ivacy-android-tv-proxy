@@ -6,12 +6,9 @@
 package com.ivacy;
 
 import android.app.Activity;
-import android.app.Application;
 import android.app.Service;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -23,19 +20,28 @@ import com.google.android.gms.analytics.Tracker;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
-import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.mixpanel.MixPanelHelper;
-import com.ivacy.common.mixpanel.MixpanelValidator;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
 import com.ivacy.data.source.ApiUrlRequest;
-import com.ivacy.modules.IvacyNetworkModule;
+import com.ivacy.modules.ntier.KoinModules;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
 
+
+import org.koin.android.ext.android.ComponentCallbacksExtKt;
+import org.koin.android.logger.AndroidLogger;
+import org.koin.core.KoinContext;
+import org.koin.dsl.context.ModuleDefinition;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import dagger.hilt.android.HiltAndroidApp;
+import kotlin.jvm.functions.Function1;
 import timber.log.Timber;
 
 @HiltAndroidApp
@@ -43,7 +49,7 @@ public class AppController extends MultiDexApplication {
 
     private static final String TAG = "AppController";
     public static AppController instance;
-//    private AppComponent component;
+    //    private AppComponent component;
     private MixpanelAPI mixpanelAPI;
 
 
@@ -185,6 +191,17 @@ public class AppController extends MultiDexApplication {
             //e.printStackTrace();
         }
 
+        List<Function1<KoinContext, ModuleDefinition>> modules = new ArrayList<>();
+        modules.add(KoinModules.INSTANCE.getKoinModules());
+
+        //initialising koin
+        ComponentCallbacksExtKt.startKoin(
+                this, this,
+                modules,
+                new HashMap<>(),
+                false,
+                new AndroidLogger()
+        );
     }
 
     static {

@@ -1,4 +1,4 @@
-package com.ivacy.uiTV.plans
+package com.ivacy.uiTV.products
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -9,17 +9,16 @@ import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.ivacy.R
-import com.ivacy.common.gone
-import com.ivacy.common.visible
+import com.ivacy.core.model.PackageModel
 import com.ivacy.databinding.TvItemPackageBinding
 
 class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClickListener) : RecyclerView.Adapter<PaymentPlansTVAdapter.ItemViewHolder>() {
 
     private var lastCheckedPosition = -1
-    var packagesList: ArrayList<com.ivacy.data.retrofitResponses.APackage> = ArrayList()
+    var packagesList: ArrayList<PackageModel> = ArrayList()
 
     interface PackagePlanClickListener {
-        fun onPackageClicked(aPackage: com.ivacy.data.retrofitResponses.APackage)
+        fun onPackageClicked(aPackage: PackageModel)
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -130,8 +129,8 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun setPackagesList(packagesList: List<com.ivacy.data.retrofitResponses.APackage>) {
-        this.packagesList = packagesList as ArrayList<com.ivacy.data.retrofitResponses.APackage>
+    fun setPackagesList(packagesList: List<PackageModel>) {
+        this.packagesList = packagesList as ArrayList<PackageModel>
         notifyDataSetChanged()
     }
 
