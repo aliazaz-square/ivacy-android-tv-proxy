@@ -1,17 +1,12 @@
 package com.ivacy.ui.authentication.login;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.drawable.BitmapDrawable;
 import android.os.Build;
 import android.os.Handler;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.Toast;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.MultiFormatWriter;
@@ -19,23 +14,19 @@ import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 import com.ivacy.BuildConfig;
 import com.ivacy.R;
-import com.ivacy.StringsValues;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.Version;
-import com.ivacy.common.activities.BaseActionBarActivity;
-import com.ivacy.common.logger.Log;
 import com.ivacy.common.mixpanel.MixPanelHelper;
+import com.ivacy.core.helper.StringValuesHelper;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
-import com.ivacy.data.source.remote.RemoteDataSource;
 import com.ivacy.databinding.ActivityLoginBinding;
 import com.ivacy.databinding.TvActivityLoginBinding;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
-import com.ivacy.ui.authentication.resetPassword.ResetPasswordActivity;
 import com.ivacy.uiTV.authentication.resetpassword.ResetPasswordTVActivity;
 import com.ivacy.uiTV.authentication.signup.SignupTVActivity;
 import com.ivacy.uiTV.main.MainTVActivity;
@@ -573,7 +564,7 @@ public class LoginPresenter implements LoginContract.Presenter {
     }
 
     public static String getQrCode(String dateTime,String code) {
-        return md5(dateTime + code + StringsValues.getSignatureSalt());
+        return md5(dateTime + code + new StringValuesHelper().getSignatureSalt());
     }
 
     public static String md5(String s) {

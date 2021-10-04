@@ -6,6 +6,8 @@
 package com.ivacy.common.fragments;
 
 
+import static org.koin.java.KoinJavaComponent.inject;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -20,14 +22,15 @@ import com.squareup.picasso.Picasso;
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import kotlin.Lazy;
 
 @AndroidEntryPoint
 public abstract class BaseFragment extends Fragment {
 
     public static boolean sDisableFragmentAnimations = false;
 
-    @Inject
-    IvacyRepository ivacyRepository;
+    Lazy<IvacyRepository> lazyIvacyRepository = inject(IvacyRepository.class);
+    IvacyRepository ivacyRepository = lazyIvacyRepository.getValue();
 
     @Inject
     Picasso picasso;

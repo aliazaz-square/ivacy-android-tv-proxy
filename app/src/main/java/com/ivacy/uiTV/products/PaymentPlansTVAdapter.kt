@@ -9,10 +9,14 @@ import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.ivacy.R
+import com.ivacy.common.gone
+import com.ivacy.common.logger.Log
+import com.ivacy.common.visible
 import com.ivacy.core.model.PackageModel
 import com.ivacy.databinding.TvItemPackageBinding
 
-class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClickListener) : RecyclerView.Adapter<PaymentPlansTVAdapter.ItemViewHolder>() {
+class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClickListener) :
+    RecyclerView.Adapter<PaymentPlansTVAdapter.ItemViewHolder>() {
 
     private var lastCheckedPosition = -1
     var packagesList: ArrayList<PackageModel> = ArrayList()
@@ -23,13 +27,13 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
 
     @SuppressLint("NotifyDataSetChanged")
     inner class ItemViewHolder(
-            private val parent: ViewGroup,
-            private val binding: TvItemPackageBinding = DataBindingUtil.inflate(
-                    LayoutInflater.from(parent.context),
-                    R.layout.tv_item_package,
-                    parent,
-                    false
-            )
+        private val parent: ViewGroup,
+        private val binding: TvItemPackageBinding = DataBindingUtil.inflate(
+            LayoutInflater.from(parent.context),
+            R.layout.tv_item_package,
+            parent,
+            false
+        )
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
@@ -45,16 +49,21 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
 //                    listener.onPackageClicked(aPackage = packagesList[adapterPosition])
 //                    notifyDataSetChanged()
 //                }
-
                 listener.onPackageClicked(aPackage = packagesList[adapterPosition])
 
+            }
+
+            binding.itemView.setOnFocusChangeListener { view, b ->
+                Log.i("Focus", "Focus $b $adapterPosition")
+                if (b) setUIForSelectedItem() else setUIForUnselectedItem()
             }
         }
 
         @SuppressLint("SetTextI18n")
         fun bind(position: Int) {
             binding.apply {
-                tvPlanPrice.text = packagesList[position].sPackageCurrencySymbol + packagesList[position].dPackagePrice.toString()
+                tvPlanPrice.text =
+                    packagesList[position].sPackageCurrencySymbol + packagesList[position].dPackagePrice.toString()
                 btPlanName.text = packagesList[position].sEventTitle
                 tvSave.text = packagesList[position].sPackageDiscountText
                 tvDesc.text = "Billed ${packagesList[position].sPackageSubtitle}"
@@ -62,7 +71,7 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
                         "${packagesList[position].dPackagePrice} ${packagesList[position].sPackageSubtitle}"
 
             }
-//
+
 //            if (packagesList[position].iIsBestSeller == 1) {
 //                setUIForSelectedItem()
 //                lastCheckedPosition = position
@@ -73,18 +82,18 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
 //            } else {
 //                setUIForUnselectedItem()
 //            }
-            binding.itemView.setOnFocusChangeListener { view, b ->
-                if(b) setUIForSelectedItem() else setUIForUnselectedItem()
-            }
 
 
         }
 
         private fun setUIForSelectedItem() {
             binding.apply {
-                itemView.background = ContextCompat.getDrawable(context, R.drawable.selected_pkg_background)
-                btBuyNow.background = ContextCompat.getDrawable(context, R.drawable.orange_round_btn)
-                btPlanName.background = ContextCompat.getDrawable(context, R.drawable.cyan_color_selected_round)
+                itemView.background =
+                    ContextCompat.getDrawable(context, R.drawable.selected_pkg_background)
+                btBuyNow.background =
+                    ContextCompat.getDrawable(context, R.drawable.orange_round_btn)
+                btPlanName.background =
+                    ContextCompat.getDrawable(context, R.drawable.cyan_color_selected_round)
                 tvSave.setTextColor(Color.YELLOW)
                 tvBillDesc.setTextColor(Color.WHITE)
                 tvDesc.setTextColor(Color.WHITE)
@@ -96,8 +105,10 @@ class PaymentPlansTVAdapter(val context: Context, val listener: PackagePlanClick
         private fun setUIForUnselectedItem() {
             binding.apply {
                 itemView.background = ContextCompat.getDrawable(context, R.drawable.gray_outline)
-                btBuyNow.background = ContextCompat.getDrawable(context, R.drawable.gray_circle_background)
-                btPlanName.background = ContextCompat.getDrawable(context, R.drawable.gray_circle_background)
+                btBuyNow.background =
+                    ContextCompat.getDrawable(context, R.drawable.gray_circle_background)
+                btPlanName.background =
+                    ContextCompat.getDrawable(context, R.drawable.gray_circle_background)
                 tvSave.setTextColor(Color.parseColor("#D6D5D5"))
                 tvDesc.setTextColor(Color.parseColor("#D6D5D5"))
                 tvBillDesc.setTextColor(Color.parseColor("#D6D5D5"))

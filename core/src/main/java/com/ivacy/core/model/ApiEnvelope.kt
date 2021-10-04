@@ -1,6 +1,6 @@
 package com.ivacy.core.model
 
 class ApiEnvelope<T> {
-    val header: ApiHeader? = null
+    val header: Header? = null
     val body: T? = null
 }

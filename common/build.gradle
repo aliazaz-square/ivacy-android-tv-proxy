@@ -30,13 +30,6 @@ android {
         }
     }
 
-
-    externalNativeBuild {
-        cmake {
-            path "src/main/cpp/CMakeLists.txt"
-        }
-    }
-
     dexOptions {
         javaMaxHeapSize "4g"
         preDexLibraries = false
@@ -80,4 +73,8 @@ dependencies {
     api "com.android.support:design:$rootProject.ext.supportLibraryVersion"
     api "com.android.support:support-v13:$rootProject.ext.supportLibraryVersion"
     api 'com.squareup.okhttp3:okhttp:3.11.0'
+
+
+    implementation project(':core')
+
 }

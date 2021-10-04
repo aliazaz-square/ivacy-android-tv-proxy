@@ -41,20 +41,19 @@ class PaymentPlansTVActivity : BaseActionBarActivity(), View.OnClickListener,
                     response.data.products?.let {
                         paymentPlansTVAdapter?.setPackagesList(it[1].aPackages)
                         binding.rvPlans.requestFocus()
-
                     }
                 }
                 is Resource.Error -> {
                     binding.pb.gone()
                     toast(response.exception.message ?: "Something went wrong")
                 }
-                is Resource.Loading -> binding.pb.visible()
             }
 
         })
     }
 
     private fun getProductPlans() {
+        binding.pb.visible()
         viewModel.getProductPlans()
     }
 

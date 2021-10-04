@@ -8,13 +8,13 @@ class EnvelopeConverter<T>(private val converter: Converter<ResponseBody, Envelo
     override fun convert(value: ResponseBody): T {
         val response = converter.convert(value)
 
-        if (response.header?.code == "0") {
+        if (response?.header?.code == "0") {
 
             if (response.body != null)
                 return response.body
 
         }
         // RxJava will call onError with this exception
-        throw ApiError(response.header?.message, response.header?.code)
+        throw ApiError(response?.header?.message, response?.header?.code)
     }
 }

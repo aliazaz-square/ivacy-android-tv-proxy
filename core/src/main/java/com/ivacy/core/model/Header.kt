@@ -1,6 +1,6 @@
 package com.ivacy.core.model
 
-class ApiHeader{
+class Header{
     lateinit var message: String
         internal set
 

@@ -1,5 +1,7 @@
 package com.ivacy.data.pushNotification;
 
+import static org.koin.java.KoinJavaComponent.inject;
+
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -32,6 +34,8 @@ import com.purevpn.proxy.ProxyManager;
 
 import javax.inject.Inject;
 
+import kotlin.Lazy;
+
 
 public class MessagingService extends FirebaseMessagingService {
 
@@ -39,8 +43,8 @@ public class MessagingService extends FirebaseMessagingService {
     private final String MIXPANEL_NOTIFICATION_CHANNEL_ID = "mixpanel_notify_10001";
     private final int MIXPANEL_NOTIFICATION_ID = 10001;
 
-    @Inject
-    IvacyRepository ivacyRepository;
+    Lazy<IvacyRepository> lazyIvacyRepository = inject(IvacyRepository.class);
+    IvacyRepository ivacyRepository = lazyIvacyRepository.getValue();
 
     @Override
     public void onCreate() {

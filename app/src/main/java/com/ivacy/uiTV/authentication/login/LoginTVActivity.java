@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.databinding.DataBindingUtil;
 
@@ -16,6 +17,7 @@ import com.ivacy.R;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.common.fragments.DialogClickListener;
+import com.ivacy.core.helper.StringValuesHelper;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.databinding.ActivityLoginBinding;
 import com.ivacy.databinding.TvActivityLoginBinding;
@@ -43,6 +45,9 @@ public class LoginTVActivity extends BaseActionBarActivity implements LoginContr
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
+        Toast.makeText(this , new StringValuesHelper().getHXK(), Toast.LENGTH_SHORT).show();
 
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_login);
 

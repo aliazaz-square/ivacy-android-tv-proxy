@@ -84,9 +84,6 @@ public class MixPanelHelper {
 
         AppController.getInstance().getMixpanelAPI()
                 .getPeople().identify(distinctId);
-        IvacyTVApp.Companion.getInstance().getMixpanelAPI()
-                .getPeople().identify(distinctId);
-
 
 
         if (!TextUtils.isEmpty(Utilities.getSaveData(AppController.getInstance(), Constants.DEVICE_TOKEN))) {

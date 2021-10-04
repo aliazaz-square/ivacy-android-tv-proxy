@@ -9,7 +9,7 @@ package com.ivacy.common;
 
 import android.util.Base64;
 
-import com.ivacy.StringsValues;
+import com.ivacy.core.helper.StringValuesHelper;
 
 import java.security.NoSuchAlgorithmException;
 
@@ -26,7 +26,7 @@ public class CryptoHelper {
 
     public CryptoHelper() {
 
-        String SecretKey = StringsValues.getPESalt();
+        String SecretKey = new StringValuesHelper().getPESalt();
 
         ivspec = new IvParameterSpec(SecretKey.getBytes());
 

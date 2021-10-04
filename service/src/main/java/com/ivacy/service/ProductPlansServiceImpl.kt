@@ -4,8 +4,8 @@ import com.ivacy.core.INetwork.IProductPlansNetwork
 import com.ivacy.core.IService.IProductPlansService
 import com.ivacy.core.model.ProductPlansModel
 import com.ivacy.core.model.Resource
-import org.koin.standalone.KoinComponent
-import org.koin.standalone.inject
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 import java.lang.Exception
 
 class ProductPlansServiceImpl: IProductPlansService, KoinComponent {
@@ -20,7 +20,6 @@ class ProductPlansServiceImpl: IProductPlansService, KoinComponent {
             is Resource.Error -> {
                 Resource.Error(response.exception)
             }
-            is Resource.Loading -> Resource.Loading
         }
     }
 }

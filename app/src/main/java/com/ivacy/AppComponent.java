@@ -1,6 +1,6 @@
 package com.ivacy;
 
-import com.ivacy.uiTV.products.PaymentPlansTVRepository;
+//import com.ivacy.uiTV.products.PaymentPlansTVRepository;
 
 //@Singleton
 //@Component(modules = {PicassoModule.class, DataSourceModule.class, SharedPrefModule.class})

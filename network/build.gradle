@@ -49,9 +49,11 @@ dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.1.1"
 
 
-    implementation "org.koin:koin-android:1.0.2"
-    implementation "org.koin:koin-android-scope:1.0.2"
-    implementation "org.koin:koin-android-viewmodel:1.0.2"
-    implementation "org.koin:koin-android-architecture:1.0.0-alpha-12"
+
+    // Koin main features for Android (Scope,ViewModel ...)
+    implementation "io.insert-koin:koin-android:3.1.2"
+    // Koin Java Compatibility
+    implementation "io.insert-koin:koin-android-compat:3.1.2"
+
 
 }

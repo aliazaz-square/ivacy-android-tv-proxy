@@ -5,6 +5,9 @@
 
 package com.ivacy;
 
+import static com.ivacy.core.helper.Constants.LIB_NAME;
+import static org.koin.core.context.DefaultContextExtKt.startKoin;
+
 import android.app.Activity;
 import android.app.Service;
 import android.content.Context;
@@ -22,26 +25,20 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.mixpanel.MixPanelHelper;
+import com.ivacy.core.helper.StringValuesHelper;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
 import com.ivacy.data.source.ApiUrlRequest;
-import com.ivacy.modules.ntier.KoinModules;
+import com.ivacy.modules.koin.KoinModules;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
 
 
-import org.koin.android.ext.android.ComponentCallbacksExtKt;
-import org.koin.android.logger.AndroidLogger;
-import org.koin.core.KoinContext;
-import org.koin.dsl.context.ModuleDefinition;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import org.koin.android.java.KoinAndroidApplication;
+import org.koin.core.KoinApplication;
 
 import dagger.hilt.android.HiltAndroidApp;
-import kotlin.jvm.functions.Function1;
 import timber.log.Timber;
 
 @HiltAndroidApp
@@ -191,23 +188,17 @@ public class AppController extends MultiDexApplication {
             //e.printStackTrace();
         }
 
-        List<Function1<KoinContext, ModuleDefinition>> modules = new ArrayList<>();
-        modules.add(KoinModules.INSTANCE.getKoinModules());
+        KoinApplication koin = KoinAndroidApplication.create(this)
+                .modules(KoinModules.INSTANCE.getKoinModules(),
+                        KoinModules.INSTANCE.getDataSourceModules(),
+                        KoinModules.INSTANCE.getIvacyApiModule(),
+                        KoinModules.INSTANCE.getPicassoModule());
+        startKoin(koin);
 
-        //initialising koin
-        ComponentCallbacksExtKt.startKoin(
-                this, this,
-                modules,
-                new HashMap<>(),
-                false,
-                new AndroidLogger()
-        );
     }
-
-    static {
-        System.loadLibrary(Utilities.LIB_NAME);
-    }
-
+static {
+    System.loadLibrary(LIB_NAME);
+}
 //    public AppComponent getComponent() {
 //        return component;
 //    }
@@ -220,7 +211,7 @@ public class AppController extends MultiDexApplication {
 
     public String getMixpanelKey() {
 
-        return StringsValues.getMixpanelKeyProduction();
+        return new StringValuesHelper().getMixpanelKeyProduction();
 //        if (BuildConfig.DEBUG)
 //            return StringsValues.getMixpanelKeyStaging();
 //        else

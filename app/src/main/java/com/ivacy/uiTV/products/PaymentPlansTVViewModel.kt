@@ -9,12 +9,12 @@ import com.ivacy.billing.IAPManager
 import com.ivacy.billing.SubscriptionServiceListener
 import com.ivacy.common.ResourceResult
 import com.ivacy.core.IService.IProductPlansService
+import com.ivacy.core.helper.WebRequestHelper
 import com.ivacy.core.model.ProductPlansModel
 import com.ivacy.core.model.Resource
 import kotlinx.coroutines.launch
-import org.koin.standalone.KoinComponent
-import org.koin.standalone.inject
-import java.lang.Exception
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 class PaymentPlansTVViewModel : ViewModel(), KoinComponent {
 
@@ -23,7 +23,6 @@ class PaymentPlansTVViewModel : ViewModel(), KoinComponent {
     val amazonPaymentResponse: MutableLiveData<ResourceResult<String>> = MutableLiveData()
 
     fun getProductPlans() = viewModelScope.launch {
-        productPlansResponse.postValue(Resource.Loading)
         when (val response = productPlansService.getProductPlans()) {
             is Resource.Success -> {
                 productPlansResponse.postValue(response)
@@ -31,11 +30,13 @@ class PaymentPlansTVViewModel : ViewModel(), KoinComponent {
             is Resource.Error -> {
                 productPlansResponse.postValue(Resource.Error(response.exception))
             }
-            is Resource.Loading -> Resource.Loading
         }
     }
 
     fun initAmazonPayment(activity: Activity, sSKU: String) {
+
+        WebRequestHelper()
+
         IAPManager.build(AppController.instance, arrayListOf(sSKU), ArrayList())
 
         IAPManager.addSubscriptionListener(object : SubscriptionServiceListener {

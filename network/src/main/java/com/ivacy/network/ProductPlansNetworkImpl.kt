@@ -1,7 +1,7 @@
 package com.ivacy.network
 
 import com.ivacy.core.INetwork.IProductPlansNetwork
-import com.ivacy.core.helper.ApiUrls
+import com.ivacy.core.helper.ApiUrls.allProducts
 import com.ivacy.core.model.ApiEnvelope
 import com.ivacy.core.model.ProductPlansModel
 import com.ivacy.core.model.Resource
@@ -16,8 +16,9 @@ class ProductPlansNetworkImpl : BaseNetworkImpl(), IProductPlansNetwork {
         val parameterizedType =
             Types.newParameterizedType(ApiEnvelope::class.java, ProductPlansModel::class.java)
 
-        val response = get(
-            "https://apps-ivacy.s3.amazonaws.com/android/premium/products/product-plans.json",
+        val response = getWithAuth(
+            "",
+            allProducts,
             HashMap(),
             HashMap(),
             ApiEnvelope<ProductPlansModel>(),
@@ -26,12 +27,11 @@ class ProductPlansNetworkImpl : BaseNetworkImpl(), IProductPlansNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.body?:ProductPlansModel())
+                Resource.Success(response.data.body ?: error("Couldn't receive data"))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
             }
-            is Resource.Loading -> Resource.Loading
         }
     }
 

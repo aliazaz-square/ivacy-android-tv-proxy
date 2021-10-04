@@ -14,9 +14,9 @@ import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
 import com.ivacy.AppController;
 import com.ivacy.R;
-import com.ivacy.StringsValues;
 import com.ivacy.common.GcmCryptoHelper;
 import com.ivacy.common.Utilities;
+import com.ivacy.core.helper.StringValuesHelper;
 import com.ivacy.data.models.AccessToken;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.Server;
@@ -27,7 +27,6 @@ import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
 import com.ivacy.data.retrofitResponses.MessageResponse;
 import com.ivacy.data.retrofitResponses.PaymentPlanResponse;
-import com.ivacy.data.retrofitResponses.ProductPlanResponse;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
 import com.ivacy.data.retrofitResponses.ServerResponse;
 import com.ivacy.data.retrofitResponses.UserResponse;
@@ -44,8 +43,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
-
-import javax.inject.Inject;
 
 import okhttp3.ResponseBody;
 import retrofit2.Response;
@@ -100,7 +97,7 @@ public class IvacyRepository {
 
     public static String deviceId;
 
-
+    StringValuesHelper stringValuesHelper = new StringValuesHelper();
     private final RemoteDataSource mRemoteDataSource;
     private final LocalDataSource mLocalDataSource;
 
@@ -113,7 +110,7 @@ public class IvacyRepository {
 
     private final String getGlobalConfigUrl = "https://apps-ivacy.s3.amazonaws.com/premium/android/global-policy-config.json";
 
-    @Inject
+
     public IvacyRepository(@Remote RemoteDataSource mRemoteDataSource, @Local LocalDataSource mLocalDataSource, Context context) {
         this.mRemoteDataSource = mRemoteDataSource;
         this.mLocalDataSource = mLocalDataSource;
@@ -1220,15 +1217,15 @@ public class IvacyRepository {
     }
 
     private String getSignature(String dateTime) {
-        return md5(dateTime + StringsValues.getSignatureSalt());
+        return md5(dateTime + stringValuesHelper.getSignatureSalt());
     }
 
     private String getPE(String dateTime) {
-        return md5(dateTime + StringsValues.getPESalt() + "1");
+        return md5(dateTime + stringValuesHelper.getPESalt() + "1");
     }
 
     private String getToken(String clientId) {
-        return md5(clientId + StringsValues.getSignatureSalt());
+        return md5(clientId + stringValuesHelper.getSignatureSalt());
     }
 
     private String getLocale() {
@@ -1264,7 +1261,7 @@ public class IvacyRepository {
         params.put(PRM_LOCALE, getLocale());
         params.put(PRM_SIGNATURE, getSignature(dateTime));
         params.put(PRM_DATETIME, dateTime);
-        params.put(PRM_APP_TYPE, Constants.APP_TYPE);
+        params.put(PRM_APP_TYPE, "swagger");//Constants.APP_TYPE);
         params.put(PRM_APP_VERSION, Utilities.getAppVersion(AppController.getInstance()));
         params.put(PRM_OLD_APP_VERSION, Utilities.getAppVersion(AppController.getInstance()));
 
@@ -1279,7 +1276,7 @@ public class IvacyRepository {
 
         String plainText = new JSONObject(params).toString();
 
-        return GcmCryptoHelper.encrypt(plainText, GcmCryptoHelper.HexToByte(StringsValues.getHXK()), GcmCryptoHelper.HexToByte(StringsValues.getIVK())).replaceAll("[\\n\\t ]", "");
+        return GcmCryptoHelper.encrypt(plainText, GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()), GcmCryptoHelper.HexToByte(stringValuesHelper.getIVK())).replaceAll("[\\n\\t ]", "");
     }
 
     private HashMap<String, String> getGeneralParams(HashMap<String, String> params, boolean sPEChk, boolean sPEntChk) {
@@ -1307,7 +1304,7 @@ public class IvacyRepository {
 
         HashMap<String, String> bodyParam = new HashMap<>();
 
-        bodyParam.put(PRM_GET_BODY, GcmCryptoHelper.encrypt(plainText, GcmCryptoHelper.HexToByte(StringsValues.getHXK()), GcmCryptoHelper.HexToByte(StringsValues.getIVK())).replaceAll("[\\n\\t ]", ""));
+        bodyParam.put(PRM_GET_BODY, GcmCryptoHelper.encrypt(plainText, GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()), GcmCryptoHelper.HexToByte(stringValuesHelper.getIVK())).replaceAll("[\\n\\t ]", ""));
 
         return bodyParam;
     }

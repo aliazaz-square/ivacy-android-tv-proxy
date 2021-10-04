@@ -1,43 +1,21 @@
 package com.ivacy.data.source.remote;
 
 import android.annotation.SuppressLint;
-import android.app.ProgressDialog;
 import android.content.Context;
-import android.net.ConnectivityManager;
-import android.os.Build;
-import android.provider.Settings;
 import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
-import com.datalayermodule.models.ChannelsBean;
-import com.datalayermodule.models.CountriesBean;
-import com.datalayermodule.models.EventsBean;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.ivacy.AppController;
 import com.ivacy.R;
-import com.ivacy.StringsValues;
 import com.ivacy.common.CryptoHelper;
 import com.ivacy.common.GcmCryptoHelper;
 import com.ivacy.common.Utilities;
+import com.ivacy.core.helper.StringValuesHelper;
 import com.ivacy.data.models.AccessToken;
 import com.ivacy.data.models.Header;
-import com.ivacy.data.models.Server;
-import com.ivacy.data.models.UserModel;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.AccessTokenResponse;
-import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
-import com.ivacy.data.retrofitResponses.GuidResponse;
-import com.ivacy.data.retrofitResponses.HelpContentResponse;
-import com.ivacy.data.retrofitResponses.IpToLocationResponse;
-import com.ivacy.data.retrofitResponses.MessageResponse;
-import com.ivacy.data.retrofitResponses.PSKResponse;
-import com.ivacy.data.retrofitResponses.ProductPlanResponse;
-import com.ivacy.data.retrofitResponses.PskModel;
-import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
-import com.ivacy.data.retrofitResponses.ServerResponse;
-import com.ivacy.data.retrofitResponses.UserResponse;
 import com.ivacy.data.source.IvacyApi;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.ui.Constants;
@@ -47,17 +25,12 @@ import com.squareup.moshi.JsonEncodingException;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONObject;
 
-import java.io.InputStream;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.UUID;
 
 import javax.inject.Inject;
@@ -294,22 +267,22 @@ public class RemoteDataSource {
             callback.onSuccess(accessToken);
             return;
         }
-
+        StringValuesHelper stringValuesHelper = new StringValuesHelper();
         HashMap<String, String> params = new HashMap<>();
 
         //params.put(PRM_SECRET_KEY, secretKey);
         //params.put(PRM_GRANT_TYPE, isValid ? "secret" : "refresh");
         //params.put(PRM_REFRESH_TOKEN, isValid ? "" : accessToken.getRefreshToken());
 
-        params.put(PRM_CLIENT_ID, StringsValues.getIVCClient());
-        params.put(PRM_CLIENT_SECRET,  StringsValues.getIVCSecret());
-        params.put(PRM_SCOPE, StringsValues.getIVCScope());
-        params.put(PRM_GRANT_TYPE, isValid ? StringsValues.getIVCGrant() : PRM_REFRESH_TOKEN);
+        params.put(PRM_CLIENT_ID, stringValuesHelper.getIVCClient());
+        params.put(PRM_CLIENT_SECRET,  stringValuesHelper.getIVCSecret());
+        params.put(PRM_SCOPE, stringValuesHelper.getIVCScope());
+        params.put(PRM_GRANT_TYPE, isValid ? stringValuesHelper.getIVCGrant() : PRM_REFRESH_TOKEN);
         params.put(PRM_REFRESH_TOKEN, isValid ? "" : accessToken.getRefreshToken());
 
         String plainText = new JSONObject(params).toString();
 
-        String encryptedText = GcmCryptoHelper.encrypt(plainText, GcmCryptoHelper.HexToByte(StringsValues.getHXK()), GcmCryptoHelper.HexToByte(StringsValues.getIVK())).replaceAll("[\\n\\t ]", "");
+        String encryptedText = GcmCryptoHelper.encrypt(plainText, GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()), GcmCryptoHelper.HexToByte(stringValuesHelper.getIVK())).replaceAll("[\\n\\t ]", "");
 
         postApiWebRequest(baseUrl, ApiUrls.getInstance(context).getAuth_accessToken(), getIvacyHeaders(""), encryptedText, new GeneralCallback<Response<ResponseBody>>() {
             @Override
@@ -324,7 +297,7 @@ public class RemoteDataSource {
 
                             if(response.getBody() != null && !TextUtils.isEmpty(response.getBody().getData())){
 
-                                String decryptedResponse = GcmCryptoHelper.decrypt(response.getBody().getData(), GcmCryptoHelper.HexToByte(StringsValues.getHXK()), GcmCryptoHelper.HexToByte(StringsValues.getIVK())).replaceAll("[\\n\\t ]", "");
+                                String decryptedResponse = GcmCryptoHelper.decrypt(response.getBody().getData(), GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()), GcmCryptoHelper.HexToByte(new StringValuesHelper().getIVK())).replaceAll("[\\n\\t ]", "");
 
                                 AccessToken accessTokenResponse = Utilities.getObjectFromMoshi(decryptedResponse, AccessToken.class);
 

@@ -9,14 +9,16 @@ import androidx.databinding.DataBindingUtil
 import com.ivacy.R
 import com.ivacy.common.*
 import com.ivacy.common.activities.BaseActionBarActivity
+import com.ivacy.core.model.Resource
 import com.ivacy.databinding.TvActivitySignUpBinding
+import com.ivacy.uiTV.authentication.AuthenticationViewModel
 import com.ivacy.uiTV.products.PaymentPlansTVActivity
 
 
 class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
 
     private lateinit var binding: TvActivitySignUpBinding
-    private val viewModel: SignUpTVViewModel by viewModels()
+    private val viewModel: AuthenticationViewModel by viewModels()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,18 +29,29 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
         subscribeObservers()
     }
 
+    override fun onClick(p0: View?) {
+        when (p0?.id) {
+            R.id.btSignUp -> initSignUpProcess()
+            R.id.tvForgetPass -> launchActivity<PaymentPlansTVActivity>()
+            R.id.ivBack -> finishWithPendingTransition()
+        }
+    }
+
+    override fun onBackPressed() {
+        finishWithPendingTransition()
+    }
+
     private fun subscribeObservers() {
-        viewModel.signupResponse.observe(this, { response ->
+        viewModel.loginSignUpResponse.observe(this, { response ->
             when (response) {
-                is ResourceResult.Success -> {
+                is Resource.Success -> {
                     displayProgressbar(false)
                     toast("Success")
                 }
-                is ResourceResult.Error -> {
+                is Resource.Error -> {
                     displayProgressbar(false)
-                    toast(response.message ?: "Something went wrong")
+                    toast(response.exception.message ?: "Something went wrong")
                 }
-                is ResourceResult.Loading -> displayProgressbar(true)
             }
         })
     }
@@ -78,17 +91,10 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
         }
     }
 
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.btSignUp -> initSignUpProcess()
-            R.id.tvForgetPass -> launchActivity<PaymentPlansTVActivity>()
-            R.id.ivBack -> finishWithPendingTransition()
-        }
-    }
-
     private fun initSignUpProcess() {
         if (areAllFieldsValid()) {
-            viewModel.initSignUpProcess(
+            displayProgressbar(isDisplayed = true)
+            viewModel.signUp(
                 binding.etUsername.text.toString(),
                 binding.etPassword.text.toString()
             )
@@ -134,9 +140,5 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
         }
 
         return true
-    }
-
-    override fun onBackPressed() {
-        finishWithPendingTransition()
     }
 }

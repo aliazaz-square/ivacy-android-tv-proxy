@@ -12,31 +12,20 @@ import com.google.android.gms.analytics.Tracker
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.ivacy.AppController
 import com.ivacy.BuildConfig
 import com.ivacy.R
-import com.ivacy.StringsValues
 import com.ivacy.common.Utilities
 import com.ivacy.common.mixpanel.MixPanelHelper
 import com.ivacy.data.models.daynamicUrls.ApiUrls
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse
 import com.ivacy.data.source.ApiUrlRequest
 import com.ivacy.data.source.ApiUrlRequest.ApiRequestInterface
-import com.ivacy.modules.ntier.KoinModules
-import com.ivacy.modules.ntier.KoinModules.koinModules
 import com.ivacy.ui.ConnectionProfile
 import com.ivacy.ui.Constants
 import com.mixpanel.android.mpmetrics.MixpanelAPI
-import org.koin.android.ext.android.startKoin
-import org.koin.android.logger.AndroidLogger
-import org.koin.core.KoinContext
-import org.koin.dsl.context.ModuleDefinition
 import timber.log.Timber
 import timber.log.Timber.DebugTree
 import java.lang.Exception
-import java.util.ArrayList
-import java.util.HashMap
-import kotlin.jvm.functions.Function1
 
 class IvacyTVApp : MultiDexApplication() {
 
@@ -77,12 +66,12 @@ class IvacyTVApp : MultiDexApplication() {
     override fun onCreate() {
         super.onCreate()
 
-        try {
-            mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey())
-            MixPanelHelper.identify(ConnectionProfile.getConnectingProfile())
-        } catch (ex: Exception) {
-            Log.e("Exception", ex.message)
-        }
+//        try {
+//            mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey())
+//            MixPanelHelper.identify(ConnectionProfile.getConnectingProfile())
+//        } catch (ex: Exception) {
+//            Log.e("Exception", ex.message)
+//        }
         instance = this
         try {
             getDefaultTracker()
@@ -155,17 +144,16 @@ class IvacyTVApp : MultiDexApplication() {
             //e.printStackTrace();
         }
         //initialising koin
-        startKoin(this, listOf(koinModules))
     }
 
     override fun attachBaseContext(newBase: Context?) {
         super.attachBaseContext(newBase)
         MultiDex.install(this)
     }
-
-    fun getMixpanelKey(): String? {
-        return StringsValues.getMixpanelKeyProduction()
-    }
+//
+//    fun getMixpanelKey(): String? {
+//        return StringsValuesHelper().getMixpanelKeyProduction()
+//    }
 
     fun getMixpanelAPI(): MixpanelAPI? {
         return mixpanelAPI

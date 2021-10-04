@@ -1,5 +1,8 @@
 package com.ivacy.common.activities;
 
+import static org.koin.java.KoinJavaComponent.get;
+import static org.koin.java.KoinJavaComponent.inject;
+
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
@@ -29,6 +32,7 @@ import com.squareup.picasso.Picasso;
 import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
+import kotlin.Lazy;
 
 @AndroidEntryPoint
 public class BaseActionBarActivity extends AppCompatActivity {
@@ -36,11 +40,18 @@ public class BaseActionBarActivity extends AppCompatActivity {
 
     public ProgressDialog progressDailog;
 
-    @Inject
-    protected IvacyRepository ivacyRepository;
+//    @Inject
+//    protected IvacyRepository ivacyRepository;
 
-    @Inject
-    Picasso picasso;
+//    Lazy<IvacyRepository> lazyIvacyRepository = inject(IvacyRepository.class);
+//    protected Lazy<Picasso> picasso = inject(Picasso.class);
+
+    protected IvacyRepository ivacyRepository = get(IvacyRepository.class);
+    protected Picasso picasso = get(Picasso.class);
+//    protected IvacyRepository ivacyRepository = lazyIvacyRepository.getValue();
+
+//    @Inject
+//    Picasso picasso;
 
     protected FragmentManager.OnBackStackChangedListener mOnBackStackChangedListener = new FragmentManager.OnBackStackChangedListener() {
         @Override
@@ -116,7 +127,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
         try {
             toolbar.setTitle(heading);
             TextView tvtemp = getToolbarTitleView(this, toolbar);
-            if (tvtemp != null){
+            if (tvtemp != null) {
                 tvtemp.setTypeface(FontBinder.get("Muli-Light"));
                 tvtemp.setTextSize(25);
             }
@@ -223,7 +234,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
         super.onStop();
-        if(progressDailog!=null  && progressDailog.isShowing()){
+        if (progressDailog != null && progressDailog.isShowing()) {
             progressDailog.dismiss();
         }
     }
@@ -231,7 +242,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if(progressDailog!=null  && progressDailog.isShowing()){
+        if (progressDailog != null && progressDailog.isShowing()) {
             progressDailog.dismiss();
         }
     }

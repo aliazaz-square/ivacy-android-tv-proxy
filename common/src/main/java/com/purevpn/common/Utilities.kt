@@ -34,6 +34,7 @@ import androidx.appcompat.app.AppCompatActivity
 
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.ivacy.core.helper.StringValuesHelper
 import com.purevpn.common.encryption.SecurePreferences
 
 import org.json.JSONObject
@@ -300,7 +301,7 @@ object Utilities {
     }
 
     fun saveDataSecure(context: Context, key: String, value: String) {
-        val preferences = SecurePreferences(context, PACKAGE_NAME, StringsValues.getSalt(), false)
+        val preferences = SecurePreferences(context, PACKAGE_NAME, StringValuesHelper().getSalt(), false)
         preferences.put(key, value)
     }
 
@@ -351,7 +352,7 @@ object Utilities {
     }
 
     fun getSecureSaveData(context: Context, key: String): String {
-        val preferences = SecurePreferences(context, PACKAGE_NAME, StringsValues.getSalt(), false)
+        val preferences = SecurePreferences(context, PACKAGE_NAME,StringValuesHelper().getSalt(), false)
         return preferences.getString("userId")
     }
 
