@@ -7,6 +7,7 @@ import com.ivacy.core.helper.*
 import com.ivacy.core.helper.Constants.AUTHORIZATION
 import com.ivacy.core.helper.Constants.IAID
 import com.ivacy.core.helper.Constants.IVACY_APP_ID
+import com.ivacy.core.helper.Constants.IVACY_LAST_SUCCESS_URL
 import com.ivacy.core.helper.Constants.IVACY_USER_AGENT
 import com.ivacy.core.helper.Constants.IVCUA
 import com.ivacy.core.helper.Constants.PACKAGE
@@ -93,7 +94,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                 headers = getIvacyHeaders(""),
                 body = encryptedText,
                 type = ApiEnvelope<AccessTokenModel>(),
-                parameterizedType = parameterizedType
+                parameterizedType = parameterizedType,
+                true
             )
 
         return when (response) {
@@ -126,7 +128,10 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         calendar.time = lastTime
         try {
             if (AccessToken.accessTokenModel != null) {
-                calendar.add(GregorianCalendar.SECOND, AccessToken.accessTokenModel?.expires_in ?: 0)
+                calendar.add(
+                    GregorianCalendar.SECOND,
+                    AccessToken.accessTokenModel?.expires_in ?: 0
+                )
             } else {
                 calendar.add(GregorianCalendar.SECOND, 3600)
             }
@@ -144,7 +149,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         headers: HashMap<String, String>,
         params: HashMap<String, String>,
         type: T,
-        parameterizedType: ParameterizedType
+        parameterizedType: ParameterizedType,
+        retry: Boolean
     ): Resource<T> {
         setProperties(baseUrl, endPoint, params, headers, "")
         when (val httpResponse =
@@ -154,6 +160,9 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                     setHttpApiProperties(this)
                     when (code()) {
                         200 -> {
+                            if (endPoint != "") {
+                                Utilities.saveData(context, IVACY_LAST_SUCCESS_URL, baseUrl)
+                            }
                             val response = body()?.string()
                             response?.let {
                                 return when (val mapObject =
@@ -169,7 +178,22 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                             Resource.Error(Exception("Something went wrong"))
                         }
                         else -> {
-                            Resource.Error(Exception("Something went wrong"))
+                            if (retry) {
+                                val retryChk = ArrayList<Boolean>()
+                                retryChk.add(0, false)
+                                get(
+                                    Utilities.getRetryDomainUrl(baseUrl, context, retryChk),
+                                    endPoint,
+                                    headers,
+                                    params,
+                                    type,
+                                    parameterizedType,
+                                    retryChk[0]
+                                )
+                            } else {
+                                Resource.Error(Exception("Api error"))
+
+                            }
                         }
                     }
                 }
@@ -189,7 +213,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         headers: HashMap<String, String>,
         body: String,
         type: T,
-        parameterizedType: ParameterizedType
+        parameterizedType: ParameterizedType,
+        retry: Boolean
     ): Resource<T> {
         setProperties(baseUrl, endPoint, HashMap(), headers, body)
         when (val httpResponse =
@@ -199,6 +224,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                     setHttpApiProperties(this)
                     when (code()) {
                         200 -> {
+                            Utilities.saveData(context, IVACY_LAST_SUCCESS_URL, baseUrl)
                             val response = body()?.string()
                             if (response != null) {
                                 response.let {
@@ -217,7 +243,22 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                             }
                         }
                         else -> {
-                            Resource.Error(Exception("Api error"))
+                            if (retry) {
+                                val retryChk = ArrayList<Boolean>()
+                                retryChk.add(0, false)
+                                post(
+                                    Utilities.getRetryDomainUrl(baseUrl, context, retryChk),
+                                    endPoint,
+                                    headers,
+                                    body,
+                                    type,
+                                    parameterizedType,
+                                    retryChk[0]
+                                )
+                            } else {
+                                Resource.Error(Exception("Api error"))
+
+                            }
                         }
                     }
                 }
@@ -236,7 +277,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         params: HashMap<String, String>,
         headers: HashMap<String, String>,
         type: T,
-        parameterizedType: ParameterizedType
+        parameterizedType: ParameterizedType,
+        retry: Boolean
     ): Resource<T> {
         return when (val accessToken = getAccessToken()) {
             is Resource.Success -> get(
@@ -245,7 +287,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                 getIvacyHeaders("${accessToken.data.token_type} ${accessToken.data.access_token}"),
                 params,
                 type,
-                parameterizedType
+                parameterizedType,
+                retry
             )
             is Resource.Error -> Resource.Error(accessToken.exception)
         }
@@ -257,7 +300,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         headers: HashMap<String, String>,
         body: String,
         type: T,
-        parameterizedType: ParameterizedType
+        parameterizedType: ParameterizedType,
+        retry: Boolean
     ): Resource<T> {
         return when (val accessToken = getAccessToken()) {
             is Resource.Success -> post(
@@ -266,7 +310,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                 getIvacyHeaders("${accessToken.data.token_type} ${accessToken.data.access_token}"),
                 body,
                 type,
-                parameterizedType
+                parameterizedType,
+                retry
             )
             is Resource.Error -> Resource.Error(accessToken.exception)
         }
@@ -319,12 +364,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
 
     private fun getIvacyAppId(): String {
         if (Utilities.getSaveData(context, IAID) == null
-            || TextUtils.isEmpty(
-                Utilities.getSaveData(
-                    context,
-                    IAID
-                )
-            )
+            || TextUtils.isEmpty(Utilities.getSaveData(context, IAID))
         ) {
             Utilities.saveData(
                 context,
@@ -336,13 +376,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
     }
 
     private fun getIvacyUserAgent(): String {
-        return if (!TextUtils.isEmpty(
-                Utilities.getSaveData(
-                    context,
-                    IVCUA
-                )
-            )
-        ) {
+        return if (!TextUtils.isEmpty(Utilities.getSaveData(context, IVCUA))) {
             try {
                 CryptoHelper(stringValuesHelper.getPESalt()).decrypt(
                     Utilities.getSaveData(

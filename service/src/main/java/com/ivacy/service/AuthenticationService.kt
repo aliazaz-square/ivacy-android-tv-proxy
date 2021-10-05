@@ -3,6 +3,7 @@ package com.ivacy.service
 import com.ivacy.core.INetwork.IAuthenticationNetwork
 import com.ivacy.core.IService.IAuthenticationService
 import com.ivacy.core.model.Header
+import com.ivacy.core.model.QRCodeVerificationStatusModel
 import com.ivacy.core.model.Resource
 import com.ivacy.core.model.UserModel
 import org.koin.core.component.KoinComponent
@@ -35,12 +36,39 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
             is Resource.Error -> {
                 Resource.Error(response.exception)
             }
-            
+
         }
     }
 
     override suspend fun resetPassword(email: String): Resource<Header> {
         return when (val response = authenticationNetwork.resetPassword(email)) {
+            is Resource.Success -> {
+                Resource.Success(response.data)
+            }
+            is Resource.Error -> {
+                Resource.Error(response.exception)
+            }
+        }
+    }
+
+    override suspend fun qrCodeVerificationStatus(qrCode: String): Resource<QRCodeVerificationStatusModel> {
+        return when (val response = authenticationNetwork.qrCodeVerificationStatus(qrCode)) {
+            is Resource.Success -> {
+                Resource.Success(response.data)
+            }
+            is Resource.Error -> {
+                Resource.Error(response.exception)
+            }
+        }
+    }
+
+    override suspend fun captureQRCode(
+        qrCode: String,
+        appVersion: String,
+        deviceToken: String?
+    ): Resource<Header> {
+        return when (val response =
+            authenticationNetwork.captureQRCode(qrCode, appVersion, deviceToken)) {
             is Resource.Success -> {
                 Resource.Success(response.data)
             }

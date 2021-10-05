@@ -23,7 +23,8 @@ interface IBaseNetwork {
         headers: HashMap<String, String>,
         params: HashMap<String, String>,
         type: T,
-        parameterizedType: ParameterizedType
+        parameterizedType: ParameterizedType,
+        retry:Boolean
     ): Resource<T>
 
     suspend fun <T> post(
@@ -32,7 +33,8 @@ interface IBaseNetwork {
         headers: HashMap<String, String>,
         body: String,
         type: T,
-        parameterizedType: ParameterizedType
+        parameterizedType: ParameterizedType,
+        retry:Boolean
     ): Resource<T>
 
 }

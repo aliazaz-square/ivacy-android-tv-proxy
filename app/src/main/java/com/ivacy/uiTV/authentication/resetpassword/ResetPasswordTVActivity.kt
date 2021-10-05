@@ -26,14 +26,12 @@ import com.ivacy.uiTV.authentication.AuthenticationViewModel
 import javax.inject.Inject;
 
 /**
- * Created by asad on 1/27/18.
+ * Created by fahad on 10/5/18.
  */
  class ResetPasswordTVActivity : BaseActionBarActivity() {
 
-    lateinit var binding: TvActivityResetPasswordBinding
-
+    private lateinit var binding: TvActivityResetPasswordBinding
     private var mTracker: Tracker? = null
-
     private val viewModel: AuthenticationViewModel by viewModels()
 
 

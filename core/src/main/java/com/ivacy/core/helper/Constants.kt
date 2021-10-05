@@ -69,6 +69,7 @@ object Constants {
     const val DEVICE_TOKEN = "device_token"
     const val IVACY_LAST_SUCCESS_URL = "ivacy_last_success_url"
     const val AppsFlyerCD = "apps_flyer_cd"
+    const val DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS"
 
 
 }

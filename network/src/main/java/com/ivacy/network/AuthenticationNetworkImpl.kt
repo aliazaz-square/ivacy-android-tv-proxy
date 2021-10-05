@@ -3,12 +3,15 @@ package com.ivacy.network
 import com.ivacy.core.INetwork.IAuthenticationNetwork
 import com.ivacy.core.helper.ApiUrls
 import com.ivacy.core.helper.Constants.DEVICE_TOKEN
+import com.ivacy.core.helper.Constants.PRM_APP_VERSION
 import com.ivacy.core.helper.Constants.PRM_DEVICE_TOKEN
 import com.ivacy.core.helper.Constants.PRM_EMAIL
 import com.ivacy.core.helper.Constants.PRM_EXTRA_DATA
 import com.ivacy.core.helper.Constants.PRM_FTTP_UUID
 import com.ivacy.core.helper.Constants.PRM_GDPR_STATUS
+import com.ivacy.core.helper.Constants.PRM_OLD_APP_VERSION
 import com.ivacy.core.helper.Constants.PRM_PASSWORD
+import com.ivacy.core.helper.Constants.PRM_QRCODE
 import com.ivacy.core.helper.Constants.PRM_REGEX_VERSION
 import com.ivacy.core.helper.Utilities
 import com.ivacy.core.model.*
@@ -36,8 +39,9 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
                 sPEChk = true,
                 sPEntChk = false
             ),
-            ApiEnvelope<UserModel>(),
-            parameterizedType
+            type = ApiEnvelope<UserModel>(),
+            parameterizedType = parameterizedType,
+            retry = true
         )
 
         return when (response) {
@@ -81,8 +85,9 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
                 sPEChk = false,
                 sPEntChk = true
             ),
-            ApiEnvelope<UserModel>(),
-            parameterizedType
+            type = ApiEnvelope<UserModel>(),
+            parameterizedType = parameterizedType,
+            retry = true
         )
 
         return when (response) {
@@ -100,7 +105,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
         params[PRM_EMAIL] = email
         val domainUrl = Utilities.getDomainUrl(context)
 
-         val parameterizedType =
+        val parameterizedType =
             Types.newParameterizedType(ApiEnvelope::class.java, Header::class.java)
         val response = postWithAuth(
             baseUrl = domainUrl,
@@ -111,8 +116,9 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
                 sPEChk = false,
                 sPEntChk = false
             ),
-            ApiEnvelope<Header>(),
-            parameterizedType
+            type = ApiEnvelope<Header>(),
+            parameterizedType = parameterizedType,
+            retry = true
         )
 
         return when (response) {
@@ -123,6 +129,83 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
                 Resource.Error(response.exception)
             }
         }
+    }
+
+    override suspend fun qrCodeVerificationStatus(qrCode: String): Resource<QRCodeVerificationStatusModel> {
+
+        val params = HashMap<String, String>()
+        params[PRM_QRCODE] = qrCode
+        val domainUrl = Utilities.getDomainUrl(context)
+
+        val parameterizedType =
+            Types.newParameterizedType(
+                ApiEnvelope::class.java,
+                QRCodeVerificationStatusModel::class.java
+            )
+        val response = postWithAuth(
+            baseUrl = domainUrl,
+            endPoint = ApiUrls.getQRCodeVerificationStatus,
+            headers = HashMap(),
+            body = getGeneralParamsRaw(
+                params = params,
+                sPEChk = true,
+                sPEntChk = false
+            ),
+            type = ApiEnvelope<QRCodeVerificationStatusModel>(),
+            parameterizedType = parameterizedType,
+            retry = false
+        )
+        return when (response) {
+            is Resource.Success -> {
+                Resource.Success(response.data.body ?: error("Couldn't receive data"))
+            }
+            is Resource.Error -> {
+                Resource.Error(response.exception)
+            }
+        }
+
+    }
+
+    override suspend fun captureQRCode(
+        qrCode: String,
+        appVersion: String,
+        deviceToken: String?
+    ): Resource<Header> {
+
+        val params = HashMap<String, String>()
+        params[PRM_QRCODE] = qrCode
+        params[PRM_DEVICE_TOKEN] = deviceToken ?: ""
+        params[PRM_APP_VERSION] = appVersion
+        params[PRM_OLD_APP_VERSION] = appVersion
+
+        val parameterizedType =
+            Types.newParameterizedType(ApiEnvelope::class.java, Header::class.java)
+
+        val domainUrl = Utilities.getDomainUrl(context)
+
+        val response = postWithAuth(
+            baseUrl = domainUrl,
+            endPoint = ApiUrls.capture_qrcode,
+            headers = HashMap(),
+            body = getGeneralParamsRaw(
+                params = params,
+                sPEChk = true,
+                sPEntChk = false
+            ),
+            type = ApiEnvelope<Header>(),
+            parameterizedType = parameterizedType,
+            retry = false
+        )
+
+        return when (response) {
+            is Resource.Success -> {
+                Resource.Success(response.data.header ?: error("Couldn't receive data"))
+            }
+            is Resource.Error -> {
+                Resource.Error(response.exception)
+            }
+        }
+
     }
 
 

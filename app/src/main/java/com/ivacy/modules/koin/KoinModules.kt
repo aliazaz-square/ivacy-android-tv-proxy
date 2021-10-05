@@ -6,7 +6,6 @@ import com.datalayermodule.db.dataLayer.LocalDataSource
 import com.ivacy.AppController
 import com.ivacy.common.ssl.IgnoreSSLTrustManager
 import com.ivacy.common.ssl.Tls12SocketFactory
-import com.ivacy.core.INetwork.IAccessTokenNetwork
 import com.ivacy.core.INetwork.IAuthenticationNetwork
 import com.ivacy.core.INetwork.INetworkApi
 import com.ivacy.core.INetwork.IProductPlansNetwork
@@ -18,7 +17,6 @@ import com.ivacy.data.source.IvacyApi
 import com.ivacy.data.source.IvacyRepository
 import com.ivacy.data.source.remote.RemoteDataSource
 import com.ivacy.modules.IvacyNetworkModule
-import com.ivacy.network.AccessTokenNetwork
 import com.ivacy.network.AuthenticationNetworkImpl
 import com.ivacy.network.ProductPlansNetworkImpl
 import com.ivacy.service.AuthenticationService
@@ -53,7 +51,6 @@ object KoinModules {
         factory<IProductPlansService> { ProductPlansServiceImpl() }
         factory<IAuthenticationNetwork> { AuthenticationNetworkImpl() }
         factory<IAuthenticationService> { AuthenticationService() }
-        factory<IAccessTokenNetwork> { AccessTokenNetwork() }
     }
 
     val ivacyApiModule = module {

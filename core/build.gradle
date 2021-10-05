@@ -60,6 +60,13 @@ dependencies {
     // Koin Java Compatibility
     implementation "io.insert-koin:koin-android-compat:3.1.2"
 
+    //gson
+    implementation "com.google.code.gson:gson:2.8.5"
+
+    //QRCode
+    implementation 'com.github.kenglxn.QRGen:javase:2.4.0'
+
+
 
     //gcm encryption
     implementation group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.64'
