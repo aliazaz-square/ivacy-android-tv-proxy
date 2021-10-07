@@ -242,8 +242,8 @@ object Utilities {
             for (y in 0 until bitMatrixHeight) {
                 val offset = y * bitMatrixWidth
                 for (x in 0 until bitMatrixWidth) {
-                    pixels[offset + x] = if (bitMatrix.get(x, y)) Color.parseColor("#000")
-                    else Color.parseColor("FFFFFF")
+                    pixels[offset + x] = if (bitMatrix.get(x, y)) Color.parseColor("#000000")
+                    else Color.parseColor("#FFFFFF")
                 }
             }
             val bitmap =

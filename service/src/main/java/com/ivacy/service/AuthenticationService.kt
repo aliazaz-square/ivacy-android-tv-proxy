@@ -2,8 +2,11 @@ package com.ivacy.service
 
 import com.ivacy.core.INetwork.IAuthenticationNetwork
 import com.ivacy.core.IService.IAuthenticationService
+import com.ivacy.core.helper.Constants
+import com.ivacy.core.helper.Constants.EMAIL_ID
+import com.ivacy.core.helper.Constants.PRM_TIME_STAMP
+import com.ivacy.core.helper.Utilities
 import com.ivacy.core.model.Header
-import com.ivacy.core.model.QRCodeVerificationStatusModel
 import com.ivacy.core.model.Resource
 import com.ivacy.core.model.UserModel
 import org.koin.core.component.KoinComponent
@@ -17,6 +20,9 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
 
         return when (val response = authenticationNetwork.login(username, password)) {
             is Resource.Success -> {
+                if (response.data.iIsPremium == 1) {
+                    saveDataToPrefs(response.data)
+                }
                 Resource.Success(response.data)
             }
             is Resource.Error -> {
@@ -31,6 +37,9 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
     ): Resource<UserModel> {
         return when (val response = authenticationNetwork.signUp(username, password)) {
             is Resource.Success -> {
+                if (response.data.iIsPremium == 1) {
+                    saveDataToPrefs(response.data)
+                }
                 Resource.Success(response.data)
             }
             is Resource.Error -> {
@@ -51,9 +60,14 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
         }
     }
 
-    override suspend fun qrCodeVerificationStatus(qrCode: String): Resource<QRCodeVerificationStatusModel> {
+    override suspend fun qrCodeVerificationStatus(qrCode: String): Resource<UserModel> {
         return when (val response = authenticationNetwork.qrCodeVerificationStatus(qrCode)) {
             is Resource.Success -> {
+                if (response.data.iVerificationStatus == 1) {
+                    if (response.data.iIsPremium == 1) {
+                        saveDataToPrefs(response.data)
+                    }
+                }
                 Resource.Success(response.data)
             }
             is Resource.Error -> {
@@ -76,6 +90,30 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
                 Resource.Error(response.exception)
             }
         }
+    }
+
+    override suspend fun registerUserDevice(
+        deviceToken: String?,
+        clientId: String
+    ): Resource<Header> {
+        return when (val response =
+            authenticationNetwork.registerUserDevice(deviceToken, clientId)) {
+            is Resource.Success -> {
+                Resource.Success(response.data)
+            }
+            is Resource.Error -> {
+                Resource.Error(response.exception)
+            }
+        }
+    }
+
+
+    private fun saveDataToPrefs(userModel: UserModel) {
+        Utilities.saveData(context, EMAIL_ID, userModel.email)
+        Utilities.saveData(context, Constants.CLIENT_ID, userModel.clientId)
+        Utilities.saveData(context, Constants.LOGIN_RESPONSE, Utilities.getJSON(userModel))
+        Utilities.saveData(context, Constants.PROFILE_RESPONSE, Utilities.getJSON(userModel))
+        Utilities.saveBoolean(context, Constants.LOGIN_CHK, true)
     }
 
 

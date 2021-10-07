@@ -9,7 +9,6 @@ import androidx.databinding.DataBindingUtil;
 
 import com.google.android.gms.analytics.HitBuilders;
 import com.google.android.gms.analytics.Tracker;
-import com.google.firebase.messaging.FirebaseMessaging;
 import com.ivacy.common.AppExitCheckService;
 import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.common.mixpanel.MixPanelHelper;
@@ -19,14 +18,8 @@ import com.ivacy.ui.splash.SplashActivityContract;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
-import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.ui.splash.SplashActivityPresenter;
-
 import org.json.JSONException;
-
-import javax.inject.Inject;
-
-import dagger.hilt.android.AndroidEntryPoint;
 
 public class SplashTVActivity extends BaseActionBarActivity implements SplashActivityContract.View {
 
@@ -40,7 +33,6 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
     boolean IS_SONY = MODEL_NAME.equalsIgnoreCase("BRAVIA*");
 
     private Tracker mTracker;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,7 +51,7 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
         AppController application = (AppController) getApplication();
         mTracker = application.getDefaultTracker();
 
-        mPresenter =  new SplashActivityPresenter(this, this, binding, ivacyRepository);
+        mPresenter = new SplashActivityPresenter(this, this, binding, ivacyRepository);
         mPresenter.start();
 
         if (Utilities.getSavedBoolean(this, Constants.LOG_OUT_USER_FROM_APP)) {
@@ -81,7 +73,7 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
 
         if (Utilities.getSavedBoolean(this, Constants.APP_LAUNCH_EVENT_CHK)) {
             try {
-                if(Utilities.getSaveData(this, Constants.PREVIOUS_LAUNCH_TIME) != null){
+                if (Utilities.getSaveData(this, Constants.PREVIOUS_LAUNCH_TIME) != null) {
                     MixPanelHelper.trackAppExitEvent(
                             Utilities.getSavedBoolean(getApplicationContext(), Constants.CONN_MADE_CHECK)
                             , Utilities.getTwoDateAndTimesDiff(
@@ -127,7 +119,6 @@ public class SplashTVActivity extends BaseActionBarActivity implements SplashAct
     public void showNetworkError(String message) {
         Utilities.showSnackBarMultiline(this, message);
     }
-
 
 
     @Override

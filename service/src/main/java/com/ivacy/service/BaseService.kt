@@ -1,6 +1,11 @@
 package com.ivacy.service
 
-open class BaseService {
+import android.content.Context
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
+open class BaseService:KoinComponent {
+
+    protected val context: Context by inject()
 
 }

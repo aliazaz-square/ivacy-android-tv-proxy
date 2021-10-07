@@ -171,6 +171,12 @@
                     android:textColor="#fff"
                     android:textSize="@dimen/medium_font" />
 
+                <ProgressBar
+                    android:id="@+id/pbSignIn"
+                    android:visibility="gone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
 
                 <LinearLayout
                     android:layout_width="wrap_content"

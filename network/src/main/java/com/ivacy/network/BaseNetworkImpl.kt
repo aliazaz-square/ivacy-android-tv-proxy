@@ -30,6 +30,7 @@ import com.ivacy.core.helper.Constants.PRM_REFRESH_TOKEN
 import com.ivacy.core.helper.Constants.PRM_SCOPE
 import com.ivacy.core.helper.Constants.PRM_SIGNATURE
 import com.ivacy.core.helper.Constants.PRM_TOKEN
+import com.ivacy.core.helper.Constants.apiParsingMessage
 import com.ivacy.core.model.AccessTokenBody
 import com.ivacy.core.model.AccessTokenModel
 import com.ivacy.core.model.ApiEnvelope
@@ -175,7 +176,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     }
                                 }
                             }
-                            Resource.Error(Exception("Something went wrong"))
+                            Resource.Error(Exception(apiErrorMessage))
                         }
                         else -> {
                             if (retry) {
@@ -191,7 +192,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     retryChk[0]
                                 )
                             } else {
-                                Resource.Error(Exception("Api error"))
+                                Resource.Error(Exception(apiErrorMessage))
 
                             }
                         }
@@ -203,7 +204,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             }
         }
 
-        return Resource.Error(Exception("Something went wrong"))
+        return Resource.Error(Exception(apiErrorMessage))
 
     }
 
@@ -239,7 +240,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     }
                                 }
                             } else {
-                                Resource.Error(Exception("Parsing error"))
+                                Resource.Error(Exception(apiParsingMessage))
                             }
                         }
                         else -> {
@@ -256,7 +257,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     retryChk[0]
                                 )
                             } else {
-                                Resource.Error(Exception("Api error"))
+                                Resource.Error(Exception(apiErrorMessage))
 
                             }
                         }
@@ -268,7 +269,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             }
         }
 
-        return Resource.Error(Exception("Api Error"))
+        return Resource.Error(Exception(apiErrorMessage))
     }
 
     suspend fun <T> getWithAuth(

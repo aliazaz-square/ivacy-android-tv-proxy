@@ -4,6 +4,15 @@ object Constants {
 
     var ACCESS_TOKEN_INIT_TIME: Long = 0
 
+    const val PROFILE_RESPONSE = "resend_verify_response"
+    const val LOGIN_RESPONSE = "login_response"
+
+    const val EMAIL_ID = "email_id"
+    const val CLIENT_ID = "client_id"
+    const val LOGIN_CHK = "login_chk"
+    const val PASSWORD = "password"
+
+
     const val PRM_CLIENT_IDD = "client_id"
     const val PRM_CLIENT_SECRET = "client_secret"
     const val PRM_SCOPE = "scope"
@@ -71,5 +80,10 @@ object Constants {
     const val AppsFlyerCD = "apps_flyer_cd"
     const val DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS"
 
+    const val apiErrorMessage = "An error occurred, please try again later."
+    const val apiDataMessage = "Couldn't receive data."
+    const val apiParsingMessage = "Couldn't parse data."
+
+    const val mustBePremiumMessage = "You must be a Premium user to use Ivacy TV app. Become a premium user www.ivacy.com/order"
 
 }

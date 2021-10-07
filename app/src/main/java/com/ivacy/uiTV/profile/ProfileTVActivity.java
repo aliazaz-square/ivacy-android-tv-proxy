@@ -45,7 +45,7 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
         mPresenter = new ProfilePresenter(this, this, ivacyRepository, binding);
         setupToolbarForTV(binding.toolbar, getResources().getString(R.string.profile));
         onClickInit();
-        binding.tvPass.setTag(0);
+//        binding.tvPass.setTag(0);
         mPresenter.initProfileAccount();
 
     }
@@ -105,8 +105,8 @@ public class ProfileTVActivity extends BaseActionBarActivity implements ProfileC
             binding.tvDate.setText(userModel.getExpiry());
         }else{
             binding.tvEmail.setText(Utilities.getSaveData(this, Constants.EMAIL_ID));
-            String password = Utilities.getSaveData(this, Constants.PASSWORD);
-            binding.tvPass.setText(password);
+//            String password = Utilities.getSaveData(this, Constants.PASSWORD);
+//            binding.tvPass.setText(password);
             binding.llaccountStatus.setVisibility(View.GONE);
             binding.tvaccountStatus.setVisibility(View.GONE);
         }

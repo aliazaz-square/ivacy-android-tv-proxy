@@ -4,6 +4,7 @@ import com.ivacy.core.INetwork.IAuthenticationNetwork
 import com.ivacy.core.helper.ApiUrls
 import com.ivacy.core.helper.Constants.DEVICE_TOKEN
 import com.ivacy.core.helper.Constants.PRM_APP_VERSION
+import com.ivacy.core.helper.Constants.PRM_CLIENT_ID
 import com.ivacy.core.helper.Constants.PRM_DEVICE_TOKEN
 import com.ivacy.core.helper.Constants.PRM_EMAIL
 import com.ivacy.core.helper.Constants.PRM_EXTRA_DATA
@@ -13,6 +14,7 @@ import com.ivacy.core.helper.Constants.PRM_OLD_APP_VERSION
 import com.ivacy.core.helper.Constants.PRM_PASSWORD
 import com.ivacy.core.helper.Constants.PRM_QRCODE
 import com.ivacy.core.helper.Constants.PRM_REGEX_VERSION
+import com.ivacy.core.helper.Constants.apiDataMessage
 import com.ivacy.core.helper.Utilities
 import com.ivacy.core.model.*
 import com.squareup.moshi.Types
@@ -46,7 +48,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.body ?: error("Couldn't receive data"))
+                Resource.Success(response.data.body ?: error(apiDataMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -92,7 +94,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.body ?: error("Couldn't receive data"))
+                Resource.Success(response.data.body ?: error(apiDataMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -123,7 +125,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.header ?: error("Couldn't receive data"))
+                Resource.Success(response.data.header ?: error(apiDataMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -131,7 +133,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
         }
     }
 
-    override suspend fun qrCodeVerificationStatus(qrCode: String): Resource<QRCodeVerificationStatusModel> {
+    override suspend fun qrCodeVerificationStatus(qrCode: String): Resource<UserModel> {
 
         val params = HashMap<String, String>()
         params[PRM_QRCODE] = qrCode
@@ -140,7 +142,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
         val parameterizedType =
             Types.newParameterizedType(
                 ApiEnvelope::class.java,
-                QRCodeVerificationStatusModel::class.java
+                UserModel::class.java
             )
         val response = postWithAuth(
             baseUrl = domainUrl,
@@ -151,13 +153,13 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
                 sPEChk = true,
                 sPEntChk = false
             ),
-            type = ApiEnvelope<QRCodeVerificationStatusModel>(),
+            type = ApiEnvelope<UserModel>(),
             parameterizedType = parameterizedType,
             retry = false
         )
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.body ?: error("Couldn't receive data"))
+                Resource.Success(response.data.body ?: error(apiDataMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -199,11 +201,46 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.header ?: error("Couldn't receive data"))
+                Resource.Success(response.data.header ?: error(apiDataMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
             }
+        }
+
+    }
+
+    override suspend fun registerUserDevice(
+        deviceToken: String?,
+        clientId: String
+    ): Resource<Header> {
+        val params = HashMap<String, String>()
+
+        params[PRM_DEVICE_TOKEN] = deviceToken ?: ""
+        params[PRM_CLIENT_ID] = clientId
+
+        val parameterizedType =
+            Types.newParameterizedType(ApiEnvelope::class.java, Header::class.java)
+
+        val domainUrl = Utilities.getDomainUrl(context)
+
+        val response = postWithAuth(
+            baseUrl = domainUrl,
+            endPoint = ApiUrls.user_registerDevice,
+            headers = HashMap(),
+            body = getGeneralParamsRaw(
+                params = params,
+                sPEChk = false,
+                sPEntChk = false
+            ),
+            type = ApiEnvelope<Header>(),
+            parameterizedType = parameterizedType,
+            retry = false
+        )
+
+        return when (response) {
+            is Resource.Success -> Resource.Success(response.data.header ?: error(apiDataMessage))
+            is Resource.Error -> Resource.Error(response.exception)
         }
 
     }
