@@ -29,7 +29,7 @@ class UserModel {
     var expiry: String? = null
 
     @field:Json(name = "iIsPremium")
-    val iIsPremium: Int = 0
+    var iIsPremium: Int = 0
 
     @field:Json(name = "sVPNUserName")
     var sVPNUserName: String? = null

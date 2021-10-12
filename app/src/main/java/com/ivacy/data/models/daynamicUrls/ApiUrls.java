@@ -11,6 +11,8 @@ import com.ivacy.common.CryptoHelper;
 import com.ivacy.common.Utilities;
 import com.ivacy.ui.Constants;
 
+import java.util.ArrayList;
+
 public class ApiUrls {
 
     String base_url = "https://api.iwaysee.com/";
@@ -41,7 +43,6 @@ public class ApiUrls {
     String//User Agent
             ivacy_useragent = "ivacy-user-agent-android-5.12.0";
     String home_getMixpanelEvents = "mixpanel/events";
-
     public final static class UrlTokens {
         public final static String ID = "{id}";
         public final static String GUID = "{guid}";

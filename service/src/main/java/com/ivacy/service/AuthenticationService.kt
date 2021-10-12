@@ -4,7 +4,6 @@ import com.ivacy.core.INetwork.IAuthenticationNetwork
 import com.ivacy.core.IService.IAuthenticationService
 import com.ivacy.core.helper.Constants
 import com.ivacy.core.helper.Constants.EMAIL_ID
-import com.ivacy.core.helper.Constants.PRM_TIME_STAMP
 import com.ivacy.core.helper.Utilities
 import com.ivacy.core.model.Header
 import com.ivacy.core.model.Resource
@@ -23,6 +22,7 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
                 if (response.data.iIsPremium == 1) {
                     saveDataToPrefs(response.data)
                 }
+                registerUserDevice(response.data.clientId ?: "")
                 Resource.Success(response.data)
             }
             is Resource.Error -> {
@@ -40,6 +40,7 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
                 if (response.data.iIsPremium == 1) {
                     saveDataToPrefs(response.data)
                 }
+                registerUserDevice(response.data.clientId ?: "")
                 Resource.Success(response.data)
             }
             is Resource.Error -> {
@@ -67,8 +68,11 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
                     if (response.data.iIsPremium == 1) {
                         saveDataToPrefs(response.data)
                     }
+                    registerUserDevice(response.data.clientId ?: "")
+                    Resource.Success(response.data)
+                } else {
+                    Resource.Error(Exception())
                 }
-                Resource.Success(response.data)
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -93,11 +97,10 @@ class AuthenticationService : BaseService(), IAuthenticationService, KoinCompone
     }
 
     override suspend fun registerUserDevice(
-        deviceToken: String?,
         clientId: String
     ): Resource<Header> {
         return when (val response =
-            authenticationNetwork.registerUserDevice(deviceToken, clientId)) {
+            authenticationNetwork.registerUserDevice(clientId)) {
             is Resource.Success -> {
                 Resource.Success(response.data)
             }

@@ -11,6 +11,6 @@ interface IAuthenticationNetwork : IBaseNetwork {
     suspend fun resetPassword(email: String): Resource<Header>
     suspend fun qrCodeVerificationStatus(qrCode:String) : Resource<UserModel>
     suspend fun captureQRCode(qrCode:String,appVersion:String,deviceToken:String?) : Resource<Header>
-    suspend fun registerUserDevice(deviceToken:String?,clientId:String) : Resource<Header>
+    suspend fun registerUserDevice(clientId:String) : Resource<Header>
 
 }

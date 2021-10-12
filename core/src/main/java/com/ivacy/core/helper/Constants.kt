@@ -80,10 +80,12 @@ object Constants {
     const val AppsFlyerCD = "apps_flyer_cd"
     const val DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS"
 
-    const val apiErrorMessage = "An error occurred, please try again later."
-    const val apiDataMessage = "Couldn't receive data."
-    const val apiParsingMessage = "Couldn't parse data."
+    const val apiGeneralErrorMessage = "An error occurred, please try again later."
+    const val apiDataErrorMessage = "Couldn't receive data."
+    const val apiParsingErrorMessage = "Couldn't parse data."
 
     const val mustBePremiumMessage = "You must be a Premium user to use Ivacy TV app. Become a premium user www.ivacy.com/order"
+
+    const val API_URLS = "ivacy_api_urls"
 
 }

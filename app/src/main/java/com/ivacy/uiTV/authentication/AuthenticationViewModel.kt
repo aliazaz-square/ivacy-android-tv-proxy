@@ -27,7 +27,6 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
     private val authenticationService: IAuthenticationService by inject()
     private val context: Context by inject()
 
-    val registerUserDeviceResponse: MutableLiveData<Resource<Header>> = MutableLiveData()
 
     //    val qrCodeToServerResponse: MutableLiveData<Resource<UserModel>> = MutableLiveData()
     val loginSignUpResponse: MutableLiveData<Resource<UserModel>> = MutableLiveData()
@@ -81,7 +80,9 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
                 if (response.data.iIsPremium == 1) {
                     loginSignUpResponse.postValue(response)
                     setConnectionProfile(response.data)
-                    registerUserDevice(response.data.clientId)
+                    //tracking the mix panel event.
+                    delay(1000)
+                    MixPanelHelper.trackLoginEvent(qrCode, false)
                 } else {
                     loginSignUpResponse.postValue(Resource.Error(Exception(mustBePremiumMessage)))
                 }
@@ -99,7 +100,6 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
                 if (response.data.iIsPremium == 1) {
                     loginSignUpResponse.postValue(response)
                     setConnectionProfile(response.data)
-                    registerUserDevice(response.data.clientId)
                 } else {
                     loginSignUpResponse.postValue(Resource.Error(Exception(mustBePremiumMessage)))
                 }
@@ -121,7 +121,7 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
 
         val currentVersion = version?.get() ?: "5.5.0"
 
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             if (version?.get() != null) {
                 val response = authenticationService.captureQRCode(
                     qrCode,
@@ -131,6 +131,7 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
                 when (response) {
                     is Resource.Success -> {
                         captureQrCodeResponse.postValue(response)
+                        MixPanelHelper.trackQRCodeGeneratedEvent(qrCode)
                         delay(100000)
                         qrVerificationStatus()
                     }
@@ -155,8 +156,6 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
                                 successfulLogin = true
                                 setConnectionProfile(response.data)
                                 qrCodeToServerResponse.postValue(response)
-                                registerUserDevice(response.data.clientId)
-
                             } else {
                                 delay(5000)
                                 qrCodeToServerResponse
@@ -172,10 +171,10 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
                         qrVerificationStatus()
                     }
                 }
-
             }
         } else {
-            qrCodeToServerResponse.postValue(Resource.Error(Exception("Update UI Error")))
+            qrCodeToServerResponse
+                .postValue(Resource.Error(Exception("QR code expired, retry to generate again")))
         }
     }
 
@@ -202,18 +201,17 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
 //
 //    }
 
-    fun registerUserDevice(clientId: String?) {
-
-        val deviceToken = Utilities.getSaveData(context, Constants.DEVICE_TOKEN)
-        viewModelScope.launch(Dispatchers.IO) {
-            clientId?.let {
-                when (val response = authenticationService.registerUserDevice(deviceToken, it)) {
-                    is Resource.Error -> registerUserDevice(clientId)
-                    is Resource.Success -> registerUserDeviceResponse.postValue(response)
-                }
-            }
-        }
-    }
+//    fun registerUserDevice(clientId: String?) {
+//
+//        viewModelScope.launch(Dispatchers.IO) {
+//            clientId?.let {
+//                when (val response = authenticationService.registerUserDevice(it)) {
+//                    is Resource.Error -> registerUserDevice(clientId)
+//                    is Resource.Success -> registerUserDeviceResponse.postValue(response)
+//                }
+//            }
+//        }
+//    }
 
     fun generateQRCode(): String {
         val dateTime = Utilities.getDateTime()
@@ -235,4 +233,8 @@ class AuthenticationViewModel : ViewModel(), KoinComponent {
         return Utilities.md5(dateTime + code + StringValuesHelper().getSignatureSalt())
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        viewModelScope.coroutineContext
+    }
 }

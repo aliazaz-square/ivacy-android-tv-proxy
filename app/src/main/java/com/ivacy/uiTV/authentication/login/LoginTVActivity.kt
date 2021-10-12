@@ -4,7 +4,6 @@ import android.content.Intent
 import android.graphics.drawable.BitmapDrawable
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
 import androidx.activity.viewModels
 
 import androidx.databinding.DataBindingUtil
@@ -15,8 +14,9 @@ import com.ivacy.AppController
 import com.ivacy.R
 import com.ivacy.common.*
 import com.ivacy.common.activities.BaseActionBarActivity
-import com.ivacy.common.mixpanel.MixPanelHelper
+import com.ivacy.common.logger.Log
 import com.ivacy.core.helper.Constants.mustBePremiumMessage
+import com.ivacy.core.helper.StringValuesHelper
 import com.ivacy.core.helper.Utilities
 import com.ivacy.core.model.Resource
 import com.ivacy.core.model.UserModel
@@ -28,15 +28,14 @@ import com.ivacy.uiTV.authentication.resetpassword.ResetPasswordTVActivity
 import com.ivacy.uiTV.authentication.signup.SignupTVActivity
 import com.ivacy.uiTV.main.MainTVActivity
 import jp.wasabeef.blurry.Blurry
-import org.json.JSONException
 
 import java.lang.Exception
 
 class LoginTVActivity : BaseActionBarActivity() {
 
     private lateinit var binding: TvActivityLoginBinding
-    private var mTracker: Tracker? = null
     private val viewModel: AuthenticationViewModel by viewModels()
+    private var mTracker: Tracker? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,7 +59,7 @@ class LoginTVActivity : BaseActionBarActivity() {
     private fun subscribeObservers() {
         viewModel.loginSignUpResponse.observe(this, { response ->
             when (response) {
-                is Resource.Success -> handleSuccessResponse(response.data)
+                is Resource.Success -> loginSuccessResponse(response.data)
                 is Resource.Error -> {
                     displayProgressbar(false)
                     showSnackBarMultiline(
@@ -75,11 +74,6 @@ class LoginTVActivity : BaseActionBarActivity() {
                 is Resource.Success -> {
                     binding.pbQrCode.gone()
                     binding.ivQrCode.visible()
-                    try {
-                        MixPanelHelper.trackQRCodeGeneratedEvent(AuthenticationViewModel.qrCode)
-                    } catch (e: JSONException) {
-                        e.printStackTrace()
-                    }
                 }
                 is Resource.Error -> {
                     binding.pbQrCode.gone()
@@ -91,12 +85,11 @@ class LoginTVActivity : BaseActionBarActivity() {
         AuthenticationViewModel.qrCodeToServerResponse.observe(this, { response ->
             when (response) {
                 is Resource.Success -> {
-                    viewModel.registerUserDevice(response.data.clientId)
                     routeToMainActivity()
                 }
                 is Resource.Error -> {
+                    showSnackBarMultiline(response.exception.message)
                     if (response.exception.message.equals(mustBePremiumMessage)) {
-                        showSnackBarMultiline(mustBePremiumMessage)
                         initGenerateQRCode()
                     } else {
                         setQrCodeBlurry()
@@ -104,7 +97,6 @@ class LoginTVActivity : BaseActionBarActivity() {
                 }
             }
         })
-//
 //        viewModel..qrCodeToServerResponse.observe(this, { response ->
 //            when (response) {
 //                is Resource.Success -> routeToMainActivity()
@@ -121,16 +113,9 @@ class LoginTVActivity : BaseActionBarActivity() {
 //        })
     }
 
-    private fun handleSuccessResponse(response: UserModel) {
+    private fun loginSuccessResponse(response: UserModel) {
         displayProgressbar(false)
         if (response.iIsPremium == 1) {
-            Handler().postDelayed({
-                try {
-                    MixPanelHelper.trackLoginEvent(AuthenticationViewModel.qrCode, false)
-                } catch (e: JSONException) {
-                    e.printStackTrace()
-                }
-            }, 1000)
             routeToMainActivity()
         } else {
             showSnackBarMultiline(getString(R.string.non_premium_user_message))
@@ -188,8 +173,6 @@ class LoginTVActivity : BaseActionBarActivity() {
             }
         }
         binding.tvRegenerate.setOnClickListener {
-            val bitmapString = viewModel.generateQRCode()
-            Utilities.textToImageEncode(bitmapString)
             initGenerateQRCode()
         }
         binding.btSignIn.setOnClickListener {

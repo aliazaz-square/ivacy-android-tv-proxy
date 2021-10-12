@@ -3,18 +3,18 @@ package com.ivacy.core.model
 import com.squareup.moshi.Json
 
 class AccessTokenBody {
-    @Json(name = "access_token")
-    var access_token: String? = null
+    @field:Json(name = "access_token")
+    var accessToken: String? = null
 
-    @Json(name = "refresh_token")
-    var refresh_token: String? = null
+    @field:Json(name = "refresh_token")
+    var refreshToken: String? = null
 
-    @Json(name = "expires_in")
-    var expires_in = 0
+    @field:Json(name = "expires_in")
+    var expiresIn = 0
 
-    @Json(name = "token_type")
-    var token_type: String? = null
+    @field:Json(name = "token_type")
+    var tokenType: String? = null
 
-    @Json(name = "scope")
+    @field:Json(name = "scope")
     var scope: String? = null
 }

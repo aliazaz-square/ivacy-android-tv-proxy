@@ -89,17 +89,11 @@ object KoinModules {
     }
 
     private fun makeRetrofitService(): INetworkApi {
-        val okHttpClient = OkHttpClient().newBuilder()
-            .connectTimeout(60, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
-            .writeTimeout(60, TimeUnit.SECONDS)
-            .cache(null)
-            .build()
         return Retrofit.Builder()
             .baseUrl(com.ivacy.core.helper.ApiUrls.BASE_URL)
             .addConverterFactory(moshiConverterFactory())
             .addCallAdapterFactory(CoroutineCallAdapterFactory())
-            .client(okHttpClient)
+            .client(getOkHttpClient(httpLoggingInterceptor(logger()), cache()))
             .build().create(INetworkApi::class.java)
     }
 

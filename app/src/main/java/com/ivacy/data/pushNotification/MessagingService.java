@@ -53,10 +53,7 @@ public class MessagingService extends FirebaseMessagingService {
     private final String MIXPANEL_NOTIFICATION_CHANNEL_ID = "mixpanel_notify_10001";
     private final int MIXPANEL_NOTIFICATION_ID = 10001;
 
-    Lazy<IvacyRepository> lazyIvacyRepository = inject(IvacyRepository.class);
-    IvacyRepository ivacyRepository = lazyIvacyRepository.getValue();
-
-
+    IvacyRepository ivacyRepository = get(IvacyRepository.class);
     IAuthenticationService authenticationService = (AuthenticationService) get(IAuthenticationService.class);
 
 
@@ -117,55 +114,45 @@ public class MessagingService extends FirebaseMessagingService {
                 //sendNotification(context,mp_message);
             } else if (remoteMessage.getData().containsKey("action")) {
                 String action = remoteMessage.getData().get("action");
-                if (action.equals("LoginViaQRCode")) {
-                    try {
-                        if (AuthenticationViewModel.Companion.getQrCodeVerificationCount() < 6) {
-                            if (!AuthenticationViewModel.Companion.getSuccessfulLogin()) {
-                                AuthenticationViewModel
-                                        .Companion
-                                        .setQrCodeVerificationCount(
-                                                AuthenticationViewModel
-                                                        .Companion
-                                                        .getQrCodeVerificationCount() + 1);
-                                loginViaQRCode();
-                            }
-                        }
+                switch (action) {
+                    case "LoginViaQRCode":
+                        try {
+                            loginViaQRCode();
 //                        LoginTVActivity.mPresenter.getQRCodeVerificationToLogin();
-                    } catch (Exception ex) {
-                    }
-                } else if (action.equals("updateDB")) {
-                    //updateGetAllData();
-                } else if (action.equals("forceUpdate")) {
-                    forceUpdateApp(remoteMessage);
-                } else if (action.equals("updateAssets")) {
+                        } catch (Exception ex) {
+                        }
+                        break;
+                    case "updateDB":
+                        //updateGetAllData();
+                        break;
+                    case "forceUpdate":
+                        forceUpdateApp(remoteMessage);
+                        break;
+                    case "updateAssets":
 
-                } else if (action.equals("updateProfile")) {
-                    if (Utilities.getSavedBoolean(getApplicationContext(), Constants.LOGIN_CHK)) {
-                        String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
+                        break;
+                    case "updateProfile":
+                        if (Utilities.getSavedBoolean(getApplicationContext(), Constants.LOGIN_CHK)) {
+                            String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
 
-                        if (clientId != null)
-                            if (clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
-                                updateProfile(clientId);
-                    }
-                } else if (action.equals("changePassword")) {
-                    if (Utilities.getSavedBoolean(getApplicationContext(), Constants.LOGIN_CHK)) {
+                            if (clientId != null)
+                                if (clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
+                                    updateProfile(clientId);
+                        }
+                        break;
+                    case "changePassword":
+                    case "logout":
+                        if (Utilities.getSavedBoolean(getApplicationContext(), Constants.LOGIN_CHK)) {
 
-                        String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
+                            String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
 
-                        if (clientId != null)
-                            if (clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
-                                logOutUser();
+                            if (clientId != null)
+                                if (clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
+                                    logOutUser();
 
 
-                    }
-                } else if (action.equals("logout")) {
-                    if (Utilities.getSavedBoolean(getApplicationContext(), Constants.LOGIN_CHK)) {
-                        String clientId = Utilities.getSaveData(getApplicationContext(), Constants.CLIENT_ID);
-
-                        if (clientId != null)
-                            if (clientId.equals(remoteMessage.getData().get(IvacyRepository.PRM_CLIENT_ID)))
-                                logOutUser();
-                    }
+                        }
+                        break;
                 }
             }
         }
@@ -183,9 +170,14 @@ public class MessagingService extends FirebaseMessagingService {
         // message, here is where that should be initiated. See sendNotification method below.
     }
 
+    @SuppressWarnings("unchecked")
     private void loginViaQRCode() {
-        authenticationService
-                .qrCodeVerificationStatus(
+        if (AuthenticationViewModel.Companion.getQrCodeVerificationCount() < 6) {
+            if (!AuthenticationViewModel.Companion.getSuccessfulLogin()) {
+                AuthenticationViewModel.Companion.setQrCodeVerificationCount(
+                        AuthenticationViewModel.Companion.getQrCodeVerificationCount() + 1);
+
+                authenticationService.qrCodeVerificationStatus(
                         AuthenticationViewModel.Companion.getQrCode(),
                         new Continuation<Resource<? extends com.ivacy.core.model.UserModel>>() {
                             @NonNull
@@ -216,6 +208,8 @@ public class MessagingService extends FirebaseMessagingService {
                                 }
                             }
                         });
+            }
+        }
     }
     // [END receive_message]
 

@@ -15,9 +15,9 @@ import com.ivacy.databinding.TvActivityPaymentPlansBinding
 class PaymentPlansTVActivity : BaseActionBarActivity(), View.OnClickListener,
     PaymentPlansTVAdapter.PackagePlanClickListener {
 
-    private lateinit var binding: TvActivityPaymentPlansBinding
     private var paymentPlansTVAdapter: PaymentPlansTVAdapter? = null
     private val viewModel: PaymentPlansTVViewModel by viewModels()
+    private lateinit var binding: TvActivityPaymentPlansBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +45,7 @@ class PaymentPlansTVActivity : BaseActionBarActivity(), View.OnClickListener,
                 }
                 is Resource.Error -> {
                     binding.pb.gone()
-                    toast(response.exception.message ?: "Something went wrong")
+                    showSnackBarMultiline(response.exception.message ?: "Something went wrong")
                 }
             }
 

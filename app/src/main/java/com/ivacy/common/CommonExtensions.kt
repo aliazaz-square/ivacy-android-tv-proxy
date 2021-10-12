@@ -91,15 +91,15 @@ fun View.addCircleRipple() = with(TypedValue()) {
 
 
 
-fun Context.showSnackBarMultiline(message: String) {
-    var message = message
-    if (message.toLowerCase().contains("purevpn")) {
-        message = "Something went wrong"
+fun Context.showSnackBarMultiline(message: String?) {
+    var errorMessage = message ?: "Something went wrong"
+    if (errorMessage.lowercase().contains("purevpn")) {
+        errorMessage = "Something went wrong"
     }
     com.nispok.snackbar.SnackbarManager.show(
         com.nispok.snackbar.Snackbar.with(this) // context
             .type(SnackbarType.MULTI_LINE) // Set is as a multi-line snackbar
-            .text(message) // text to be displayed
+            .text(errorMessage) // text to be displayed
             .duration(com.nispok.snackbar.Snackbar.SnackbarDuration.LENGTH_LONG) // make it shorter
             .animation(true)
     ) // where it is displayed

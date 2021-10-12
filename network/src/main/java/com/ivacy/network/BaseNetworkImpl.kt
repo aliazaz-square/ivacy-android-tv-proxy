@@ -30,7 +30,8 @@ import com.ivacy.core.helper.Constants.PRM_REFRESH_TOKEN
 import com.ivacy.core.helper.Constants.PRM_SCOPE
 import com.ivacy.core.helper.Constants.PRM_SIGNATURE
 import com.ivacy.core.helper.Constants.PRM_TOKEN
-import com.ivacy.core.helper.Constants.apiParsingMessage
+import com.ivacy.core.helper.Constants.apiGeneralErrorMessage
+import com.ivacy.core.helper.Constants.apiParsingErrorMessage
 import com.ivacy.core.model.AccessTokenBody
 import com.ivacy.core.model.AccessTokenModel
 import com.ivacy.core.model.ApiEnvelope
@@ -74,14 +75,14 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         params[PRM_GRANT_TYPE] =
             if (isValid) stringValuesHelper.getIVCGrant() else PRM_REFRESH_TOKEN
         params[PRM_REFRESH_TOKEN] =
-            if (isValid) "" else accessToken?.refresh_token ?: ""
+            if (isValid) "" else accessToken?.refreshToken ?: ""
 
         val plainText = JSONObject(params as Map<*, *>).toString()
 
         val encryptedText: String = GcmCryptoHelper.encrypt(
             plainText,
-            GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()),
-            GcmCryptoHelper.HexToByte(stringValuesHelper.getIVK())
+            GcmCryptoHelper.hexToByte(stringValuesHelper.getHXK()),
+            GcmCryptoHelper.hexToByte(stringValuesHelper.getIVK())
         ).replace("[\\n\\t ]".toRegex(), "")
 
 
@@ -103,8 +104,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             is Resource.Success -> {
                 val decryptedResponse: String = GcmCryptoHelper.decrypt(
                     response.data.body?.data ?: "",
-                    GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()),
-                    GcmCryptoHelper.HexToByte(stringValuesHelper.getIVK())
+                    GcmCryptoHelper.hexToByte(stringValuesHelper.getHXK()),
+                    GcmCryptoHelper.hexToByte(stringValuesHelper.getIVK())
                 ).replace("[\\n\\t ]".toRegex(), "")
 
                 val accessTokenBody =
@@ -131,7 +132,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             if (AccessToken.accessTokenModel != null) {
                 calendar.add(
                     GregorianCalendar.SECOND,
-                    AccessToken.accessTokenModel?.expires_in ?: 0
+                    AccessToken.accessTokenModel?.expiresIn ?: 0
                 )
             } else {
                 calendar.add(GregorianCalendar.SECOND, 3600)
@@ -176,7 +177,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     }
                                 }
                             }
-                            Resource.Error(Exception(apiErrorMessage))
+                            Resource.Error(Exception(apiParsingErrorMessage))
                         }
                         else -> {
                             if (retry) {
@@ -192,7 +193,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     retryChk[0]
                                 )
                             } else {
-                                Resource.Error(Exception(apiErrorMessage))
+                                Resource.Error(Exception(apiGeneralErrorMessage))
 
                             }
                         }
@@ -204,7 +205,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             }
         }
 
-        return Resource.Error(Exception(apiErrorMessage))
+        return Resource.Error(Exception(apiGeneralErrorMessage))
 
     }
 
@@ -240,7 +241,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     }
                                 }
                             } else {
-                                Resource.Error(Exception(apiParsingMessage))
+                                Resource.Error(Exception(apiParsingErrorMessage))
                             }
                         }
                         else -> {
@@ -257,7 +258,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
                                     retryChk[0]
                                 )
                             } else {
-                                Resource.Error(Exception(apiErrorMessage))
+                                Resource.Error(Exception(apiGeneralErrorMessage))
 
                             }
                         }
@@ -269,7 +270,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             }
         }
 
-        return Resource.Error(Exception(apiErrorMessage))
+        return Resource.Error(Exception(apiGeneralErrorMessage))
     }
 
     suspend fun <T> getWithAuth(
@@ -285,7 +286,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             is Resource.Success -> get(
                 baseUrl,
                 endPoint,
-                getIvacyHeaders("${accessToken.data.token_type} ${accessToken.data.access_token}"),
+                getIvacyHeaders("${accessToken.data.tokenType} ${accessToken.data.accessToken}"),
                 params,
                 type,
                 parameterizedType,
@@ -308,7 +309,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
             is Resource.Success -> post(
                 baseUrl,
                 endPoint,
-                getIvacyHeaders("${accessToken.data.token_type} ${accessToken.data.access_token}"),
+                getIvacyHeaders("${accessToken.data.tokenType} ${accessToken.data.accessToken}"),
                 body,
                 type,
                 parameterizedType,
@@ -394,7 +395,7 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         }
     }
 
-    fun getGeneralParamsRaw(
+    fun getGeneralParamsString(
         params: HashMap<String, String>,
         sPEChk: Boolean,
         sPEntChk: Boolean
@@ -422,13 +423,13 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
 
         return GcmCryptoHelper.encrypt(
             plainText,
-            GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()),
-            GcmCryptoHelper.HexToByte(stringValuesHelper.getIVK())
+            GcmCryptoHelper.hexToByte(stringValuesHelper.getHXK()),
+            GcmCryptoHelper.hexToByte(stringValuesHelper.getIVK())
         ).replace("[\\n\\t ]".toRegex(), "")
     }
 
     open fun getGeneralParamsMap(
-        params: HashMap<String?, String?>,
+        params: HashMap<String, String>,
         sPEChk: Boolean,
         sPEntChk: Boolean
     ): HashMap<String, String> {
@@ -451,8 +452,8 @@ open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
         val bodyParam = java.util.HashMap<String, String>()
         bodyParam[PRM_GET_BODY] = GcmCryptoHelper.encrypt(
             plainText,
-            GcmCryptoHelper.HexToByte(stringValuesHelper.getHXK()),
-            GcmCryptoHelper.HexToByte(stringValuesHelper.getIVK())
+            GcmCryptoHelper.hexToByte(stringValuesHelper.getHXK()),
+            GcmCryptoHelper.hexToByte(stringValuesHelper.getIVK())
         ).replace("[\\n\\t ]".toRegex(), "")
         return bodyParam
     }

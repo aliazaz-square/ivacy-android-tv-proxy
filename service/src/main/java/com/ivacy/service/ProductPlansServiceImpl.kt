@@ -6,14 +6,13 @@ import com.ivacy.core.model.ProductPlansModel
 import com.ivacy.core.model.Resource
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import java.lang.Exception
 
 class ProductPlansServiceImpl: IProductPlansService, KoinComponent {
 
     private val productPlansNetwork: IProductPlansNetwork by inject()
 
-    override suspend fun getProductPlans(): Resource<ProductPlansModel> {
-        return when (val response = productPlansNetwork.getProductPlans()) {
+    override suspend fun getProductPlans(currency: String): Resource<ProductPlansModel> {
+        return when (val response = productPlansNetwork.getProductPlans(currency)) {
             is Resource.Success -> {
                 Resource.Success(response.data)
             }

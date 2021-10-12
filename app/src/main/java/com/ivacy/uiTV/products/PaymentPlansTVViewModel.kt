@@ -23,7 +23,7 @@ class PaymentPlansTVViewModel : ViewModel(), KoinComponent {
     val amazonPaymentResponse: MutableLiveData<ResourceResult<String>> = MutableLiveData()
 
     fun getProductPlans() = viewModelScope.launch {
-        when (val response = productPlansService.getProductPlans()) {
+        when (val response = productPlansService.getProductPlans("USD")) {
             is Resource.Success -> {
                 productPlansResponse.postValue(response)
             }

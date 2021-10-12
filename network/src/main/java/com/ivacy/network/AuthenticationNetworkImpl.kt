@@ -14,7 +14,7 @@ import com.ivacy.core.helper.Constants.PRM_OLD_APP_VERSION
 import com.ivacy.core.helper.Constants.PRM_PASSWORD
 import com.ivacy.core.helper.Constants.PRM_QRCODE
 import com.ivacy.core.helper.Constants.PRM_REGEX_VERSION
-import com.ivacy.core.helper.Constants.apiDataMessage
+import com.ivacy.core.helper.Constants.apiDataErrorMessage
 import com.ivacy.core.helper.Utilities
 import com.ivacy.core.model.*
 import com.squareup.moshi.Types
@@ -36,7 +36,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
             baseUrl = domainUrl,
             endPoint = ApiUrls.user_login,
             headers = HashMap(),
-            body = getGeneralParamsRaw(
+            body = getGeneralParamsString(
                 params = params,
                 sPEChk = true,
                 sPEntChk = false
@@ -48,7 +48,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.body ?: error(apiDataMessage))
+                Resource.Success(response.data.body ?: error(apiDataErrorMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -82,7 +82,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
             baseUrl = domainUrl,
             endPoint = ApiUrls.user_signup,
             headers = HashMap(),
-            body = getGeneralParamsRaw(
+            body = getGeneralParamsString(
                 params = params,
                 sPEChk = false,
                 sPEntChk = true
@@ -94,7 +94,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.body ?: error(apiDataMessage))
+                Resource.Success(response.data.body ?: error(apiDataErrorMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -113,7 +113,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
             baseUrl = domainUrl,
             endPoint = ApiUrls.password_forgotPassword,
             headers = HashMap(),
-            body = getGeneralParamsRaw(
+            body = getGeneralParamsString(
                 params = params,
                 sPEChk = false,
                 sPEntChk = false
@@ -125,7 +125,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.header ?: error(apiDataMessage))
+                Resource.Success(response.data.header ?: error(apiDataErrorMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -148,7 +148,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
             baseUrl = domainUrl,
             endPoint = ApiUrls.getQRCodeVerificationStatus,
             headers = HashMap(),
-            body = getGeneralParamsRaw(
+            body = getGeneralParamsString(
                 params = params,
                 sPEChk = true,
                 sPEntChk = false
@@ -159,7 +159,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
         )
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.body ?: error(apiDataMessage))
+                Resource.Success(response.data.body ?: error(apiDataErrorMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -189,7 +189,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
             baseUrl = domainUrl,
             endPoint = ApiUrls.capture_qrcode,
             headers = HashMap(),
-            body = getGeneralParamsRaw(
+            body = getGeneralParamsString(
                 params = params,
                 sPEChk = true,
                 sPEntChk = false
@@ -201,7 +201,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
         return when (response) {
             is Resource.Success -> {
-                Resource.Success(response.data.header ?: error(apiDataMessage))
+                Resource.Success(response.data.header ?: error(apiDataErrorMessage))
             }
             is Resource.Error -> {
                 Resource.Error(response.exception)
@@ -210,13 +210,10 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
 
     }
 
-    override suspend fun registerUserDevice(
-        deviceToken: String?,
-        clientId: String
-    ): Resource<Header> {
+    override suspend fun registerUserDevice(clientId: String): Resource<Header> {
         val params = HashMap<String, String>()
 
-        params[PRM_DEVICE_TOKEN] = deviceToken ?: ""
+        params[PRM_DEVICE_TOKEN] = Utilities.getSaveData(context, DEVICE_TOKEN) ?: ""
         params[PRM_CLIENT_ID] = clientId
 
         val parameterizedType =
@@ -228,7 +225,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
             baseUrl = domainUrl,
             endPoint = ApiUrls.user_registerDevice,
             headers = HashMap(),
-            body = getGeneralParamsRaw(
+            body = getGeneralParamsString(
                 params = params,
                 sPEChk = false,
                 sPEntChk = false
@@ -239,7 +236,7 @@ class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
         )
 
         return when (response) {
-            is Resource.Success -> Resource.Success(response.data.header ?: error(apiDataMessage))
+            is Resource.Success -> Resource.Success(response.data.header ?: error(apiDataErrorMessage))
             is Resource.Error -> Resource.Error(response.exception)
         }
 

@@ -18,25 +18,23 @@ object GcmCryptoHelper {
     private val SECURE_RANDOM = SecureRandom()
 
     // Pre-configured Encryption Parameters
-    var NonceBitSize = 128
-    var MacBitSize = 128
-    var KeyBitSize = 256
+    var nonceBitSize = 128
+    var macBitSize = 128
+    var keyBitSize = 256
 
-    private fun GcmCryptoHelper() {}
-
-    fun NewKey(): ByteArray {
-        val key = ByteArray(KeyBitSize / 8)
+    fun newKey(): ByteArray {
+        val key = ByteArray(keyBitSize / 8)
         SECURE_RANDOM.nextBytes(key)
         return key
     }
 
-    fun NewIv(): ByteArray {
-        val iv = ByteArray(NonceBitSize / 8)
+    fun newIv(): ByteArray {
+        val iv = ByteArray(nonceBitSize / 8)
         SECURE_RANDOM.nextBytes(iv)
         return iv
     }
 
-    fun HexToByte(hexStr: String): ByteArray {
+    fun hexToByte(hexStr: String): ByteArray {
         val len = hexStr.length
         val data = ByteArray(len / 2)
         var i = 0
@@ -56,12 +54,12 @@ object GcmCryptoHelper {
         return builder.toString()
     }
 
-    fun encrypt(PlainText: String, key: ByteArray, iv: ByteArray?): String {
+    fun encrypt(plainText: String, key: ByteArray, iv: ByteArray?): String {
         var sR = ""
         try {
-            val plainBytes = PlainText.toByteArray(charset("UTF-8"))
+            val plainBytes = plainText.toByteArray(charset("UTF-8"))
             val cipher = GCMBlockCipher(AESEngine())
-            val parameters = AEADParameters(KeyParameter(key), MacBitSize, iv, null)
+            val parameters = AEADParameters(KeyParameter(key), macBitSize, iv, null)
             cipher.init(true, parameters)
             val encryptedBytes = ByteArray(cipher.getOutputSize(plainBytes.size))
             val retLen: Int = cipher.processBytes(plainBytes, 0, plainBytes.size, encryptedBytes, 0)
@@ -81,12 +79,12 @@ object GcmCryptoHelper {
         return sR
     }
 
-    fun decrypt(EncryptedText: String, key: ByteArray?, iv: ByteArray?): String {
+    fun decrypt(encryptedText: String, key: ByteArray?, iv: ByteArray?): String {
         var sR = ""
         try {
-            val encryptedBytes = Base64.decode(EncryptedText, Base64.DEFAULT)
+            val encryptedBytes = Base64.decode(encryptedText, Base64.DEFAULT)
             val cipher = GCMBlockCipher(AESEngine())
-            val parameters = AEADParameters(KeyParameter(key), MacBitSize, iv, null)
+            val parameters = AEADParameters(KeyParameter(key), macBitSize, iv, null)
             cipher.init(false, parameters)
             val plainBytes = ByteArray(cipher.getOutputSize(encryptedBytes.size))
             val retLen: Int =

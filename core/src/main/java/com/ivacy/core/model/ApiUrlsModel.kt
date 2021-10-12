@@ -1,6 +1,6 @@
 package com.ivacy.core.model
 
-class DynamicUrls {
+class ApiUrlsModel {
 
     var base_url = "https://api.iwaysee.com/"
     var secondary_base_url = "https://gateway.ivacy.com/"
@@ -27,13 +27,26 @@ class DynamicUrls {
     var home_getServer = "proxy/v1/server"
     var home_getChannelServer = "proxy/v1/netflix"
 
-    var   //User Agent
-            ivacy_useragent = "ivacy-user-agent-android-5.12.0"
+    var ivacy_useragent = "ivacy-user-agent-android-5.12.0"
     var home_getMixpanelEvents = "mixpanel/events"
 
-    object UrlTokens {
-        const val ID = "{id}"
-        const val GUID = "{guid}"
-    }
+    var mixpanel_event: List<String> = arrayListOf(
+        "VPNApp_VPNUnableToConnect",
+        "VPNApp_VPNConnect",
+        "VPNApp_VPNDisconnected",
+        "VPNApp_VPNConnectionCancelled",
+        "VPNApp_VPNConnected",
+        "VPNApp_Login",
+        "VPNApp_LoginFailed",
+        "VPNApp_UpdateNow",
+        "VPNApp_TicketSubmit",
+        "VPNApp_Feedback",
+        "VPNApp_IvacyHelp",
+        "VPNApp_AppLaunch",
+        "VPNApp_AppExit",
+        "VPNApp_QRCodeGenerated"
+    )
 
 }
+
+

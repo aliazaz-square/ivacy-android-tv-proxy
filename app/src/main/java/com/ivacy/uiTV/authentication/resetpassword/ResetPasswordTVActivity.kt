@@ -28,7 +28,7 @@ import javax.inject.Inject;
 /**
  * Created by fahad on 10/5/18.
  */
- class ResetPasswordTVActivity : BaseActionBarActivity() {
+class ResetPasswordTVActivity : BaseActionBarActivity() {
 
     private lateinit var binding: TvActivityResetPasswordBinding
     private var mTracker: Tracker? = null
@@ -52,11 +52,11 @@ import javax.inject.Inject;
             when (response) {
                 is Resource.Success -> {
                     displayProgressbar(false)
-                    toast(response.data.message)
+                    showSnackBarMultiline(response.data.message)
                 }
                 is Resource.Error -> {
                     displayProgressbar(false)
-                    Utilities.showSnackBarMultiline(this, response.exception.message)
+                    showSnackBarMultiline(response.exception.message)
                 }
             }
         })

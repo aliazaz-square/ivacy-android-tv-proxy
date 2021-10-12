@@ -46,11 +46,11 @@ class SignupTVActivity : BaseActionBarActivity(), View.OnClickListener {
             when (response) {
                 is Resource.Success -> {
                     displayProgressbar(false)
-                    toast("Success")
+                    launchActivity<PaymentPlansTVActivity> { }
                 }
                 is Resource.Error -> {
                     displayProgressbar(false)
-                    toast(response.exception.message ?: "Something went wrong")
+                    showSnackBarMultiline(response.exception.message ?: "Something went wrong")
                 }
             }
         })

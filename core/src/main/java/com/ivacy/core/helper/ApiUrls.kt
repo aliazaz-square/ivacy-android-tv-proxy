@@ -1,13 +1,20 @@
 package com.ivacy.core.helper
 
+import com.ivacy.core.model.ApiUrlsModel
+
 object ApiUrls {
 
-    const val BASE_URL: String = "https://apps-ivacy.s3.amazonaws.com/android/premium/products/product-plans.json/"
-    const val allProducts = "https://apps-ivacy.s3.amazonaws.com/android/premium/products/product-plans.json"
+
+    const val BASE_URL: String =
+        "https://apps-ivacy.s3.amazonaws.com/android/premium/products/product-plans.json/"
+    const val allProducts =
+        "https://apps-ivacy.s3.amazonaws.com/android/premium/products/product-plans.json"
+    const val ID = "{id}"
+    const val GUID = "{guid}"
+
 
     var base_url = "https://api.iwaysee.com/"
     var secondary_base_url = "https://gateway.ivacy.com/"
-
     var auth_accessToken = "token/authorize"
     var user_registerDevice = "devices/register"
     var user_login = "users/login"
@@ -29,12 +36,35 @@ object ApiUrls {
     var home_getAllCountries = "proxy/v1/countries"
     var home_getServer = "proxy/v1/server"
     var home_getChannelServer = "proxy/v1/netflix"
-
-    var   //User Agent
-            ivacy_useragent = "ivacy-user-agent-android-5.12.0"
+    var ivacy_useragent = "ivacy-user-agent-android-5.12.0"
     var home_getMixpanelEvents = "mixpanel/events"
 
-    const val ID = "{id}"
-    const val GUID = "{guid}"
+    fun setUrls(data: ApiUrlsModel) {
+        base_url = data.base_url
+        secondary_base_url = data.secondary_base_url
+        auth_accessToken = data.auth_accessToken
+        user_registerDevice = data.user_registerDevice
+        user_login = data.user_login
+        user_signup = data.user_signup
+        user_getProfile = data.user_getProfile
+        user_verifyGUID = data.user_verifyGUID
+        product_getProductPlans = data.product_getProductPlans
+        payment_addPayment = data.payment_addPayment
+        password_forgotPassword = data.password_forgotPassword
+        notification_checkForUpdate = data.notification_checkForUpdate
+        home_getAllData = data.home_getAllData
+        home_createTicketInZendesk = data.home_createTicketInZendesk
+        home_generatePsk = data.home_generatePsk
+        home_getHelpContent = data.home_getHelpContent
+        feedback_appFeedback = data.feedback_appFeedback
+        capture_qrcode = data.capture_qrcode
+        getQRCodeVerificationStatus = data.getQRCodeVerificationStatus
+        home_getAllChannels = data.home_getAllChannels
+        home_getAllCountries = data.home_getAllCountries
+        home_getServer = data.home_getServer
+        home_getChannelServer = data.home_getChannelServer
+        ivacy_useragent = data.ivacy_useragent
+        home_getMixpanelEvents = data.home_getMixpanelEvents
+    }
 
 }
