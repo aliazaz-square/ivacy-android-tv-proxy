@@ -24,7 +24,7 @@ class ApiUrlsService : BaseService(), IApiUrlsService {
     }
 
     private fun saveUrlsToPref(data: ApiUrlsModel) {
-        ApiUrls.setUrls(data)
+        ApiUrls.setDynamicUrls(data)
         val apiUrlsString = Utilities.getJSON(data)
         Utilities.saveData(context, API_URLS, apiUrlsString)
     }

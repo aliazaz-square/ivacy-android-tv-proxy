@@ -1,15 +1,14 @@
 package com.ivacy.network
 
 import com.ivacy.core.INetwork.IApiUrlsNetwork
-import com.ivacy.core.helper.ApiUrls
 import com.ivacy.core.model.*
 import com.squareup.moshi.Types
 
-class ApiUrlsNetwork : BaseNetworkImpl(),IApiUrlsNetwork {
+class ApiUrlsNetwork : BaseNetwork(),IApiUrlsNetwork {
 
     override suspend fun getAllApiUrls(): Resource<ApiUrlsModel> {
         val parameterizedType =
-            Types.newParameterizedType(ApiEnvelope::class.java, ApiUrlsModel::class.java)
+            Types.newParameterizedType(ApiUrlsModel::class.java, ApiUrlsModel::class.java)
 
         val domainUrl = "https://s3.amazonaws.com/apps-ivacy/android/tv/proxy/2.0/api_urls.json"
 

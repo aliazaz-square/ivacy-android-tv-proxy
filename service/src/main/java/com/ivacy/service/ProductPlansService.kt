@@ -7,7 +7,7 @@ import com.ivacy.core.model.Resource
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-class ProductPlansServiceImpl: IProductPlansService, KoinComponent {
+class ProductPlansService: IProductPlansService, KoinComponent {
 
     private val productPlansNetwork: IProductPlansNetwork by inject()
 

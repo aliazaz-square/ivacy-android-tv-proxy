@@ -7,6 +7,7 @@ package com.ivacy;
 
 import static com.ivacy.core.helper.Constants.LIB_NAME;
 import static org.koin.core.context.DefaultContextExtKt.startKoin;
+import static org.koin.java.KoinJavaComponent.get;
 
 import android.app.Activity;
 import android.app.Service;
@@ -15,6 +16,7 @@ import android.content.pm.ApplicationInfo;
 import android.text.TextUtils;
 import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.multidex.MultiDex;
 import androidx.multidex.MultiDexApplication;
 
@@ -25,11 +27,15 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.mixpanel.MixPanelHelper;
+import com.ivacy.core.IService.IApiUrlsService;
 import com.ivacy.core.helper.StringValuesHelper;
+import com.ivacy.core.model.ApiUrlsModel;
+import com.ivacy.core.model.Resource;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
 import com.ivacy.data.source.ApiUrlRequest;
 import com.ivacy.modules.koin.KoinModules;
+import com.ivacy.service.ApiUrlsService;
 import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
@@ -37,8 +43,12 @@ import com.mixpanel.android.mpmetrics.MixpanelAPI;
 
 import org.koin.android.java.KoinAndroidApplication;
 import org.koin.core.KoinApplication;
+import org.koin.java.KoinJavaComponent;
 
 import dagger.hilt.android.HiltAndroidApp;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
+import kotlin.coroutines.EmptyCoroutineContext;
 import timber.log.Timber;
 
 @HiltAndroidApp
@@ -195,10 +205,35 @@ public class AppController extends MultiDexApplication {
                         KoinModules.INSTANCE.getPicassoModule());
         startKoin(koin);
 
+        getApiUrls();
+
     }
-static {
-    System.loadLibrary(LIB_NAME);
-}
+
+    private void getApiUrls() {
+        IApiUrlsService apiUrlsService = (ApiUrlsService) KoinJavaComponent.get(IApiUrlsService.class);
+
+        apiUrlsService.getAllApiUrls(new Continuation<Resource<? extends ApiUrlsModel>>() {
+            @NonNull
+            @Override
+            public CoroutineContext getContext() {
+                return EmptyCoroutineContext.INSTANCE;
+            }
+
+            @Override
+            public void resumeWith(@NonNull Object response) {
+                if (response instanceof Resource.Success) {
+                    Timber.i("API was successful");
+                } else if (response instanceof Resource.Error) {
+                    Timber.i("API Bucket failed");
+                }
+
+            }
+        });
+    }
+
+    static {
+        System.loadLibrary(LIB_NAME);
+    }
 //    public AppComponent getComponent() {
 //        return component;
 //    }

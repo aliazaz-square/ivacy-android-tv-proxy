@@ -19,7 +19,7 @@ import com.ivacy.core.helper.Utilities
 import com.ivacy.core.model.*
 import com.squareup.moshi.Types
 
-class AuthenticationNetworkImpl : BaseNetworkImpl(), IAuthenticationNetwork {
+class AuthenticationNetwork : BaseNetwork(), IAuthenticationNetwork {
 
     override suspend fun login(username: String, password: String): Resource<UserModel> {
 

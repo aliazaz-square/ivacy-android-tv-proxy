@@ -13,8 +13,8 @@ object ApiUrls {
     const val GUID = "{guid}"
 
 
-    var base_url = "https://api.iwaysee.com/"
-    var secondary_base_url = "https://gateway.ivacy.com/"
+    var base_url = "https://api.iwaysee.com/asdsad/"
+    var secondary_base_url = "https://gateway.ivacy.com/124"
     var auth_accessToken = "token/authorize"
     var user_registerDevice = "devices/register"
     var user_login = "users/login"
@@ -39,7 +39,24 @@ object ApiUrls {
     var ivacy_useragent = "ivacy-user-agent-android-5.12.0"
     var home_getMixpanelEvents = "mixpanel/events"
 
-    fun setUrls(data: ApiUrlsModel) {
+    var mixpanel_event: List<String> = arrayListOf(
+//        "VPNApp_VPNUnableToConnect",
+//        "VPNApp_VPNConnect",
+//        "VPNApp_VPNDisconnected",
+//        "VPNApp_VPNConnectionCancelled",
+//        "VPNApp_VPNConnected",
+//        "VPNApp_Login",
+//        "VPNApp_LoginFailed",
+//        "VPNApp_UpdateNow",
+//        "VPNApp_TicketSubmit",
+//        "VPNApp_Feedback",
+//        "VPNApp_IvacyHelp",
+//        "VPNApp_AppLaunch",
+//        "VPNApp_AppExit",
+//        "VPNApp_QRCodeGenerated"
+    )
+
+    fun setDynamicUrls(data: ApiUrlsModel) {
         base_url = data.base_url
         secondary_base_url = data.secondary_base_url
         auth_accessToken = data.auth_accessToken
@@ -65,6 +82,7 @@ object ApiUrls {
         home_getChannelServer = data.home_getChannelServer
         ivacy_useragent = data.ivacy_useragent
         home_getMixpanelEvents = data.home_getMixpanelEvents
+        mixpanel_event = data.mixpanel_event
     }
 
 }

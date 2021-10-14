@@ -57,6 +57,7 @@ class LoginTVActivity : BaseActionBarActivity() {
     }
 
     private fun subscribeObservers() {
+
         viewModel.loginSignUpResponse.observe(this, { response ->
             when (response) {
                 is Resource.Success -> loginSuccessResponse(response.data)

@@ -6,9 +6,11 @@ import com.datalayermodule.db.dataLayer.LocalDataSource
 import com.ivacy.AppController
 import com.ivacy.common.ssl.IgnoreSSLTrustManager
 import com.ivacy.common.ssl.Tls12SocketFactory
+import com.ivacy.core.INetwork.IApiUrlsNetwork
 import com.ivacy.core.INetwork.IAuthenticationNetwork
 import com.ivacy.core.INetwork.INetworkApi
 import com.ivacy.core.INetwork.IProductPlansNetwork
+import com.ivacy.core.IService.IApiUrlsService
 import com.ivacy.core.IService.IAuthenticationService
 import com.ivacy.core.IService.IProductPlansService
 import com.ivacy.core.helper.WebRequestHelper
@@ -17,10 +19,12 @@ import com.ivacy.data.source.IvacyApi
 import com.ivacy.data.source.IvacyRepository
 import com.ivacy.data.source.remote.RemoteDataSource
 import com.ivacy.modules.IvacyNetworkModule
-import com.ivacy.network.AuthenticationNetworkImpl
-import com.ivacy.network.ProductPlansNetworkImpl
+import com.ivacy.network.ApiUrlsNetwork
+import com.ivacy.network.AuthenticationNetwork
+import com.ivacy.network.ProductPlansNetwork
+import com.ivacy.service.ApiUrlsService
 import com.ivacy.service.AuthenticationService
-import com.ivacy.service.ProductPlansServiceImpl
+import com.ivacy.service.ProductPlansService
 import com.jakewharton.picasso.OkHttp3Downloader
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import com.squareup.picasso.Picasso
@@ -47,10 +51,12 @@ object KoinModules {
     val koinModules = module {
         single { makeRetrofitService() }
         single { WebRequestHelper() }
-        factory<IProductPlansNetwork> { ProductPlansNetworkImpl() }
-        factory<IProductPlansService> { ProductPlansServiceImpl() }
-        factory<IAuthenticationNetwork> { AuthenticationNetworkImpl() }
+        factory<IProductPlansNetwork> { ProductPlansNetwork() }
+        factory<IProductPlansService> { ProductPlansService() }
+        factory<IAuthenticationNetwork> { AuthenticationNetwork() }
         factory<IAuthenticationService> { AuthenticationService() }
+        factory<IApiUrlsService> { ApiUrlsService() }
+        factory<IApiUrlsNetwork> { ApiUrlsNetwork() }
     }
 
     val ivacyApiModule = module {
@@ -90,7 +96,7 @@ object KoinModules {
 
     private fun makeRetrofitService(): INetworkApi {
         return Retrofit.Builder()
-            .baseUrl(com.ivacy.core.helper.ApiUrls.BASE_URL)
+            .baseUrl(com.ivacy.core.helper.ApiUrls.base_url)
             .addConverterFactory(moshiConverterFactory())
             .addCallAdapterFactory(CoroutineCallAdapterFactory())
             .client(getOkHttpClient(httpLoggingInterceptor(logger()), cache()))

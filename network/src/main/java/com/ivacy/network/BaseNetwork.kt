@@ -47,7 +47,7 @@ import java.util.*
 import kotlin.collections.HashMap
 
 
-open class BaseNetworkImpl : IBaseNetwork, KoinComponent {
+open class BaseNetwork : IBaseNetwork, KoinComponent {
 
     protected val context: Context by inject()
     private val webRequestHelper: WebRequestHelper by inject()

@@ -14,7 +14,7 @@ import com.ivacy.core.model.ProductPlansModel
 import com.ivacy.core.model.Resource
 import com.squareup.moshi.Types
 
-class ProductPlansNetworkImpl : BaseNetworkImpl(), IProductPlansNetwork {
+class ProductPlansNetwork : BaseNetwork(), IProductPlansNetwork {
 
     override val apiSuccessCode: Int
         get() = 1

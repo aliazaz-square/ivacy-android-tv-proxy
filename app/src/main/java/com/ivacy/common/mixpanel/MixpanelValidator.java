@@ -7,7 +7,8 @@ import com.datalayermodule.db.dbModels.mixpanel.MixpanelRepository;
 import com.ivacy.AppController;
 import com.ivacy.common.Common;
 import com.ivacy.common.logger.Log;
-import com.ivacy.data.models.daynamicUrls.ApiUrls;
+import com.ivacy.core.helper.ApiUrls;
+import com.ivacy.service.ApiUrlsService;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -15,25 +16,17 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import timber.log.Timber;
+
 public class MixpanelValidator {
     private static final String TAG = "MixpanelValidator";
     public static List<String> allowedEventList = new ArrayList<>();
 
     public static void build(Context context) {
-        MixpanelRepository mixpanelRepository = new MixpanelRepository(context);
-        mixpanelRepository.getEvents(new CollectionsCallback<String>() {
-            @Override
-            public void onSuccess(List<String> list) {
-                allowedEventList = new ArrayList<>();
-                allowedEventList.addAll(list);
-                Log.e("list", Common.objectToString(allowedEventList));
-            }
 
-            @Override
-            public void onError(String message) {
 
-            }
-        });
+        allowedEventList = ApiUrls.INSTANCE.getMixpanel_event();
+        Timber.i(allowedEventList.get(0));
 
     }
 
