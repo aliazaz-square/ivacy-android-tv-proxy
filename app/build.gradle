@@ -32,8 +32,6 @@ android {
     }
 
 
-
-
     defaultConfig {
         applicationId "com.ivacy"
         minSdkVersion 15
@@ -78,40 +76,20 @@ android {
     }
 
 
-
     dataBinding {
         enabled = true
     }
 
-    flavorDimensions "inapp", "version"
+    flavorDimensions "version", "appstore"
 
     productFlavors {
 
-        "free-user" {
-            dimension "version"
-        }
-        staging {
-            dimension "version"
-        }
-
-        "production-dev" {
-            dimension "version"
-        }
-
-        production {
-            dimension "version"
-        }
-
-        "local-vpn" {
-            dimension "version"
-        }
-
         google {
-            dimension "inapp"
+            dimension "appstore"
         }
 
-        samsung {
-            dimension "inapp"
+        amazon {
+            dimension "appstore"
         }
 
         androidtv {
@@ -166,8 +144,6 @@ android {
 //    }
 
 
-
-
 }
 
 
@@ -183,6 +159,9 @@ dependencies {
 //    androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
 
     implementation 'androidx.appcompat:appcompat:1.1.0'
+
+    implementation 'com.android.billingclient:billing:3.0.0'
+
 
     androidTestAnnotationProcessor 'com.github.frankiesardo:android-auto-value-processor:0.1'
     androidTestImplementation 'com.github.frankiesardo:android-auto-value:0.1'

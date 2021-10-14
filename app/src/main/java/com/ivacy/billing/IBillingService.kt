@@ -6,9 +6,9 @@ import android.os.Looper
 import androidx.annotation.CallSuper
 
 abstract class IBillingService {
+
     private val purchaseServiceListeners: MutableList<PurchaseServiceListener> = mutableListOf()
     private val subscriptionServiceListeners: MutableList<SubscriptionServiceListener> = mutableListOf()
-
 
     fun addPurchaseListener(purchaseServiceListener: PurchaseServiceListener) {
         purchaseServiceListeners.add(purchaseServiceListener)
@@ -26,17 +26,13 @@ abstract class IBillingService {
         subscriptionServiceListeners.remove(subscriptionServiceListener)
     }
 
-
-
-    fun productOwned(sku: String, isRestore: Boolean) {
+    /**
+     * @param sku       - product specificator
+     * @param isRestore - a flag indicating whether it's a fresh purchase or restored product
+     */
+    fun  productOwned(sku: String, isRestore: Boolean) {
         findUiHandler().post {
             productOwnedInternal(sku, isRestore)
-        }
-    }
-
-    fun subscriptionOwned(sku: String, isRestore: Boolean) {
-        findUiHandler().post {
-            subscriptionOwnedInternal(sku, isRestore)
         }
     }
 
@@ -50,6 +46,16 @@ abstract class IBillingService {
         }
     }
 
+    /**
+     * @param sku       - subscription specificator
+     * @param isRestore - a flag indicating whether it's a fresh purchase or restored subscription
+     */
+    fun subscriptionOwned(sku: String, isRestore: Boolean) {
+        findUiHandler().post {
+            subscriptionOwnedInternal(sku, isRestore)
+        }
+    }
+
     private fun subscriptionOwnedInternal(sku: String, isRestore: Boolean) {
         for (subscriptionServiceListener in subscriptionServiceListeners) {
             if (isRestore) {
@@ -60,17 +66,18 @@ abstract class IBillingService {
         }
     }
 
-
-
     fun updatePrices(iapkeyPrices: Map<String, String>) {
         findUiHandler().post {
             updatePricesInternal(iapkeyPrices)
         }
     }
 
-    private fun updatePricesInternal(iApkeyPrices: Map<String, String>) {
+    private fun updatePricesInternal(iapkeyPrices: Map<String, String>) {
         for (billingServiceListener in purchaseServiceListeners) {
-            billingServiceListener.onPricesUpdated(iApkeyPrices)
+            billingServiceListener.onPricesUpdated(iapkeyPrices)
+        }
+        for (billingServiceListener in subscriptionServiceListeners) {
+            billingServiceListener.onPricesUpdated(iapkeyPrices)
         }
     }
 
@@ -79,7 +86,6 @@ abstract class IBillingService {
     abstract fun subscribe(activity: Activity, sku: String)
     abstract fun unsubscribe(activity: Activity, sku: String)
     abstract fun enableDebugLogging(enable: Boolean)
-
 
     @CallSuper
     open fun close() {

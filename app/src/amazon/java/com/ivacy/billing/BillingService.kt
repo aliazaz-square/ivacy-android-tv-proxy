@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import com.amazon.device.iap.PurchasingService
+import com.ivacy.billing.IBillingService
 
 class BillingService(private val context: Context, private val inAppSkuKeys: List<String>,
                      private val subscriptionSkuKeys: List<String>) : IBillingService() {
