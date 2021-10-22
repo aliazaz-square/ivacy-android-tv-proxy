@@ -1,7 +1,7 @@
 [
 {
-  "directory": "/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleAndroidtvRelease/x86",
-  "command": "/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=i686-none-linux-android17 --gcc-toolchain=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DStringsValues_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -DNDEBUG  -fPIC   -o CMakeFiles/StringsValues.dir/StringsValues.c.o   -c /home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/StringsValues.c",
-  "file": "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/StringsValues.c"
+  "directory": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/googleAndroidtvRelease/x86",
+  "command": "/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=i686-none-linux-android17 --gcc-toolchain=/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64 --sysroot=/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DStringsValues_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -DNDEBUG  -fPIC   -o CMakeFiles/StringsValues.dir/StringsValues.c.o   -c /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp/StringsValues.c",
+  "file": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp/StringsValues.c"
 }
 ]

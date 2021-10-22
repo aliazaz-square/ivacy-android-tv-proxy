@@ -398,7 +398,8 @@ public class Utilities {
 
         //HH converts hour in 24 hours format (0-23), day calculation
         SimpleDateFormat format = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
-
+        Log.i("datediff start",dateStart);
+        Log.i("datediff stop",dateStop);
         Date d1 = null;
         Date d2 = null;
 
@@ -409,10 +410,18 @@ public class Utilities {
             //in milliseconds
             long diff = d2.getTime() - d1.getTime();
 
+            Log.i("datediff difference",String.valueOf(diff));
+
             long diffSeconds = (diff / 1000);
             long diffMinutes = ((diff / (1000 * 60)) % 60);
             long diffHours = ((diff / (1000 * 60 * 60)) % 24);
             long diffDays = diff / (24 * 60 * 60 * 1000);
+
+            Log.i("datediff sec",String.valueOf(diffSeconds));
+            Log.i("datediff min",String.valueOf(diffMinutes));
+            Log.i("datediff hours",String.valueOf(diffHours));
+            Log.i("datediff days",String.valueOf(diffDays));
+
 
             System.out.print(diffDays + " days, ");
             System.out.print(diffHours + " hours, ");
@@ -808,7 +817,7 @@ public class Utilities {
 
 
     public static boolean isVPNConnected(Context context) {
-            if (ProxyManager.Companion.isConnected()) {
+            if (ProxyManager.INSTANCE.isConnected()) {
                 return true;
             }
             return false;

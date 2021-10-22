@@ -1,3 +1,13 @@
 # ninja log v5
-0	142	1593811666	CMakeFiles/StringsValues.dir/StringsValues.c.o	dcab252fea1d092d
-142	359	1593811666	/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/googleAndroidtvDebug/obj/x86/libStringsValues.so	369aa97620a1b944
+0	13	1634282713	CMakeFiles/StringsValues.dir/StringsValues.c.o	94fae549c1a97e12
+14	23	1634282713	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvDebug/obj/x86/libStringsValues.so	f23a09f1d159e7f2
+0	2	0	clean	67a98612bca945e4
+0	14	1634292105	CMakeFiles/StringsValues.dir/StringsValues.c.o	94fae549c1a97e12
+14	23	1634292105	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvDebug/obj/x86/libStringsValues.so	f23a09f1d159e7f2
+0	2	0	clean	67a98612bca945e4
+0	12	1634297856	CMakeFiles/StringsValues.dir/StringsValues.c.o	94fae549c1a97e12
+12	22	1634297856	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvDebug/obj/x86/libStringsValues.so	f23a09f1d159e7f2
+0	2	0	clean	67a98612bca945e4
+0	1	0	clean	67a98612bca945e4
+0	13	1634298857	CMakeFiles/StringsValues.dir/StringsValues.c.o	94fae549c1a97e12
+13	22	1634298857	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvDebug/obj/x86/libStringsValues.so	f23a09f1d159e7f2

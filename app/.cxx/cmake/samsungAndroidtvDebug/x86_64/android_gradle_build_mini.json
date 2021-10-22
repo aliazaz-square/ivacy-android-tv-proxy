@@ -1,19 +1,33 @@
 {
   "buildFiles": [
-    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/platforms.cmake",
-    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/android.toolchain.cmake",
-    "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/CMakeLists.txt"
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp/CMakeLists.txt"
   ],
-  "cleanCommands": [
-    "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungAndroidtvDebug/x86_64\" clean"
+  "cleanCommandsComponents": [
+    [
+      "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+      "-C",
+      "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/x86_64",
+      "clean"
+    ]
   ],
-  "buildTargetsCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja  -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungAndroidtvDebug/x86_64\" {LIST_OF_TARGETS_TO_BUILD}",
+  "buildTargetsCommandComponents": [
+    "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+    "-C",
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
   "libraries": {
     "StringsValues-Debug-x86_64": {
       "artifactName": "StringsValues",
-      "buildCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungAndroidtvDebug/x86_64\" StringsValues",
+      "buildCommandComponents": [
+        "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+        "-C",
+        "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/x86_64",
+        "StringsValues"
+      ],
       "abi": "x86_64",
-      "output": "/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/samsungAndroidtvDebug/obj/x86_64/libStringsValues.so"
+      "output": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/samsungAndroidtvDebug/obj/x86_64/libStringsValues.so",
+      "runtimeFiles": []
     }
   }
 }

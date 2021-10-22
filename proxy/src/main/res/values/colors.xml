@@ -5,5 +5,7 @@
     <color name="primary">#673AB7</color>
     <color name="primary_dark">#512DA8</color>
     <color name="accent">#7C4DFF</color>
+    <color name="colorPrimary">#1C4866</color>
+
 
 </resources>

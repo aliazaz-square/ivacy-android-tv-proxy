@@ -33,6 +33,8 @@ import com.ivacy.ui.main.MainActivityContract;
 import com.ivacy.ui.main.MainActivityPresenter;
 import com.squareup.picasso.Picasso;
 
+import java.util.Calendar;
+
 import javax.inject.Inject;
 
 /**

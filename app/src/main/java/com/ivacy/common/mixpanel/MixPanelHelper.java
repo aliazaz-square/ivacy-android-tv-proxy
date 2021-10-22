@@ -122,7 +122,7 @@ public class MixPanelHelper {
         try {
             try {
                 // Generic properties
-                if (ProxyManager.Companion.isConnected()) {
+                if (ProxyManager.INSTANCE.isConnected()) {
                     properties.put(EventProperties.VpnStatus, "Connected");
                 } else {
                     properties.put(EventProperties.VpnStatus, "Disconnected");

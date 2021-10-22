@@ -380,7 +380,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
                 if (newerVersion.compareTo(currentVersion) == 1) {
 
-                    if(ProxyManager.Companion.isConnected()){
+                    if(ProxyManager.INSTANCE.isConnected()){
                         Log.e("force_update2", "force_update2");
                         getAllDataDBPopulate(activity, false);
 

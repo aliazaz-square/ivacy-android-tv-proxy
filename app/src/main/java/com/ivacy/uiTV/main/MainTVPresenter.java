@@ -15,6 +15,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 
+import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 
 import com.datalayermodule.db.callbacks.CollectionsCallback;
@@ -42,6 +43,7 @@ import com.ivacy.uiTV.splash.SplashTVActivity;
 import com.ivacy.common.mixpanel.MixPanelHelper;
 import com.purevpn.common.ConnectivityListener;
 import com.purevpn.proxy.ProxyManager;
+import com.purevpn.proxy.core.AppProxyNotification;
 import com.purevpn.proxy.core.OnStatusChangedListener;
 import com.purevpn.proxy.properties.ConnectionProperties;
 import com.purevpn.proxy.properties.Credentials;
@@ -86,7 +88,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         this.binding = binding.iAppBar.contentMain;
         this.repository = repository;
         this.activity = activity;
-        ProxyManager.Companion.addOnStatusChangedListener(this);
+        ProxyManager.INSTANCE.addOnStatusChangedListener(this);
         startRotation();
         com.purevpn.common.Utilities.INSTANCE.internetConnectivityAvailable(activity, this);
 
@@ -99,7 +101,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         if (Utilities.isVPNConnected(activity)) {
             setupConnectedButtonState();
             showTimer(activity);
-        }else{
+        } else {
             setupConnectButton();
         }
 
@@ -155,7 +157,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                         binding.llCountrySelection.requestFocus();
 
                         Utilities.saveData(activity, Constants.LAST_CONNECTED_TIME, "");
-                        Utilities.saveData(activity, Constants.SESSION_ID,UUID.randomUUID().toString());
+                        Utilities.saveData(activity, Constants.SESSION_ID, UUID.randomUUID().toString());
 
                         disableConnectButton = true;
                         MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISABLE;
@@ -199,7 +201,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                             binding.tvChronometer.setVisibility(View.INVISIBLE);
                             manualDisconnect = true;
                             isUTCShownToUser = false;
-                            ProxyManager.Companion.disconnect(activity);
+                            ProxyManager.INSTANCE.disconnect(activity);
                             ConnectionDetails.getConnectionDetails().setDisconnectedManually(true);
                             ConnectionDetails.getConnectionDetails().setCancelled(true);
                             disconnectVPN();
@@ -237,13 +239,14 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                 disableConnectButton = false;
                 onConnecting();
 
-                if(!TextUtils.isEmpty(server.getProxyPort()) && !TextUtils.isEmpty(server.getProxyHost())) {
+                if (!TextUtils.isEmpty(server.getProxyPort()) && !TextUtils.isEmpty(server.getProxyHost())) {
 
                     ConnectionDetails.getConnectionDetails().setDialedWithFailOver(false);
                     ConnectionDetails.getConnectionDetails().setConnectedWithFailOver(false);
 
                     ConnectionDetails.getConnectionDetails().setServerAddress(server.getProxyHost());
                     ConnectionDetails.getConnectionDetails().setServerPort(server.getProxyPort());
+                    ConnectionDetails.getConnectionDetails().setServerIPAddress(server.getProxyIpAddress());
                     ConnectionDetails.getConnectionDetails().setDialedPort(Integer.parseInt(server.getProxyPort()));
 //
 //                    if (!TextUtils.isEmpty(server.getProxyPortHttps())) {
@@ -297,11 +300,15 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
                 Utilities.saveBoolean(activity, Constants.CONN_MADE_CHECK, false);
                 Utilities.saveData(activity, Constants.LAST_CONNECTED_TIME, "");
-
-                ConnectionProperties connectionProperties = new ConnectionProperties(ConnectionDetails.getConnectionDetails().getServerAddress(), ConnectionDetails.getConnectionDetails().getServerPort());
+                ConnectionDetails.getConnectionDetails().getServerAddress();
+                ConnectionProperties connectionProperties = new ConnectionProperties(
+                        ConnectionDetails.getConnectionDetails().getServerAddress(),
+                        ConnectionDetails.getConnectionDetails().getServerIPAddress(),
+                        ConnectionDetails.getConnectionDetails().getServerPort(),
+                        "http", new AppProxyNotification());
 
                 Credentials credentials = new Credentials(ConnectionProfile.getConnectingProfile().getsVPNUserName(), ConnectionProfile.getConnectingProfile().getsVPNPassword());
-                ProxyManager.Companion.connect(activity, connectionProperties, credentials);
+                ProxyManager.INSTANCE.connect(activity, connectionProperties, credentials);
             } else {
                 try {
                     showUtcToUser(activity, activity.getString(R.string.general_error_message));
@@ -314,7 +321,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
         } else {
 
-            if(connectionDetails.getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+            if (connectionDetails.getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
 
                 ChannelsRepository channelsRepository = new ChannelsRepository(activity);
                 channelsRepository.getChannels(new CollectionsCallback<Channel>() {
@@ -343,7 +350,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     }
                 });
 
-            }else{
+            } else {
                 CountriesRepository countriesRepository = new CountriesRepository(activity);
                 countriesRepository.getAllCountries(new CollectionsCallback<Country>() {
                     @Override
@@ -394,29 +401,26 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             vpnStatus = MainTVActivity.ConnectionButtonState.CONNECTED;
 
             activity.runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        showConnectedLocationFromLocal();
-                        connectedButtonAnimation();
+                @Override
+                public void run() {
+                    showConnectedLocationFromLocal();
+                    connectedButtonAnimation();
 
-                        binding.tvTapToConnect.setText(activity.getString(R.string.lbl_connected));
-                        binding.quick.setText(R.string.after_connected_message);
-                        //binding.tvChronometer.setVisibility(View.VISIBLE);
-                        binding.tvTapToConnect.setVisibility(View.GONE);
-                        binding.btConnect.setBackgroundResource(R.drawable.ic_connected_button_tv);
-                        binding.tvConnectingBg.setVisibility(View.GONE);
-                        showTimer(activity);
-                    }
+                    binding.tvTapToConnect.setText(activity.getString(R.string.lbl_connected));
+                    binding.quick.setText(R.string.after_connected_message);
+                    //binding.tvChronometer.setVisibility(View.VISIBLE);
+                    binding.tvTapToConnect.setVisibility(View.GONE);
+                    binding.btConnect.setBackgroundResource(R.drawable.ic_connected_button_tv);
+                    binding.tvConnectingBg.setVisibility(View.GONE);
+                    showTimer(activity);
+                }
             });
 
 
-
-            if(ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.COUNTRY_TYPE))
-                sendConnectedNotification(activity,ConnectionDetails.getConnectionDetails().getCountryName());
+            if (ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.COUNTRY_TYPE))
+                sendConnectedNotification(activity, ConnectionDetails.getConnectionDetails().getCountryName());
             else
-                sendConnectedNotification(activity,"Streaming");
-
-
+                sendConnectedNotification(activity, "Streaming");
 
 
         } catch (Exception e) {
@@ -424,17 +428,17 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         }
 
         try {
-            MixPanelHelper.trackVpnConnectedEvent(ConnectionDetails.getConnectionDetails(),Utilities.getTwoDateAndTimesDiff(
-                                Utilities.getSaveData(activity
-                                        , Constants.CONNECT_TIME), Utilities.getCurrentAppTime()));
-        }catch(JSONException e) {
+            MixPanelHelper.trackVpnConnectedEvent(ConnectionDetails.getConnectionDetails(), Utilities.getTwoDateAndTimesDiff(
+                    Utilities.getSaveData(activity
+                            , Constants.CONNECT_TIME), Utilities.getCurrentAppTime()));
+        } catch (JSONException e) {
             e.printStackTrace();
         }
 
-        if(IvacyNetworkModule.okHttpClient!=null){
+        if (IvacyNetworkModule.okHttpClient != null) {
             try {
                 IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
-            }catch (Exception e){
+            } catch (Exception e) {
 
             }
         }
@@ -509,18 +513,18 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                 }
             } else {
 
-                long timeDiff=0;
+                long timeDiff = 0;
                 try {
                     timeDiff = Utilities.getTwoDateAndTimesDiff(
                             Utilities.getSaveData(activity
                                     , Constants.CONNECT_TIME), Utilities.getCurrentAppTime());
-                }catch (Exception e){
+                } catch (Exception e) {
 
                 }
 
                 try {
                     MixPanelHelper.trackVpnDisconnectedEvent(manualDisconnect
-                            ,timeDiff , ConnectionDetails.getConnectionDetails());
+                            , timeDiff, ConnectionDetails.getConnectionDetails());
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
@@ -528,10 +532,10 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
             resetMixPanelProperties();
 
-            if(IvacyNetworkModule.okHttpClient!=null){
+            if (IvacyNetworkModule.okHttpClient != null) {
                 try {
                     IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
-                }catch (Exception e){
+                } catch (Exception e) {
 
                 }
             }
@@ -608,7 +612,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     @Override
     public void disconnectVPN() {
         manualDisconnect = true;
-        ProxyManager.Companion.disconnect(activity);
+        ProxyManager.INSTANCE.disconnect(activity);
         disconnectButton();
     }
 
@@ -621,19 +625,17 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     private void showConnectedLocationFromLocal() {
 
         if (ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
-            if(!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getChannelName())) {
+            if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getChannelName())) {
                 binding.tvLocation.setText("Connected to Streaming");
                 binding.tvLocation.setVisibility(View.VISIBLE);
-            }
-            else{
+            } else {
                 binding.tvLocation.setVisibility(View.INVISIBLE);
             }
         } else {
-            if(!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getCountryName())) {
+            if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getCountryName())) {
                 binding.tvLocation.setText("Connected to " + ConnectionDetails.getConnectionDetails().getCountryName());
                 binding.tvLocation.setVisibility(View.VISIBLE);
-            }
-            else{
+            } else {
                 binding.tvLocation.setVisibility(View.INVISIBLE);
             }
 
@@ -737,14 +739,14 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     if (!TextUtils.isEmpty(lastConnectedTime)) {
                         startTime = Utilities.getTwoDateAndTimesDifference(lastConnectedTime, currentTime);
 
-                        Log.e("startTime",startTime+"");
+                        Log.e("startTime", startTime + "");
 
-                        if(startTime>0 || ProxyManager.Companion.isConnected()) {
+                        if (startTime > 0 || ProxyManager.INSTANCE.isConnected()) {
                             StopWatch.getStopWatch().setListener(new StopWatch.StopWatchListener() {
                                 @Override
                                 public void onTick(String time) {
                                     Log.e("tick", time);
-                                    if (ProxyManager.Companion.isConnected()) {
+                                    if (ProxyManager.INSTANCE.isConnected()) {
                                         binding.tvChronometer.setText(time);
                                         binding.tvChronometer.setVisibility(View.VISIBLE);
                                         showConnectedLocationFromLocal();
@@ -765,7 +767,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
                             StopWatch.getStopWatch().start(startTime);
                         }
-                    }else{
+                    } else {
                         StopWatch.getStopWatch().stop();
                         binding.tvChronometer.setText("");
                         binding.tvChronometer.setVisibility(View.INVISIBLE);
@@ -785,8 +787,8 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
     @Override
     public void onStatusChanged(@NotNull String status, @Nullable Boolean isRunning) {
-        if(isRunning!=null) {
-            if(isRunning) {
+        if (isRunning != null) {
+            if (isRunning) {
                 if (status.equalsIgnoreCase("Proxy Connected")) {
                     if (isRunning != null && isRunning) {
                         //Log.e("connected", "connected");
@@ -796,14 +798,14 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     }
                 }
 
-            }else{
-                if(vpnStatus == MainTVActivity.ConnectionButtonState.CONNECTING){
+            } else {
+                if (vpnStatus == MainTVActivity.ConnectionButtonState.CONNECTING) {
                     //Log.e("cancelled","cancelled");
                     onDisconnected(true);
                     vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
                     StopWatch.getStopWatch().stop();
                     StopWatch.getStopWatch().removeListener();
-                }else if(vpnStatus == MainTVActivity.ConnectionButtonState.DISCONNECT){
+                } else if (vpnStatus == MainTVActivity.ConnectionButtonState.DISCONNECT) {
                     //Log.e("disconnected","disconnected");
                     onDisconnected(false);
                     vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
@@ -811,28 +813,34 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     StopWatch.getStopWatch().removeListener();
 
                     Utilities.saveData(activity
-                            , Constants.CONNECT_TIME,"");
+                            , Constants.CONNECT_TIME, "");
                 }
             }
 
         }
 
-            if (status.equalsIgnoreCase(ProxyManager.PROXY_PERMISSION_CANCELED)) {
-                Utilities.toast(activity, activity.getString(R.string.permission_denied));
-                disconnectVPN();
-                StopWatch.getStopWatch().stop();
-                StopWatch.getStopWatch().removeListener();
-            }
+        if (status.equalsIgnoreCase(ProxyManager.PROXY_PERMISSION_CANCELED)) {
+            Utilities.toast(activity, activity.getString(R.string.permission_denied));
+            disconnectVPN();
+            StopWatch.getStopWatch().stop();
+            StopWatch.getStopWatch().removeListener();
+        }
 
     }
 
     @Override
     public void onLogReceived(@NotNull String logString) {
-
+        Log.d("Ivacy logger: ", logString);
     }
 
     @Override
     public void onDisconnected() {
+        Log.d("Ivacy logger: ", "disconnected");
+
+    }
+
+    @Override
+    public void onPacketReceived(@NonNull String overallReceived, @NonNull String overallSent, @NonNull String bytesReceived, @NonNull String bytesSent) {
 
     }
 }

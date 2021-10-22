@@ -1,7 +1,7 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
-apply plugin: 'io.fabric'
+apply plugin: 'com.google.firebase.crashlytics'
 
 
 gradle.projectsEvaluated {
@@ -164,6 +164,7 @@ android {
 //        all*.exclude module: 'gson'
 //        all*.exclude module: 'reactiveX'
 //        all*.exclude module: 'rxjava'
+//        all*.exclude module: 'guava'
 //    }
 
 
@@ -261,9 +262,7 @@ dependencies {
     //implementation "com.google.android.gms:play-services:$rootProject.ext.playServicesVersion"
     implementation "com.google.android.gms:play-services-analytics:$rootProject.ext.playServicesAnalyticsVersion"
     implementation 'com.amulyakhare:com.amulyakhare.textdrawable:1.0.1'
-    implementation('com.crashlytics.sdk.android:crashlytics:2.10.1@aar') {
-        transitive = true
-    }
+
     implementation 'com.airbnb.android:lottie:2.2.5'
 
     implementation 'com.github.kenglxn.QRGen:javase:2.4.0'
@@ -272,7 +271,9 @@ dependencies {
 
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.72"
 
-    implementation 'br.com.zbra:android-linq:1.1.0'
+    implementation 'com.github.zbra-solutions:android-linq:1.1.0'
+
+    implementation 'com.google.firebase:firebase-crashlytics:17.2.2'
 
 }
 

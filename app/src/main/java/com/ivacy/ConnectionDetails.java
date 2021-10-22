@@ -25,6 +25,7 @@ public class ConnectionDetails {
     private String selectedServerType;
     private String serverAddress = "";
     private String serverPort = "";
+    private String serverIPAddress = "";
     private int sessionDuration;
     private String username;
     private String fastestServerFindingMethod = "";
@@ -140,11 +141,21 @@ public class ConnectionDetails {
         return serverAddress;
     }
 
+    public String getServerIPAddress() {
+        return serverIPAddress;
+    }
+
     public void setServerAddress(String serverAddress) {
         this.serverAddress = serverAddress;
         saveConnectionDetails();
 
     }
+    public void setServerIPAddress(String serverIPAddress) {
+        this.serverIPAddress = serverIPAddress;
+        saveConnectionDetails();
+
+    }
+
 
     /**
      * @return The method used to find servers for the last VPN connection.

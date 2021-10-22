@@ -1,37 +1,34 @@
 package com.purevpn.proxy.core;
 
 
-import android.annotation.SuppressLint;
-import android.util.Log;
+import android.util.Base64;
+
+import com.purevpn.proxy.BuildConfig;
+import com.purevpn.proxy.tcpip.CommonMethods;
+import com.purevpn.proxy.tunnel.Config;
+import com.purevpn.proxy.tunnel.httpconnect.HttpConnectConfig;
+import com.purevpn.proxy.tunnel.httpsconnect.HttpsConnectConfig;
 
 import java.math.BigInteger;
 import java.net.InetSocketAddress;
+import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
-import android.util.Base64;
-
-import com.purevpn.proxy.BuildConfig;
-import com.purevpn.proxy.core.ChinaIpMaskManager;
-import com.purevpn.proxy.core.Constant;
-import com.purevpn.proxy.tcpip.CommonMethods;
-import com.purevpn.proxy.tunnel.Config;
-import com.purevpn.proxy.tunnel.httpconnect.HttpConnectConfig;
-
-import java.security.MessageDigest;
 
 public class ProxyConfig {
     public static final ProxyConfig Instance = new ProxyConfig();
     public final static boolean IS_DEBUG = BuildConfig.DEBUG;
     public final static int FAKE_NETWORK_MASK = CommonMethods.ipStringToInt("255.255.0.0");
     public final static int FAKE_NETWORK_IP = CommonMethods.ipStringToInt("26.25.0.0");
+    public static final String PRIVATE_IPV4_ADDRESS = "172.19.0.1";
     public final static int NUMBER_OF_AUTH = 5;
     public static String AppInstallID;
     public static String AppVersion;
 
-    ArrayList<IPAddress> m_IpList;
-    ArrayList<IPAddress> m_DnsList;
+    //    ArrayList<IPAddress> m_IpList;
+//    ArrayList<IPAddress> m_DnsList;
     ArrayList<Config> m_ProxyList;
     HashMap<String, Boolean> m_DomainMap;
 
@@ -40,44 +37,57 @@ public class ProxyConfig {
     String m_session_name = Constant.TAG;
     String m_user_agent = System.getProperty("http.agent");
     int m_mtu = 1500;
-    public enum NETWORK
-    {
+
+    public enum NETWORK {
         PUREVPN,
         DIVY,
-        NO;
-    };
+        NO
+    }
+
+    ;
     NETWORK network;
     String ProxyAuth;
     String ProxyAuthDivy;
     int auth407 = 0;
-
-
+    boolean SSL_STATUS = false;
 
     public ProxyConfig() {
-        setIpAddress();
-    }
+//        m_IpList = new ArrayList<>();
+//        m_DnsList = new ArrayList<>();
+        m_ProxyList = new ArrayList<>();
+        m_DomainMap = new HashMap<>();
 
-    public void setIpAddress(){
-        m_IpList = new ArrayList<IPAddress>();
-        m_DnsList = new ArrayList<IPAddress>();
-        m_ProxyList = new ArrayList<Config>();
-        m_DomainMap = new HashMap<String, Boolean>();
-
-        m_IpList.add(new IPAddress("26.26.26.2", 32));
-//        m_IpList.add(new IPAddress("192.168.0.1", 32));
+//        m_IpList.add(new IPAddress("26.26.26.2", 32));
 //        m_DnsList.add(new IPAddress("119.29.29.29"));
 //        m_DnsList.add(new IPAddress("223.5.5.5"));
-//        m_DnsList.add(new IPAddress("45.63.5.27"));
 //        m_DnsList.add(new IPAddress("8.8.8.8"));
 
         setNetwork(NETWORK.NO);
+        this.SSL_STATUS = false;
     }
+
+    public void setSSLStatus(boolean sslStatus) {
+        this.SSL_STATUS = sslStatus;
+    }
+
     public void addProxy(String proxy) {
-        Config config = HttpConnectConfig.parse(proxy);
+        Config config;
+        if (this.SSL_STATUS) {
+            config = HttpsConnectConfig.Companion.parse(proxy);
+        } else {
+            config = HttpConnectConfig.parse(proxy);
+        }
         m_ProxyList = new ArrayList<Config>();
         if (!m_ProxyList.contains(config)) {
             m_ProxyList.add(config);
         }
+    }
+
+    public boolean needProxyAmazon(String domain) {
+        if (domain.contains("amazon")) {
+            return true;
+        }
+        return false;
     }
 
     public static boolean isFakeIP(int ip) {
@@ -96,13 +106,13 @@ public class ProxyConfig {
         return getDefaultProxy();
     }
 
-    public IPAddress getDefaultLocalIP() {
-        return m_IpList.get(0);
-    }
+//    public IPAddress getDefaultLocalIP() {
+//        return m_IpList.get(0);
+//    }
 
-    public ArrayList<IPAddress> getDnsList() {
-        return m_DnsList;
-    }
+//    public ArrayList<IPAddress> getDnsList() {
+//        return m_DnsList;
+//    }
 
     public int getDnsTTL() {
         return m_dns_ttl;
@@ -249,7 +259,7 @@ public class ProxyConfig {
         return count;
     }
 
-    public class IPAddress {
+    public static class IPAddress {
         public final String Address;
         public final int PrefixLength;
 
