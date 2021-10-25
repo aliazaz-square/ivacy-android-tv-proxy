@@ -121,11 +121,11 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
         mTvPresenter = new MainTVPresenter(this, this, ivacyRepository, binding);
 
-        if(Utilities.isVPNConnected(this)) {
-            mTvPresenter.setupConnectedButtonState();
-        }else{
-            mTvPresenter.setupConnectButton();
-        }
+//        if(Utilities.isVPNConnected(this)) {
+//            mTvPresenter.setupConnectedButtonState();
+//        }else{
+//            mTvPresenter.setupConnectButton();
+//        }
 
 
         updateCountryInTvView(false);

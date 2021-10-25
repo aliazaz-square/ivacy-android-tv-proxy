@@ -100,11 +100,10 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
         if (Utilities.isVPNConnected(activity)) {
             setupConnectedButtonState();
-            showTimer(activity);
+//            showTimer(activity);
         } else {
             setupConnectButton();
         }
-
     }
 
     @Override
@@ -727,15 +726,23 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     }
 
     private void showTimer(Activity activity) {
+
+        String currentTime = Utilities.getCurrentTime(Calendar.getInstance());
+        String lastConnectedTime;
+
+        if (Utilities.getSaveData(activity, Constants.CONNECT_TIME).equals("")) {
+            lastConnectedTime = currentTime;
+        } else {
+            lastConnectedTime = Utilities.getSaveData(activity, Constants.CONNECT_TIME);
+        }
+
+
         activity.runOnUiThread(new Runnable() {
             @Override
             public void run() {
                 try {
                     long startTime = 0L;
-                    Calendar c = Calendar.getInstance();
-                    SimpleDateFormat dateFormat = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
-                    String currentTime = dateFormat.format(c.getTime());
-                    String lastConnectedTime = Utilities.getSaveData(activity, Constants.LAST_CONNECTED_TIME);
+
                     if (!TextUtils.isEmpty(lastConnectedTime)) {
                         startTime = Utilities.getTwoDateAndTimesDifference(lastConnectedTime, currentTime);
 
@@ -811,9 +818,6 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
                     StopWatch.getStopWatch().stop();
                     StopWatch.getStopWatch().removeListener();
-
-                    Utilities.saveData(activity
-                            , Constants.CONNECT_TIME, "");
                 }
             }
 
