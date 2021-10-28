@@ -11,5 +11,5 @@ data class ConnectionProperties(
     val ipAddress: String,
     val port: String,
     val httpProtocol: String,
-    var notification: AppProxyNotification? = null
+    var notification: AppProxyNotification
 ) : Parcelable

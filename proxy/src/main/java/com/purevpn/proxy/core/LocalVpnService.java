@@ -171,6 +171,7 @@ public class LocalVpnService extends VpnService implements Runnable {
         if (intent.hasExtra("notificationConfigs")) {
             notificationConfigs = intent.getExtras().getParcelable("notificationConfigs");
         }
+
         mConnectedNotificationTime = System.currentTimeMillis();
         onStatusChanged(getString(R.string.vpn_connected_status), false);
         startAsForegroundService(notificationConfigs.getNotificationConnectingMessage());
@@ -196,7 +197,7 @@ public class LocalVpnService extends VpnService implements Runnable {
         NotificationCompat.Builder nbuilder = new NotificationCompat.Builder(this, channelId);
 
         if (ProxyManager.INSTANCE.isConnected()) {
-            nbuilder.setContentTitle(notificationConfigs.getNotificationConnectedMessage());
+            nbuilder.setContentTitle("Connected");
         } else {
             nbuilder.setContentTitle(notificationConfigs.getNotificationTitle());
         }

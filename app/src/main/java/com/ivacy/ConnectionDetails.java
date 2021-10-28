@@ -67,7 +67,7 @@ public class ConnectionDetails {
         return connectionDetails;
     }
 
-    static void setConnectionDetails(ConnectionDetails connectionDetails) {
+    public static void setConnectionDetails(ConnectionDetails connectionDetails) {
         ConnectionDetails.connectionDetails = connectionDetails;
     }
 

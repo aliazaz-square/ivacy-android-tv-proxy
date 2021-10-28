@@ -6,17 +6,17 @@ import com.purevpn.proxy.R
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
-data class AppProxyNotification (
-    var notificationId: Int = 17850,
-    var channelId: String = "proxy-channel-id",
-    var notificationTitle: String = "Ivacy",
-    var notificationConnectedMessage: String = "VPN is connected",
-    var notificationConnectingMessage: String = "Connecting...",
-    var notificationPacketMessage: String = "Packets",
-    var notificationDisconnectedMessage: String= "Disconnected",
-    var themeColor: Int = R.color.colorPrimary,
-    var notificationIcon: Int = android.R.drawable.btn_dropdown,
-    var notificationDisconnectIcon: Int = android.R.drawable.btn_dropdown,
-    var notificationDisconnectText: String = "Disconnected",
-    var notificationDisconnectClass: String = "MainTVActivity"
+data class AppProxyNotification(
+    var notificationId: Int,
+    var channelId: String,
+    var notificationTitle: String,
+    var notificationConnectedMessage: String,
+    var notificationConnectingMessage: String,
+    var notificationPacketMessage: String,
+    var notificationDisconnectedMessage: String,
+    var themeColor: Int,
+    var notificationIcon: Int,
+    var notificationDisconnectIcon: Int,
+    var notificationDisconnectText: String,
+    var notificationDisconnectClass: String
 ) : Parcelable

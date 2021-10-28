@@ -52,8 +52,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONException;
 
+import java.net.NetworkInterface;
+import java.net.SocketException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -92,11 +95,11 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         startRotation();
         com.purevpn.common.Utilities.INSTANCE.internetConnectivityAvailable(activity, this);
 
-        if (ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
-            binding.iAppBar.contentMain.tvLocation.setText(ConnectionDetails.getConnectionDetails().getChannelName());
-        } else {
-            binding.iAppBar.contentMain.tvLocation.setText(ConnectionDetails.getConnectionDetails().getCountryName());
-        }
+//        if (ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+//            binding.iAppBar.contentMain.tvLocation.setText(ConnectionDetails.getConnectionDetails().getChannelName());
+//        } else {
+//            binding.iAppBar.contentMain.tvLocation.setText(ConnectionDetails.getConnectionDetails().getCountryName());
+//        }
 
         if (Utilities.isVPNConnected(activity)) {
             setupConnectedButtonState();
@@ -109,6 +112,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     @Override
     public void setupConnectButton() {
         disableConnectButton = false;
+        binding.btPurposeCountrySelection.setClickable(true);
+        binding.btPurposeChannelSelection.setClickable(true);
+        binding.llCountrySelection.setClickable(true);
         binding.tvChronometer.setVisibility(View.INVISIBLE);
         binding.tvLocation.setVisibility(View.INVISIBLE);
         binding.tvConnectingBg.setVisibility(View.GONE);
@@ -124,6 +130,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     @Override
     public void setupConnectedButtonState() {
         disableConnectButton = false;
+        binding.btPurposeCountrySelection.setClickable(true);
+        binding.btPurposeChannelSelection.setClickable(true);
+        binding.llCountrySelection.setClickable(true);
         if (vpnStatus == MainTVActivity.ConnectionButtonState.CONNECTED) {
             MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.CONNECTED;
             binding.tvTapToConnect.setText(activity.getString(R.string.lbl_connected));
@@ -149,6 +158,10 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             if (Utilities.getSavedBoolean(activity, Constants.LOGIN_CHK)) {
                 if (ConnectionProfile.getConnectingProfile().getiIsPremium() == 1) {
                     if (MainTVActivity.connectionButtonState == MainTVActivity.ConnectionButtonState.DISCONNECT) {
+
+                        binding.btPurposeCountrySelection.setClickable(false);
+                        binding.btPurposeChannelSelection.setClickable(false);
+                        binding.llCountrySelection.setClickable(false);
 
                         manualDisconnect = false;
                         isUTCShownToUser = false;
@@ -236,6 +249,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             public void onSuccess(com.ivacy.data.models.Server server) {
 
                 disableConnectButton = false;
+                binding.btPurposeCountrySelection.setClickable(true);
+                binding.btPurposeChannelSelection.setClickable(true);
+                binding.llCountrySelection.setClickable(true);
                 onConnecting();
 
                 if (!TextUtils.isEmpty(server.getProxyPort()) && !TextUtils.isEmpty(server.getProxyHost())) {
@@ -262,6 +278,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             @Override
             public void onError(String message) {
                 disableConnectButton = false;
+                binding.btPurposeCountrySelection.setClickable(true);
+                binding.btPurposeChannelSelection.setClickable(true);
+                binding.llCountrySelection.setClickable(true);
                 ConnectionDetails.getConnectionDetails().setDialedWithFailOver(true);
                 ConnectionDetails.getConnectionDetails().setConnectedWithFailOver(true);
                 ConnectionDetails.getConnectionDetails().setServerAddress("");
@@ -272,6 +291,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             @Override
             public void onError(int code, String message) {
                 disableConnectButton = false;
+                binding.btPurposeCountrySelection.setClickable(true);
+                binding.btPurposeChannelSelection.setClickable(true);
+                binding.llCountrySelection.setClickable(true);
                 ConnectionDetails.getConnectionDetails().setDialedWithFailOver(true);
                 ConnectionDetails.getConnectionDetails().setConnectedWithFailOver(true);
                 ConnectionDetails.getConnectionDetails().setServerAddress("");
@@ -283,6 +305,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             @Override
             public void onNetworkError(String message) {
                 disableConnectButton = false;
+                binding.btPurposeCountrySelection.setClickable(true);
+                binding.btPurposeChannelSelection.setClickable(true);
+                binding.llCountrySelection.setClickable(true);
                 ConnectionDetails.getConnectionDetails().setDialedWithFailOver(true);
                 ConnectionDetails.getConnectionDetails().setConnectedWithFailOver(true);
                 ConnectionDetails.getConnectionDetails().setServerAddress("");
@@ -304,7 +329,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                         ConnectionDetails.getConnectionDetails().getServerAddress(),
                         ConnectionDetails.getConnectionDetails().getServerIPAddress(),
                         ConnectionDetails.getConnectionDetails().getServerPort(),
-                        "http", new AppProxyNotification());
+                        "http", getNotificationObject(ConnectionDetails.getConnectionDetails().getCountryName()));
 
                 Credentials credentials = new Credentials(ConnectionProfile.getConnectingProfile().getsVPNUserName(), ConnectionProfile.getConnectingProfile().getsVPNPassword());
                 ProxyManager.INSTANCE.connect(activity, connectionProperties, credentials);
@@ -383,6 +408,24 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         }
     }
 
+    private AppProxyNotification getNotificationObject(String countryName) {
+
+        return new AppProxyNotification(
+                7458,
+                "proxy_notification_channel",
+                "Ivacy",
+                "Connected to "+countryName,
+                "Connecting...",
+                "Packets",
+                "Disconnected",
+                R.color.colorPrimary,
+                R.mipmap.ivacy_launcher,
+                R.mipmap.ivacy_launcher,
+                "Disconnected",
+                "MainTVActivity"
+        );
+    }
+
     @Override
     public void disconnectButton() {
         setupConnectButton();
@@ -393,6 +436,11 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         try {
             Utilities.saveBoolean(activity, Constants.CONN_MADE_CHECK, true);
             Utilities.saveData(activity, Constants.LAST_CONNECTED_TIME, Utilities.getCurrentTime(Calendar.getInstance()));
+
+            binding.btPurposeCountrySelection.setClickable(true);
+            binding.btPurposeChannelSelection.setClickable(true);
+            binding.llCountrySelection.setClickable(true);
+
 
             disableConnectButton = false;
 
@@ -408,7 +456,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     binding.tvTapToConnect.setText(activity.getString(R.string.lbl_connected));
                     binding.quick.setText(R.string.after_connected_message);
                     //binding.tvChronometer.setVisibility(View.VISIBLE);
-                    binding.tvTapToConnect.setVisibility(View.GONE);
+//                    binding.tvTapToConnect.setVisibility(View.GONE);
                     binding.btConnect.setBackgroundResource(R.drawable.ic_connected_button_tv);
                     binding.tvConnectingBg.setVisibility(View.GONE);
                     showTimer(activity);
@@ -455,6 +503,9 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
         try {
             if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getSelectedServerType())) {
+                binding.btPurposeCountrySelection.setClickable(true);
+                binding.btPurposeChannelSelection.setClickable(true);
+                binding.llCountrySelection.setClickable(true);
                 disableConnectButton = false;
             }
 
@@ -490,12 +541,18 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             if (disableConnectButton) {
                 vpnStatus = MainTVActivity.ConnectionButtonState.DISCONNECT;
                 MainTVActivity.connectionButtonState = MainTVActivity.ConnectionButtonState.DISCONNECT;
+                binding.btPurposeCountrySelection.setClickable(true);
+                binding.btPurposeChannelSelection.setClickable(true);
+                binding.llCountrySelection.setClickable(true);
                 disableConnectButton = false;
                 setupConnectButton();
                 return;
 
             }
+            binding.llCountrySelection.setClickable(true);
             disableConnectButton = false;
+            binding.btPurposeCountrySelection.setClickable(true);
+            binding.btPurposeChannelSelection.setClickable(true);
 
             activity.runOnUiThread(new Runnable() {
                 @Override
@@ -624,19 +681,19 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     private void showConnectedLocationFromLocal() {
 
         if (ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
-            if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getChannelName())) {
-                binding.tvLocation.setText("Connected to Streaming");
-                binding.tvLocation.setVisibility(View.VISIBLE);
-            } else {
-                binding.tvLocation.setVisibility(View.INVISIBLE);
-            }
+//            if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getChannelName())) {
+//                binding.tvLocation.setText("Connected");
+//                binding.tvLocation.setVisibility(View.VISIBLE);
+//            } else {
+//                binding.tvLocation.setVisibility(View.INVISIBLE);
+//            }
         } else {
-            if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getCountryName())) {
-                binding.tvLocation.setText("Connected to " + ConnectionDetails.getConnectionDetails().getCountryName());
-                binding.tvLocation.setVisibility(View.VISIBLE);
-            } else {
-                binding.tvLocation.setVisibility(View.INVISIBLE);
-            }
+//            if (!TextUtils.isEmpty(ConnectionDetails.getConnectionDetails().getCountryName())) {
+//                binding.tvLocation.setText("Connected");
+//                binding.tvLocation.setVisibility(View.VISIBLE);
+//            } else {
+//                binding.tvLocation.setVisibility(View.INVISIBLE);
+//            }
 
         }
 
