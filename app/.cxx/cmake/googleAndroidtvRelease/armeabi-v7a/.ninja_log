@@ -3,3 +3,5 @@
 0	1	0	clean	67a98612bca945e4
 0	1	0	clean	67a98612bca945e4
 0	1	0	clean	67a98612bca945e4
+0	24	1635438920	CMakeFiles/StringsValues.dir/StringsValues.c.o	4fcd597a443885a8
+24	41	1635438920	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvRelease/obj/armeabi-v7a/libStringsValues.so	d41e7ecdeaf1b84b

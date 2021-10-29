@@ -247,7 +247,6 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         repository.getServer(type, params, new GeneralCallback<com.ivacy.data.models.Server>() {
             @Override
             public void onSuccess(com.ivacy.data.models.Server server) {
-
                 disableConnectButton = false;
                 binding.btPurposeCountrySelection.setClickable(true);
                 binding.btPurposeChannelSelection.setClickable(true);
@@ -322,14 +321,21 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
             if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName()) && !TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNPassword())) {
 
+                String connectedTo = "";
+
+                if (ConnectionDetails.getConnectionDetails().getSelectedServerType().equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
+                    connectedTo = ConnectionDetails.getConnectionDetails().getChannelName();
+                } else {
+                    connectedTo = ConnectionDetails.getConnectionDetails().getCountryName();
+                }
+
                 Utilities.saveBoolean(activity, Constants.CONN_MADE_CHECK, false);
                 Utilities.saveData(activity, Constants.LAST_CONNECTED_TIME, "");
-                ConnectionDetails.getConnectionDetails().getServerAddress();
                 ConnectionProperties connectionProperties = new ConnectionProperties(
                         ConnectionDetails.getConnectionDetails().getServerAddress(),
                         ConnectionDetails.getConnectionDetails().getServerIPAddress(),
                         ConnectionDetails.getConnectionDetails().getServerPort(),
-                        "http", getNotificationObject(ConnectionDetails.getConnectionDetails().getCountryName()));
+                        "http", getNotificationObject(connectedTo));
 
                 Credentials credentials = new Credentials(ConnectionProfile.getConnectingProfile().getsVPNUserName(), ConnectionProfile.getConnectingProfile().getsVPNPassword());
                 ProxyManager.INSTANCE.connect(activity, connectionProperties, credentials);
@@ -408,13 +414,13 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         }
     }
 
-    private AppProxyNotification getNotificationObject(String countryName) {
+    private AppProxyNotification getNotificationObject(String connectedTo) {
 
         return new AppProxyNotification(
                 7458,
                 "proxy_notification_channel",
                 "Ivacy",
-                "Connected to "+countryName,
+                "Connected to "+connectedTo,
                 "Connecting...",
                 "Packets",
                 "Disconnected",

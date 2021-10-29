@@ -25,7 +25,7 @@ android {
             keyPassword 'ivacy!@#'
             //storeFile file('/home/munib/Downloads/ivacy_keystore.jks')
             //storeFile file('/home/asad/Android/AndroidStudioProjects/IvacyApps/ivacy_keystore.jks')
-            storeFile file('/home/muneeb/Downloads/ivacy_keystore_all.jks')
+            storeFile file('/home/fahad-hassan/Downloads/ivacy_ks.jks')
             storePassword 'ivacy!@#'
         }
     }

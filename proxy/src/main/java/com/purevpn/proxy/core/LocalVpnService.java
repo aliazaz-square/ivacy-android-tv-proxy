@@ -174,7 +174,7 @@ public class LocalVpnService extends VpnService implements Runnable {
 
         mConnectedNotificationTime = System.currentTimeMillis();
         onStatusChanged(getString(R.string.vpn_connected_status), false);
-        startAsForegroundService(notificationConfigs.getNotificationConnectingMessage());
+        startAsForegroundService(notificationConfigs.getNotificationConnectedMessage());
         isServiceStopped = false;
         return START_NOT_STICKY;
     }

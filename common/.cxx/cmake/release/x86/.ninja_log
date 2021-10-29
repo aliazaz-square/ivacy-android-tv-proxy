@@ -3,3 +3,5 @@
 0	2	0	clean	67a98612bca945e4
 0	1	0	clean	67a98612bca945e4
 0	1	0	clean	67a98612bca945e4
+0	18	1635438909	CMakeFiles/StringsValues.dir/StringsValues.c.o	f1e86a4e9db27af8
+18	28	1635438909	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/common/build/intermediates/cmake/release/obj/x86/libStringsValues.so	bb8cbc795261e282
