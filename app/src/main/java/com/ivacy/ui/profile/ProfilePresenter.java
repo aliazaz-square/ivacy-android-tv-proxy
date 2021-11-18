@@ -150,7 +150,7 @@ public class ProfilePresenter implements ProfileContract.Presenter {
             SharedPreferences sp = mActivity.getSharedPreferences(mActivity.getPackageName(),
                     Context.MODE_PRIVATE);
             sp.edit().remove(Constants.CLIENT_ID).apply();
-            sp.edit().remove(RemoteDataSource.PRM_TIME_STAMP).apply();
+            sp.edit().remove(IvacyRepository.PRM_TIME_STAMP).apply();
 
             ConnectionProfile.getConnectingProfile().setEmail("");
             ConnectionProfile.getConnectingProfile().setClientId("");

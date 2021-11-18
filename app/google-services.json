@@ -15,11 +15,19 @@
       },
       "oauth_client": [
         {
-          "client_id": "38093177684-12nnr6r28mg0r77i2au1g0vf54l2rdin.apps.googleusercontent.com",
+          "client_id": "38093177684-3jajnqj9knd7o350us1enff8d9v825d5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.ivacy.androidtv.vpn.proxy",
-            "certificate_hash": "7aa23f59ff6e7df8c37e28fe0a4e62973d806cf1"
+            "certificate_hash": "8e69eae266c7aa824564e2be1eee1cdcec9b9a82"
+          }
+        },
+        {
+          "client_id": "38093177684-579rntas2kab54sqtsjfl377tmjajo1l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ivacy.androidtv.vpn.proxy",
+            "certificate_hash": "6fded89a7b10647fb1ebc335573494307c519ef1"
           }
         },
         {
@@ -33,20 +41,20 @@
         }
       ],
       "services": {
-        "analytics_service": {
-          "status": 1
-        },
         "appinvite_service": {
-          "status": 2,
           "other_platform_oauth_client": [
             {
               "client_id": "38093177684-9fv8lmfjjmn2tvukak6i7jfb1at7p39o.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "38093177684-at2mjj6irskq1fd0jjncae4qogb4q4h3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.vpn.ios.Imba"
+              }
             }
           ]
-        },
-        "ads_service": {
-          "status": 2
         }
       }
     }

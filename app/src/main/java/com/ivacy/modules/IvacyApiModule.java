@@ -12,12 +12,16 @@ import retrofit2.Retrofit;
 @Module(includes = {ApplicationModule.class, IvacyNetworkModule.class})
 public class IvacyApiModule {
 
+//    @Provides
+//    @Singleton
+//    IvacyApi ivacyApiInterface(@Named("ivacy") Retrofit retrofit) {
+//        return retrofit.create(IvacyApi.class);
+//    }
+
     @Provides
     @Singleton
-    IvacyApi ivacyApiInterface(@Named("ivacy") Retrofit retrofit) {
+    IvacyApi apiHelper(@Named("ivacy") Retrofit retrofit) {
         return retrofit.create(IvacyApi.class);
     }
-
-
 
 }

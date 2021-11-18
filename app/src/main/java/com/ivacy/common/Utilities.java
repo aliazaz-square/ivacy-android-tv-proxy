@@ -48,6 +48,10 @@ import com.nispok.snackbar.listeners.ActionClickListener;
 import com.nispok.snackbar.listeners.EventListener;
 import com.purevpn.proxy.ProxyManager;
 import com.purevpn.proxy.core.Constant;
+import com.squareup.moshi.JsonAdapter;
+import com.squareup.moshi.Moshi;
+
+import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -135,6 +139,17 @@ public class Utilities {
     public static <T> T getObjectFromGSON(String object, Class<T> classOfT) {
         Gson gson = new Gson();
         return gson.fromJson(object, classOfT);
+    }
+
+    public static <T> T getObjectFromMoshi(String object, Class<T> classOfT) {
+        Moshi moshi = new Moshi.Builder().build();
+        JsonAdapter<T> jsonAdapter = moshi.adapter(classOfT);
+
+        try {
+            return jsonAdapter.fromJson(object);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
 
@@ -409,12 +424,10 @@ public class Utilities {
             //in milliseconds
             long diff = d2.getTime() - d1.getTime();
 
-
             long diffSeconds = (diff / 1000);
             long diffMinutes = ((diff / (1000 * 60)) % 60);
             long diffHours = ((diff / (1000 * 60 * 60)) % 24);
             long diffDays = diff / (24 * 60 * 60 * 1000);
-
 
             System.out.print(diffDays + " days, ");
             System.out.print(diffHours + " hours, ");

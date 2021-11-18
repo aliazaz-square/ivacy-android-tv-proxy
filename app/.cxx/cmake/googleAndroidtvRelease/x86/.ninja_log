@@ -5,3 +5,7 @@
 0	1	0	clean	67a98612bca945e4
 0	15	1635438920	CMakeFiles/StringsValues.dir/StringsValues.c.o	7a5d5b50d795e87e
 15	24	1635438920	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvRelease/obj/x86/libStringsValues.so	61479a371160ae00
+1	12	1637242710	build.ninja	cc3933ad03bfe749
+0	2	0	clean	67a98612bca945e4
+0	92	1637243586	CMakeFiles/StringsValues.dir/StringsValues.c.o	7a5d5b50d795e87e
+92	147	1637243587	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvRelease/obj/x86/libStringsValues.so	61479a371160ae00

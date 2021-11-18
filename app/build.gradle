@@ -274,6 +274,11 @@ dependencies {
     implementation 'com.github.zbra-solutions:android-linq:1.1.0'
 
     implementation 'com.google.firebase:firebase-crashlytics:17.2.2'
+    //implementation 'br.com.zbra:android-linq:1.1.0'
+
+    implementation group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.64'
+
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
 }
 

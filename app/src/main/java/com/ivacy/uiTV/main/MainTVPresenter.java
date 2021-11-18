@@ -231,20 +231,19 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         }
     }
 
-
     @Override
     public void getServer(String type, String code, String username) {
         HashMap<String, String> params = new HashMap<>();
 
         if (type.equalsIgnoreCase(Constants.CHANNEL_TYPE)) {
-            params.put(RemoteDataSource.PRM_PURPOSE_CODE, code);
+            params.put(IvacyRepository.PRM_PURPOSE_CODE, code);
         } else {
-            params.put(RemoteDataSource.PRM_COUNTRY_CODE, code);
+            params.put(IvacyRepository.PRM_COUNTRY_CODE, code);
         }
 
         params.put("X-AccessToken", "test");
-        params.put(RemoteDataSource.PRM_USERNAME, username);
-        repository.getServer(type, params, new GeneralCallback<com.ivacy.data.models.Server>() {
+        params.put(IvacyRepository.PRM_USERNAME, username);
+        repository.getServer(params, new GeneralCallback<com.ivacy.data.models.Server>() {
             @Override
             public void onSuccess(com.ivacy.data.models.Server server) {
                 disableConnectButton = false;
@@ -645,7 +644,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
             SharedPreferences sp = activity.getSharedPreferences(activity.getPackageName(),
                     Context.MODE_PRIVATE);
             sp.edit().remove(Constants.CLIENT_ID).apply();
-            sp.edit().remove(RemoteDataSource.PRM_TIME_STAMP).apply();
+            sp.edit().remove(IvacyRepository.PRM_TIME_STAMP).apply();
 
             ConnectionProfile.getConnectingProfile().setEmail("");
             ConnectionProfile.getConnectingProfile().setClientId("");

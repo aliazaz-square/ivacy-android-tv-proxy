@@ -46,7 +46,6 @@ import java.security.NoSuchAlgorithmException;
 
 import jp.wasabeef.blurry.Blurry;
 
-import static com.ivacy.data.source.remote.RemoteDataSource.getDateTime;
 
 /**
  * Created by asad on 9/11/17.
@@ -113,7 +112,6 @@ public class LoginPresenter implements LoginContract.Presenter {
 
     @Override
     public void onClickTvSignIn() {
-
         Utilities.hideKeyboard(mTvActivity);
 
         final String email = mView.getUsername();
@@ -197,7 +195,7 @@ public class LoginPresenter implements LoginContract.Presenter {
 //                            }
                         }
 
-                        String timeStamp = Utilities.getSaveData(mTvActivity, RemoteDataSource.PRM_TIME_STAMP);
+                        String timeStamp = Utilities.getSaveData(mTvActivity, IvacyRepository.PRM_TIME_STAMP);
 
 
                         new Handler().postDelayed(new Runnable() {
@@ -296,7 +294,7 @@ public class LoginPresenter implements LoginContract.Presenter {
     @Override
     public void generateQRCode() {
         tvBinding.tvRegenerate.setVisibility(View.GONE);
-        String dateTime = getDateTime();
+        String dateTime = IvacyRepository.getDateTime();
         double randSeed = Math.random() * 1000;
         try {
             qrCode = prefix + getQrCode(dateTime, String.valueOf(randSeed));
@@ -381,7 +379,7 @@ public class LoginPresenter implements LoginContract.Presenter {
 
                                 MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
 
-                                String timeStamp = Utilities.getSaveData(mTvActivity, RemoteDataSource.PRM_TIME_STAMP);
+                                String timeStamp = Utilities.getSaveData(mTvActivity, IvacyRepository.PRM_TIME_STAMP);
 
                                 if (BuildConfig.DEBUG) {
 

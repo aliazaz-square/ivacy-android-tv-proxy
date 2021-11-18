@@ -9,6 +9,8 @@ import android.app.Activity;
 import android.app.Service;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
 
@@ -19,6 +21,7 @@ import com.google.android.gms.analytics.GoogleAnalytics;
 import com.google.android.gms.analytics.Tracker;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.mixpanel.MixPanelHelper;
@@ -70,6 +73,13 @@ public class AppController extends MultiDexApplication {
     public void onCreate() {
         super.onCreate();
 
+        try {
+            mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey());
+            MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
+        } catch (Exception ex) {
+            Log.e("Exception", ex.getMessage());
+        }
+
         instance = this;
 
         try {
@@ -81,10 +91,6 @@ public class AppController extends MultiDexApplication {
             component = DaggerAppComponent.builder()
                     .applicationModule(new ApplicationModule(this))
                     .ivacyNetworkModule(new IvacyNetworkModule(mApiUrls.getBaseUrl())).build();
-
-            mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey());
-            MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
-
 
             FirebaseApp.initializeApp(this);
 
@@ -106,36 +112,44 @@ public class AppController extends MultiDexApplication {
 //                }
             }
 
-            FirebaseAnalytics.getInstance(this);
+            try {
+                FirebaseAnalytics.getInstance(this);
 
-            new ApiUrlRequest().getApiUrls(new ApiUrlRequest.ApiRequestInterface() {
-                @Override
-                public void onStart() {
+                if (!TextUtils.isEmpty(Utilities.getSaveData(this, Constants.CLIENT_ID))) {
+                    FirebaseCrashlytics.getInstance().setUserId(Utilities.getSaveData(this, Constants.CLIENT_ID));
                 }
+            } catch (Exception ex) {
+                Log.e("exception", ex.getMessage());
+            }
 
-                @Override
-                public void onSuccess(String response) {
-                    if(response!=null) {
-                        try {
-                            ApiUrls apiUrls = Utilities.getObjectFromGSON(response, ApiUrls.class);
-
-                            ApiUrls.setInstance(getApplicationContext(), apiUrls);
-
-                            component = DaggerAppComponent.builder()
-                                    .applicationModule(new ApplicationModule(getApplicationContext()))
-                                    .ivacyNetworkModule(new IvacyNetworkModule(apiUrls.getBaseUrl())).build();
-                        }catch (Exception e){
-                            e.printStackTrace();
-                        }
-                    }
-
-                }
-
-                @Override
-                public void onFail(String error) {
-
-                }
-            });
+//            new ApiUrlRequest().getApiUrls(new ApiUrlRequest.ApiRequestInterface() {
+//                @Override
+//                public void onStart() {
+//                }
+//
+//                @Override
+//                public void onSuccess(String response) {
+//                    if(response!=null) {
+//                        try {
+//                            ApiUrls apiUrls = Utilities.getObjectFromGSON(response, ApiUrls.class);
+//
+//                            ApiUrls.setInstance(getApplicationContext(), apiUrls);
+//
+//                            component = DaggerAppComponent.builder()
+//                                    .applicationModule(new ApplicationModule(getApplicationContext()))
+//                                    .ivacyNetworkModule(new IvacyNetworkModule(apiUrls.getBaseUrl())).build();
+//                        }catch (Exception e){
+//                            e.printStackTrace();
+//                        }
+//                    }
+//
+//                }
+//
+//                @Override
+//                public void onFail(String error) {
+//
+//                }
+//            });
 
 
             new ApiUrlRequest().getFeedbackPolicy(new ApiUrlRequest.ApiRequestInterface() {
