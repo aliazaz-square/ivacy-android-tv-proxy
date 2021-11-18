@@ -40,7 +40,7 @@ import org.json.JSONException;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.List;
+
 
 
 /**
@@ -87,7 +87,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
         if (!Utilities.getSavedBoolean(activity, Constants.KEY_FIRST_PROXY_LAUNCH)) {
             Utilities.clearSharedPreferences(activity);
 
-            Utilities.saveBoolean(activity, Constants.KEY_FIRST_PROXY_LAUNCH, true);
+            Utilities.saveBoolean(activity, Constants.KEY_FIRST_PROXY_LAUNCH,true);
         }
 
     }
@@ -117,10 +117,10 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
     @Override
     public void getAllDataDBPopulate(final Context context, final boolean tv) {
 
-        if (IvacyNetworkModule.okHttpClient != null) {
+        if(IvacyNetworkModule.okHttpClient!=null){
             try {
                 IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
-            } catch (Exception e) {
+            }catch (Exception e){
 
             }
         }
@@ -150,34 +150,34 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
         }, 2000);
 
 
-//        ivacyRepository.getAllEvents(new GeneralCallback<EventsBean>() {
-//
-//            @Override
-//            public void onError(String message) {
-//
-//            }
-//
-//            @Override
-//            public void onError(int code, String message) {
-//
-//            }
-//
-//            @Override
-//            public void onNetworkError(String message) {
-//
-//            }
-//
-//            @Override
-//            public void onSuccess(EventsBean responseObject) {
-//                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.EVENTS.getName(), Common.objectToString(responseObject));
-//
-//                try {
-//                    MixpanelValidator.build(activity);
-//                }catch (Exception e){
-//
-//                }
-//            }
-//        });
+        ivacyRepository.getAllEvents(new GeneralCallback<EventsBean>() {
+            @Override
+            public void onSuccess(final EventsBean responseObject) {
+
+                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.EVENTS.getName(), Common.objectToString(responseObject));
+
+                try {
+                    MixpanelValidator.build(activity);
+                }catch (Exception e){
+
+                }
+            }
+
+            @Override
+            public void onError(String message) {
+
+            }
+
+            @Override
+            public void onError(int code, String message) {
+
+            }
+
+            @Override
+            public void onNetworkError(String message) {
+
+            }
+        });
 
 
         ivacyRepository.getAllCountries(new GeneralCallback<CountriesBean>() {
@@ -190,17 +190,17 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
             @Override
             public void onError(String message) {
-                Log.d("Error: ", message);
+
             }
 
             @Override
             public void onError(int code, String message) {
-                Log.d("Error: ", message);
+
             }
 
             @Override
             public void onNetworkError(String message) {
-                Log.d("Error: ", message);
+
             }
         });
 
@@ -214,17 +214,17 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
             @Override
             public void onError(String message) {
-                Log.d("Error: ", message);
+
             }
 
             @Override
             public void onError(int code, String message) {
-                Log.d("Error: ", message);
+
             }
 
             @Override
             public void onNetworkError(String message) {
-                Log.d("Error: ", message);
+
             }
         });
 
@@ -238,7 +238,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             boolean isFileExistInApp = isLocalFileExistInApp(context, fileName);
             if (!isFileExistInApp) {
                 String content = loadJSONFromAsset(context, fileName);
-                if (content != null)
+                if(content!=null)
                     ivacyRepository.refreshLocalDataSource(fileName, content);
             }
         } catch (Exception ignored) {
@@ -250,7 +250,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
         try {
             File myFile = new File(mContext.getFilesDir(), fileName);
             return myFile.exists();
-        } catch (Exception e) {
+        }catch (Exception e){
             return false;
         }
     }
@@ -380,7 +380,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
                 if (newerVersion.compareTo(currentVersion) == 1) {
 
-                    if (ProxyManager.Companion.isConnected()) {
+                    if(ProxyManager.INSTANCE.isConnected()){
                         Log.e("force_update2", "force_update2");
                         getAllDataDBPopulate(activity, false);
 

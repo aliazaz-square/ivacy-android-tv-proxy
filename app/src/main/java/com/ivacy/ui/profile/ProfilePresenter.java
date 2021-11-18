@@ -9,6 +9,7 @@ import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 
 import com.google.gson.Gson;
+import com.ivacy.ConnectionDetails;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.activities.BaseActionBarActivity;
@@ -164,6 +165,7 @@ public class ProfilePresenter implements ProfileContract.Presenter {
             ConnectionProfile.getConnectingProfile().setsVPNPassword("");
             ConnectionProfile.getConnectingProfile().setsSKU("");
             ConnectionProfile.getConnectingProfile().setsGUID("");
+            ConnectionDetails.setConnectionDetails(null);
 
         } catch (Exception e) {
             com.ivacy.common.logger.Log.e("exception", e.toString());

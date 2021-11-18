@@ -1,0 +1,40 @@
+{
+  "stringTable": {},
+  "buildFiles": [
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+      "-C",
+      "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungFree-userDebug/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+    "-C",
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungFree-userDebug/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "StringsValues-Debug-armeabi-v7a": {
+      "buildCommandComponents": [
+        "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+        "-C",
+        "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungFree-userDebug/armeabi-v7a",
+        "StringsValues"
+      ],
+      "buildType": "debug",
+      "abi": "armeabi-v7a",
+      "artifactName": "StringsValues",
+      "output": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/samsungFree-userDebug/obj/armeabi-v7a/libStringsValues.so",
+      "runtimeFiles": []
+    }
+  },
+  "toolchains": {},
+  "cFileExtensions": [
+    "c"
+  ],
+  "cppFileExtensions": []
+}

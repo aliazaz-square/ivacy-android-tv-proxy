@@ -1,0 +1,9 @@
+# ninja log v5
+0	2	0	clean	67a98612bca945e4
+0	2	0	clean	67a98612bca945e4
+0	1	0	clean	67a98612bca945e4
+0	2	0	clean	67a98612bca945e4
+0	17	1634298855	CMakeFiles/StringsValues.dir/StringsValues.c.o	10a49f3e5c02f607
+17	27	1634298855	/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/common/build/intermediates/cmake/debug/obj/arm64-v8a/libStringsValues.so	fb13c5416b0b17a6
+0	10	1637242711	build.ninja	26bda60f7a011c3c
+0	2	0	clean	67a98612bca945e4

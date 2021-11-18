@@ -164,6 +164,7 @@
 
         <activity android:name=".uiTV.main.MainTVActivity"
             android:theme="@style/AppThemeMainActivity"
+            android:launchMode="singleInstance"
             android:screenOrientation="landscape">
 
         </activity>

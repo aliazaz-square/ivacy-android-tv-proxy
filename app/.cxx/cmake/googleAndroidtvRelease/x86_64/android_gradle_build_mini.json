@@ -1,0 +1,33 @@
+{
+  "buildFiles": [
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+      "-C",
+      "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/googleAndroidtvRelease/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+    "-C",
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/googleAndroidtvRelease/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "StringsValues-Release-x86_64": {
+      "artifactName": "StringsValues",
+      "buildCommandComponents": [
+        "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+        "-C",
+        "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/googleAndroidtvRelease/x86_64",
+        "StringsValues"
+      ],
+      "abi": "x86_64",
+      "output": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleAndroidtvRelease/obj/x86_64/libStringsValues.so",
+      "runtimeFiles": []
+    }
+  }
+}

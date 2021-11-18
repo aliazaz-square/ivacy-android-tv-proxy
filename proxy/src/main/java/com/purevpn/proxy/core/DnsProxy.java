@@ -23,9 +23,11 @@ public class DnsProxy implements Runnable {
 
     private static final ConcurrentHashMap<Integer, String> IPDomainMaps = new ConcurrentHashMap<Integer, String>();
     private static final ConcurrentHashMap<String, Integer> DomainIPMaps = new ConcurrentHashMap<String, Integer>();
-    boolean Stopped;
+    private final long QUERY_TIMEOUT_NS = 10 * 1000000000L;
+    public boolean Stopped;
     private DatagramSocket m_Client;
     private short m_QueryID;
+    private Thread m_ReceivedThread;
     private SparseArray<QueryState> m_QueryArray;
 
     public DnsProxy() throws IOException {
@@ -38,7 +40,7 @@ public class DnsProxy implements Runnable {
     }
 
     public synchronized void start() {
-        Thread m_ReceivedThread = new Thread(this);
+        m_ReceivedThread = new Thread(this);
         m_ReceivedThread.setName("DnsProxyThread");
         m_ReceivedThread.start();
     }
@@ -49,7 +51,7 @@ public class DnsProxy implements Runnable {
             try {
                 m_Client.close();
             } catch (Exception e) {
-                Log.e(Constant.TAG, "Exception when closing m_Client", e);
+                Log.e(Constant.TAG, "Exception when closing m_Client");
             } finally {
                 m_Client = null;
             }
@@ -71,23 +73,23 @@ public class DnsProxy implements Runnable {
             DatagramPacket packet = new DatagramPacket(RECEIVE_BUFFER, 28, RECEIVE_BUFFER.length - 28);
 
             while (m_Client != null && !m_Client.isClosed()) {
-                try {
+
                 packet.setLength(RECEIVE_BUFFER.length - 28);
                 m_Client.receive(packet);
 
                 dnsBuffer.clear();
                 dnsBuffer.limit(packet.getLength());
-
+                try {
                     DnsPacket dnsPacket = DnsPacket.FromBytes(dnsBuffer);
                     if (dnsPacket != null) {
                         OnDnsResponseReceived(ipHeader, udpHeader, dnsPacket);
                     }
                 } catch (Exception e) {
-                    Log.e(Constant.TAG, "Exception when reading DNS packet", e);
+                    Log.e(Constant.TAG, "Exception when reading DNS packet");
                 }
             }
         } catch (Exception e) {
-            Log.e(Constant.TAG, "Exception in DnsResolver main loop", e);
+            Log.e(Constant.TAG, "Exception in DnsResolver main loop");
         } finally {
             Log.d(Constant.TAG, "DnsResolver Thread Exited.");
             this.stop();
@@ -205,9 +207,88 @@ public class DnsProxy implements Runnable {
         long now = System.nanoTime();
         for (int i = m_QueryArray.size() - 1; i >= 0; i--) {
             QueryState state = m_QueryArray.valueAt(i);
-            long QUERY_TIMEOUT_NS = 10 * 1000000000L;
             if ((now - state.QueryNanoTime) > QUERY_TIMEOUT_NS) {
                 m_QueryArray.removeAt(i);
+            }
+        }
+    }
+
+    private int getOrCreateFakeIP2(String domainString) {
+        Integer fakeIP = DomainIPMaps.get(domainString);
+        if (fakeIP == null) {
+            int hashIP = domainString.hashCode();
+            do {
+                fakeIP = ProxyConfig.FAKE_NETWORK_IP | (hashIP & 0x0000FFFF);
+                hashIP++;
+            } while (IPDomainMaps.containsKey(fakeIP));
+
+            DomainIPMaps.put(domainString, fakeIP);
+            IPDomainMaps.put(fakeIP, domainString);
+        }
+        return fakeIP;
+    }
+
+    private boolean interceptDns2(IPHeader ipHeader, UDPHeader udpHeader, DnsPacket dnsPacket) {
+        Question question = dnsPacket.Questions[0];
+
+        if (ProxyConfig.IS_DEBUG)
+            Log.d(Constant.TAG, "DNS Query " + question.Domain);
+
+        if (true) {
+            if (!ProxyConfig.Instance.needProxyAmazon(question.Domain)) {
+                int fakeIP = getOrCreateFakeIP2(question.Domain);
+                tamperDnsResponse(ipHeader.m_Data, dnsPacket, fakeIP);
+
+                if (ProxyConfig.IS_DEBUG)
+                    Log.d(Constant.TAG, "interceptDns FakeDns: " +
+                            question.Domain + " " +
+                            CommonMethods.ipIntToString(fakeIP));
+
+                int sourceIP = ipHeader.getSourceIP();
+                short sourcePort = udpHeader.getSourcePort();
+                ipHeader.setSourceIP(ipHeader.getDestinationIP());
+                ipHeader.setDestinationIP(sourceIP);
+                ipHeader.setTotalLength(20 + 8 + dnsPacket.Size);
+                udpHeader.setSourcePort(udpHeader.getDestinationPort());
+                udpHeader.setDestinationPort(sourcePort);
+                udpHeader.setTotalLength(8 + dnsPacket.Size);
+                LocalVpnService.Instance.sendUDPPacket(ipHeader, udpHeader);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void onDnsRequestReceived2(IPHeader ipHeader, UDPHeader udpHeader, DnsPacket dnsPacket) {
+        if (!interceptDns2(ipHeader, udpHeader, dnsPacket)) {
+            QueryState state = new QueryState();
+            state.ClientQueryID = dnsPacket.Header.ID;
+            state.QueryNanoTime = System.nanoTime();
+            state.ClientIP = ipHeader.getSourceIP();
+            state.ClientPort = udpHeader.getSourcePort();
+            state.RemoteIP = ipHeader.getDestinationIP();
+            state.RemotePort = udpHeader.getDestinationPort();
+
+            m_QueryID++;
+            dnsPacket.Header.setID(m_QueryID);
+
+            synchronized (m_QueryArray) {
+                clearExpiredQueries();
+                m_QueryArray.put(m_QueryID, state);
+            }
+
+            InetSocketAddress remoteAddress = new InetSocketAddress(CommonMethods.ipIntToInet4Address(state.RemoteIP), state.RemotePort);
+            DatagramPacket packet = new DatagramPacket(udpHeader.m_Data, udpHeader.m_Offset + 8, dnsPacket.Size);
+            packet.setSocketAddress(remoteAddress);
+
+            try {
+                if (LocalVpnService.Instance.protect(m_Client)) {
+                    m_Client.send(packet);
+                } else {
+                    Log.e(Constant.TAG, "VPN protect udp socket failed.");
+                }
+            } catch (IOException e) {
+                Log.e(Constant.TAG, "protect", e);
             }
         }
     }
@@ -238,10 +319,10 @@ public class DnsProxy implements Runnable {
                 if (LocalVpnService.Instance.protect(m_Client)) {
                     m_Client.send(packet);
                 } else {
-                    Log.e(Constant.TAG,"VPN protect udp socket failed.");
+                    Log.e(Constant.TAG, "VPN protect udp socket failed.");
                 }
-            } catch (Exception e) {
-                e.printStackTrace();
+            } catch (IOException e) {
+                Log.e(Constant.TAG, "protect", e);
             }
         }
     }

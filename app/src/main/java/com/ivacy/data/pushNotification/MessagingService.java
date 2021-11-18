@@ -163,7 +163,7 @@ public class MessagingService extends FirebaseMessagingService {
 
         if (newerVersion.compareTo(currentVersion) == 1) {
 
-            if(ProxyManager.Companion.isConnected()) {
+            if(ProxyManager.INSTANCE.isConnected()) {
 
                 //if(Integer.parseInt(remoteMessage.getData().get("forceUpdate"))==1) {
                 Utilities.saveData(getApplicationContext(), Constants.UPDATED_VERSION, remoteMessage.getData().get("version"));
@@ -250,14 +250,14 @@ public class MessagingService extends FirebaseMessagingService {
     private void updateProfile(final String clientId){
 
         //AppController.getInstance().getAtomManager().disconnect(getApplicationContext());
-        ProxyManager.Companion.disconnect(getApplicationContext());
+        ProxyManager.INSTANCE.disconnect(getApplicationContext());
 
 
         ivacyRepository.getProfile(clientId, null, new GeneralCallback<UserModel>() {
             @Override
             public void onSuccess(UserModel userResponseObject) {
 
-                ProxyManager.Companion.disconnect(getApplicationContext());
+                ProxyManager.INSTANCE.disconnect(getApplicationContext());
                 //AppController.getInstance().getAtomManager().disconnect(getApplicationContext());
 
                 Utilities.saveData(getApplicationContext()

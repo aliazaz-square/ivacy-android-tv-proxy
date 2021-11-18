@@ -1,0 +1,3 @@
+/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/common/.cxx/cmake/release/x86_64/CMakeFiles/rebuild_cache.dir
+/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/common/.cxx/cmake/release/x86_64/CMakeFiles/edit_cache.dir
+/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/common/.cxx/cmake/release/x86_64/CMakeFiles/StringsValues.dir

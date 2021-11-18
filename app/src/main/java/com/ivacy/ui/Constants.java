@@ -142,4 +142,6 @@ public final class Constants {
 
     public final static String IVCUA = "ivacy_IVCUA";
 
+    public static final String CONNECTED_START_TIME = "connectedStartTime";
+
 }

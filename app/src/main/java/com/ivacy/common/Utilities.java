@@ -374,8 +374,8 @@ public class Utilities {
     public static long getTwoDateAndTimesDiff(String dateStart, String dateStop) {
 
 
-        Log.e("dateStart", dateStart + "");
-        Log.e("dateStop", dateStop + "");
+        Log.e("dateStart",dateStart+"");
+        Log.e("dateStop",dateStop+"");
 
         //HH converts hour in 24 hours format (0-23), day calculation
         SimpleDateFormat format = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
@@ -493,6 +493,7 @@ public class Utilities {
         reader.close();
         return sb.toString();
     }
+
 
 
     public static String getStringFromFile(File filePath, String fileName) {
@@ -822,10 +823,10 @@ public class Utilities {
 
 
     public static boolean isVPNConnected(Context context) {
-        if (ProxyManager.Companion.isConnected()) {
-            return true;
-        }
-        return false;
+            if (ProxyManager.INSTANCE.isConnected()) {
+                return true;
+            }
+            return false;
 
     }
 

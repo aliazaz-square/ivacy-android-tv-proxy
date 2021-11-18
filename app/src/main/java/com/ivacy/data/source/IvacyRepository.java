@@ -12,6 +12,7 @@ import com.datalayermodule.db.dataLayer.LocalDataSource;
 import com.datalayermodule.models.AllJsonModel;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
+import com.datalayermodule.models.EventsBean;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.StringsValues;
@@ -47,6 +48,8 @@ import java.util.Locale;
 import javax.inject.Inject;
 
 import okhttp3.ResponseBody;
+import retrofit2.Call;
+import retrofit2.Callback;
 import retrofit2.Response;
 
 import static com.ivacy.common.Utilities.isNetworkConnected;
@@ -1515,6 +1518,66 @@ public class IvacyRepository {
                 }
             }
         }, false);
+    }
+
+    public void getAllEvents(@NonNull final GeneralCallback<EventsBean> callback) {
+
+        if (!Utilities.connection(context) || !isNetworkConnected()) {
+
+            callback.onNetworkError(context.getString(R.string.connect_internet_message));
+            return;
+        }
+
+        HashMap<String, String> params = new HashMap<>();
+
+        if (Utilities.getSaveData(context, PRM_TIME_STAMP) != null) {
+            params.put(PRM_TIME_STAMP, Utilities.getSaveData(context, PRM_TIME_STAMP));
+        }
+
+        String domainUrl = getDomainUrl(context);
+
+        mRemoteDataSource.postApiWebRequestWithAuth(domainUrl, mApiUrls.getHome_getMixpanelEvents(), getGeneralParamsRaw(params, false, false), new GeneralCallback<Response<ResponseBody>>() {
+
+            @Override
+            public void onError(String message) {
+                callback.onError(message);
+            }
+
+            @Override
+            public void onError(int code, String message) {
+                callback.onError(code, message);
+            }
+
+            @Override
+            public void onNetworkError(String message) {
+                callback.onNetworkError(message);
+            }
+
+            @Override
+            public void onSuccess(Response<ResponseBody> responseObject) {
+                String responseStr = getStringFromResponse(responseObject);
+                EventsBean response = Utilities.getObjectFromMoshi(responseStr, EventsBean.class);
+
+                if (response != null) {
+                    if (responseObject.isSuccessful()) {
+                        if (response.getHeader() != null) {
+                            if (response.getHeader().getCode() == 0) {
+                                callback.onSuccess(response);
+                            } else {
+                                callback.onError(response.getHeader().getMessage());
+                            }
+                        } else {
+                            callback.onError(context.getString(R.string.something_went_wrong));
+                        }
+                    } else {
+                        callback.onError(context.getString(R.string.something_went_wrong));
+                    }
+                } else {
+                    callback.onError(context.getString(R.string.something_went_wrong));
+                }
+            }
+        }, false);
+
     }
 
     public void getServer(HashMap<String, String> params, @NonNull GeneralCallback<Server> callback) {

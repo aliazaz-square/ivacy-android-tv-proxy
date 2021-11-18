@@ -1,5 +1,10 @@
 package com.purevpn.proxy.core;
 
+import static androidx.core.app.NotificationCompat.PRIORITY_DEFAULT;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
@@ -7,19 +12,26 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.net.VpnService;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
+import androidx.core.app.NotificationCompat;
+
+import com.purevpn.proxy.ProxyManager;
 import com.purevpn.proxy.R;
 import com.purevpn.proxy.dns.DnsPacket;
 import com.purevpn.proxy.tcpip.CommonMethods;
 import com.purevpn.proxy.tcpip.IPHeader;
 import com.purevpn.proxy.tcpip.TCPHeader;
 import com.purevpn.proxy.tcpip.UDPHeader;
+
+import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -32,12 +44,9 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-import lantern.*;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
-
 public class LocalVpnService extends VpnService implements Runnable {
+
+    private static final long ONE_SECOND = 1 * 1000;
 
     public static LocalVpnService Instance;
     public static boolean IsRunning = false;
@@ -64,9 +73,22 @@ public class LocalVpnService extends VpnService implements Runnable {
     private static Handler m_Handler;
     private long m_SentBytes;
     private long m_ReceivedBytes;
+    private long m_LastSentBytes;
+    private long m_LastReceivedBytes;
+    private long mConnectedNotificationTime;
     private String[] m_Blacklist;
-    private String hostPort;
-    private static final String TAG = "LocalVpnService";
+    private String hostPort, host;
+    private AppProxyNotification notificationConfigs;
+    private boolean isServiceStopped = true;
+    private long m_LastNotifiedTime;
+
+    public static final String TRANSFER_BYTES = "TRANSFER_BYTES";
+    public static final String TRANSFER_SESSION_DOWNLOAD = "TRANSFER_SESSION_DOWNLOAD";
+    public static final String TRANSFER_SESSION_UPLOAD = "TRANSFER_SESSION_UPLOAD";
+    public static final String TRANSFER_SPEED_DOWNLOAD = "TRANSFER_SPEED_DOWNLOAD";
+    public static final String TRANSFER_SPEED_UPLOAD = "TRANSFER_SPEED_UPLOAD";
+    public static final String TRANSFER_NOTIFICATION_CONFIGS = "TRANSFER_NOTIFICATION_CONFIGS";
+
     public LocalVpnService() {
         ID++;
         m_Handler = new Handler();
@@ -94,34 +116,151 @@ public class LocalVpnService extends VpnService implements Runnable {
 
     @Override
     public void onCreate() {
-        try {
-            m_TcpProxyServer = new TcpProxyServer(0);
-            m_TcpProxyServer.start();
-            writeLog("LocalTcpServer started.");
-
-            m_DnsProxy = new DnsProxy();
-            m_DnsProxy.start();
-            writeLog("LocalDnsProxy started.");
-        } catch (Exception e) {
-            writeLog("Failed to start TCP/DNS Proxy");
-        }
-
         super.onCreate();
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         super.onStartCommand(intent, flags, startId);
-        IsRunning = true;
+        Log.e("LocalVpn", "onStartCommand");
+        if (intent != null && ProxyManager.ACTION_STOP_SERVICE.equalsIgnoreCase(intent.getAction())) {
+            stopService();
+            return START_NOT_STICKY;
+        }
+        if (intent != null && TRANSFER_BYTES.equalsIgnoreCase(intent.getAction())) {
+            if (notificationConfigs == null) {
+                if (intent.hasExtra(TRANSFER_NOTIFICATION_CONFIGS)) {
+                    notificationConfigs = intent.getParcelableExtra(TRANSFER_NOTIFICATION_CONFIGS);
+                }
+            }
+            if (notificationConfigs != null) {
+                Bundle b = intent.getExtras();
+                startAsForegroundService(String.format(notificationConfigs.getNotificationPacketMessage(),
+                        b.getString(TRANSFER_SESSION_DOWNLOAD),
+                        b.getString(TRANSFER_SPEED_DOWNLOAD),
+                        b.getString(TRANSFER_SESSION_UPLOAD),
+                        b.getString(TRANSFER_SPEED_UPLOAD)));
+            }
+            return START_STICKY;
+        }
+
+        try {
+            if (m_TcpProxyServer == null) {
+                m_TcpProxyServer = new TcpProxyServer(0);
+                m_TcpProxyServer.start();
+                writeLog("LocalTcpServer started.");
+            }
+            if (m_DnsProxy == null) {
+                m_DnsProxy = new DnsProxy();
+                m_DnsProxy.start();
+                writeLog("LocalDnsProxy started.");
+            }
+        } catch (Exception e) {
+            writeLog("Failed to start TCP/DNS Proxy");
+        }
+
         // Start a new session by creating a new thread.
         m_VPNThread = new Thread(this, "VPNServiceThread");
         m_VPNThread.start();
+        IsRunning = true;
 
-        if (intent.getExtras().getString("hostPort") != null) {
+        if (intent.hasExtra("hostPort")) {
             hostPort = intent.getExtras().getString("hostPort");
+            host = intent.getExtras().getString("host");
         }
-        //Log.e(TAG, hostPort);
+        if (intent.hasExtra("notificationConfigs")) {
+            notificationConfigs = intent.getExtras().getParcelable("notificationConfigs");
+        }
+
+        mConnectedNotificationTime = System.currentTimeMillis();
+        onStatusChanged(getString(R.string.vpn_connected_status), false);
+        startAsForegroundService(notificationConfigs.getNotificationConnectedMessage());
+        isServiceStopped = false;
         return START_NOT_STICKY;
+    }
+
+
+    private static PendingIntent prepareIntent(Context context) {
+        Intent intent = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return PendingIntent.getActivity(context, 1000001, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    private void startAsForegroundService(String contentText) {
+        String channelId = "";
+        if (getApplication() != null) {
+            channelId = getApplication().getPackageName();
+        }
+
+        NotificationManager mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        NotificationCompat.Builder nbuilder = new NotificationCompat.Builder(this, channelId);
+
+        if (ProxyManager.INSTANCE.isConnected()) {
+            nbuilder.setContentTitle("Connected");
+        } else {
+            nbuilder.setContentTitle(notificationConfigs.getNotificationTitle());
+        }
+        nbuilder.setContentText(contentText);
+
+        nbuilder.setOnlyAlertOnce(true);
+        nbuilder.setOngoing(true);
+        nbuilder.setSmallIcon(notificationConfigs.getNotificationIcon());
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            nbuilder.setColor(notificationConfigs.getNotificationIcon());
+        }
+        nbuilder.setContentIntent(prepareIntent(getApplication()));
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            nbuilder.setCategory(Notification.CATEGORY_SERVICE);
+            nbuilder.setLocalOnly(true);
+        }
+
+        // Try to set the priority available since API 16 (Jellybean)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+            try {
+                nbuilder.setPriority(PRIORITY_DEFAULT);
+                nbuilder.setUsesChronometer(true);
+
+                Intent disconnectVPN = new Intent(this, getClassLoader().loadClass(notificationConfigs.getNotificationDisconnectClass()));
+                disconnectVPN.setAction(ProxyManager.ACTION_STOP_SERVICE);
+                PendingIntent disconnectPendingIntent = PendingIntent.getActivity(this, 0, disconnectVPN, 0);
+
+                nbuilder.addAction(notificationConfigs.getNotificationDisconnectIcon(),
+                        notificationConfigs.getNotificationDisconnectText(), disconnectPendingIntent);
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel notificationChannel = new NotificationChannel(channelId,
+                    "VPN Connection", NotificationManager.IMPORTANCE_LOW);
+
+            // Configure the notification channel.
+            notificationChannel
+                    .setDescription("General information about VPN Connection");
+            notificationChannel.enableLights(true);
+            notificationChannel.setLightColor(Color.GREEN);
+            notificationChannel.setShowBadge(true);
+            notificationChannel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+
+            if (mNotificationManager != null) {
+                mNotificationManager.createNotificationChannel(notificationChannel);
+            }
+            nbuilder.setChannelId(channelId);
+        }
+
+        nbuilder.setWhen(mConnectedNotificationTime);
+
+        @SuppressWarnings("deprecation")
+        Notification notification = nbuilder.getNotification();
+
+        int notificationId = notificationConfigs.getNotificationId();
+        startForeground(notificationId, notification);
+
+        if (mNotificationManager != null) mNotificationManager.notify(notificationId, notification);
     }
 
     @Override
@@ -137,6 +276,18 @@ public class LocalVpnService extends VpnService implements Runnable {
         for (Map.Entry<OnStatusChangedListener, Object> entry : m_OnStatusChangedListeners.entrySet()) {
             entry.getKey().onStatusChanged(status, isRunning);
         }
+    }
+
+    public static void onPacketReceived(final String overallReceived, final String overallSent, final String bytesReceived, final String bytesSent) {
+        m_Handler.post(new Runnable() {
+            @Override
+            public void run() {
+                for (Map.Entry<OnStatusChangedListener, Object> entry : m_OnStatusChangedListeners.entrySet()) {
+                    entry.getKey().onPacketReceived(overallReceived, overallSent, bytesReceived, bytesSent);
+                }
+            }
+        });
+
     }
 
     public void writeLog(final String format, Object... args) {
@@ -211,7 +362,7 @@ public class LocalVpnService extends VpnService implements Runnable {
             runVPN();
 
         } catch (InterruptedException e) {
-            Log.e(Constant.TAG, "Exception", e);
+            Log.e(Constant.TAG, e.toString());
         } catch (Exception e) {
             e.printStackTrace();
             writeLog("Fatal error: %s", e.toString());
@@ -230,7 +381,7 @@ public class LocalVpnService extends VpnService implements Runnable {
                 boolean idle = true;
                 int size = in.read(m_Packet);
                 if (size > 0) {
-                    if (m_DnsProxy.Stopped || m_TcpProxyServer.Stopped) {
+                    if ((m_DnsProxy != null && m_DnsProxy.Stopped) || (m_TcpProxyServer != null && m_TcpProxyServer.Stopped)) {
                         in.close();
                         throw new Exception("LocalServer stopped.");
                     }
@@ -266,6 +417,7 @@ public class LocalVpnService extends VpnService implements Runnable {
                             CommonMethods.ComputeTCPChecksum(ipHeader, tcpHeader);
                             m_VPNOutputStream.write(ipHeader.m_Data, ipHeader.m_Offset, size);
                             m_ReceivedBytes += size;
+                            m_LastReceivedBytes = size;
                         } else {
                             if (ProxyConfig.IS_DEBUG)
                                 Log.d(Constant.TAG, "NoSession: " +
@@ -303,7 +455,27 @@ public class LocalVpnService extends VpnService implements Runnable {
                         m_VPNOutputStream.write(ipHeader.m_Data, ipHeader.m_Offset, size);
                         session.BytesSent += tcpDataSize;
                         m_SentBytes += size;
+                        m_LastSentBytes = size;
                     }
+
+                    long currentTime = System.currentTimeMillis();
+                    if (!isServiceStopped && currentTime - m_LastNotifiedTime >= ONE_SECOND) {
+                        m_LastNotifiedTime = currentTime;
+
+//                        String receivedBytesReadable = Conversions.INSTANCE.bytesToReadable(m_ReceivedBytes),
+//                                sentBytesReadable = Conversions.INSTANCE.bytesToReadable(m_SentBytes),
+//                                lastSentBytesReadable = Conversions.INSTANCE.bytesToReadable(m_LastSentBytes) + " /s",
+//                                lastReceivedBytesReadable = Conversions.INSTANCE.bytesToReadable(m_LastReceivedBytes) + " /s";
+
+//                        onPacketReceived(receivedBytesReadable, sentBytesReadable, lastReceivedBytesReadable, lastSentBytesReadable);
+//                        startAsForegroundService(String.format(notificationConfigs.getNotificationPacketMessage(),
+//                                receivedBytesReadable,
+//                                lastReceivedBytesReadable,
+//                                sentBytesReadable,
+//                                lastSentBytesReadable));
+                    }
+
+
                 }
                 break;
             case IPHeader.UDP:
@@ -314,7 +486,7 @@ public class LocalVpnService extends VpnService implements Runnable {
                     m_DNSBuffer.limit(ipHeader.getDataLength() - 8);
                     DnsPacket dnsPacket = DnsPacket.FromBytes(m_DNSBuffer);
                     if (dnsPacket != null && dnsPacket.Header.QuestionCount > 0) {
-                        m_DnsProxy.onDnsRequestReceived(ipHeader, udpHeader, dnsPacket);
+                        m_DnsProxy.onDnsRequestReceived2(ipHeader, udpHeader, dnsPacket);
                     }
                 }
                 break;
@@ -331,23 +503,21 @@ public class LocalVpnService extends VpnService implements Runnable {
         }
     }
 
-    private ParcelFileDescriptor establishVPN() throws Exception {
+    private ParcelFileDescriptor establishVPN() {
 
         NatSessionManager.clearAllSessions();
 
         Builder builder = new Builder();
         builder.setMtu(ProxyConfig.Instance.getMTU());
 
-        ProxyConfig.IPAddress ipAddress = ProxyConfig.Instance.getDefaultLocalIP();
+        ProxyConfig.IPAddress ipAddress = new ProxyConfig.IPAddress(ProxyConfig.PRIVATE_IPV4_ADDRESS);
         LOCAL_IP = CommonMethods.ipStringToInt(ipAddress.Address);
 
         builder.addAddress(ipAddress.Address, ipAddress.PrefixLength);
         if (ProxyConfig.IS_DEBUG)
             Log.d(Constant.TAG, String.format("addAddress: %s/%d\n", ipAddress.Address, ipAddress.PrefixLength));
 
-        for (ProxyConfig.IPAddress dns : ProxyConfig.Instance.getDnsList()) {
-            builder.addDnsServer(dns.Address);
-        }
+        builder.addDnsServer(host);
 
         if (m_Blacklist == null) {
             m_Blacklist = getResources().getStringArray(R.array.black_list);
@@ -362,6 +532,7 @@ public class LocalVpnService extends VpnService implements Runnable {
 
         builder.addRoute(CommonMethods.ipIntToString(ProxyConfig.FAKE_NETWORK_IP), 16);
 
+        String pName = getPackageName();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             PackageManager packageManager = getPackageManager();
             List<PackageInfo> list = packageManager.getInstalledPackages(0);
@@ -371,14 +542,7 @@ public class LocalVpnService extends VpnService implements Runnable {
             for (int i = 0; i < list.size(); i++) {
                 PackageInfo info = list.get(i);
                 packageSet.add(info.packageName);
-
             }
-
-//            for (String name : getResources().getStringArray(R.array.bypass_package_name)) {
-//                if (packageSet.contains(name)) {
-//                    builder.addDisallowedApplication(name);
-//                }
-//            }
         }
 
         Intent intent = new Intent(this, GrantPermissionsActivity.class);
@@ -387,14 +551,16 @@ public class LocalVpnService extends VpnService implements Runnable {
 
         builder.setSession(ProxyConfig.Instance.getSessionName());
         ParcelFileDescriptor pfdDescriptor = builder.establish();
-        onStatusChanged(ProxyConfig.Instance.getSessionName() + " " + getString(R.string.vpn_connected_status), true);
+        onStatusChanged(getString(R.string.vpn_connected_status), true);
+
+        startAsForegroundService(notificationConfigs.getNotificationConnectedMessage());
+
+
         return pfdDescriptor;
     }
 
     private synchronized void dispose() {
-
-        onStatusChanged(ProxyConfig.Instance.getSessionName() + " " + getString(R.string.vpn_disconnected_status), false);
-        IsRunning = false;
+        onStatusChanged(getString(R.string.vpn_disconnected_status), false);
         try {
             if (m_VPNInterface != null) {
                 m_VPNInterface.close();
@@ -402,6 +568,7 @@ public class LocalVpnService extends VpnService implements Runnable {
             }
         } catch (Exception e) {
             // ignore
+            e.printStackTrace();
         }
         try {
             if (m_VPNOutputStream != null) {
@@ -410,13 +577,15 @@ public class LocalVpnService extends VpnService implements Runnable {
             }
         } catch (Exception e) {
             // ignore
+            e.printStackTrace();
         }
 
-        try {
-            Lantern.removeOverrides();
-        } catch (Exception e) {
-            // Ignore
-        }
+//        try {
+//            Lantern.removeOverrides();
+//        } catch (Exception e) {
+//            // Ignore
+//            e.printStackTrace();
+//        }
 
         if (m_VPNThread != null) {
             m_VPNThread.interrupt();
@@ -424,12 +593,12 @@ public class LocalVpnService extends VpnService implements Runnable {
         }
     }
 
-    @Override
-    public void onDestroy() {
+    public void onDestroyService() {
         Log.d(Constant.TAG, "VPNService(%s) destroyed: " + ID);
-        if (IsRunning) dispose();
+        IsRunning = false;
+        //        if (IsRunning) dispose();
         try {
-            // ֹͣTcpServer
+            // Í£Ö¹TcpServer
             if (m_TcpProxyServer != null) {
                 m_TcpProxyServer.stop();
                 m_TcpProxyServer = null;
@@ -448,8 +617,27 @@ public class LocalVpnService extends VpnService implements Runnable {
         } catch (Exception e) {
             // ignore
         }
+    }
+
+    @Override
+    public void onDestroy() {
+        onDestroyService();
         super.onDestroy();
     }
 
+    public void stopService() {
+        try {
+            Log.e("Local Vpn Service", "stopService");
+            isServiceStopped = true;
+            onDestroyService();
+//            removeAllOnStatusListeners();
+            //            if (IsRunning) dispose();
+            stopForeground(true);
+            stopSelf();
+//            dispose();
 
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
