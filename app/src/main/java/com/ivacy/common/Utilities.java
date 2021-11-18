@@ -409,10 +409,12 @@ public class Utilities {
             //in milliseconds
             long diff = d2.getTime() - d1.getTime();
 
+
             long diffSeconds = (diff / 1000);
             long diffMinutes = ((diff / (1000 * 60)) % 60);
             long diffHours = ((diff / (1000 * 60 * 60)) % 24);
             long diffDays = diff / (24 * 60 * 60 * 1000);
+
 
             System.out.print(diffDays + " days, ");
             System.out.print(diffHours + " hours, ");
@@ -808,7 +810,7 @@ public class Utilities {
 
 
     public static boolean isVPNConnected(Context context) {
-            if (ProxyManager.Companion.isConnected()) {
+            if (ProxyManager.INSTANCE.isConnected()) {
                 return true;
             }
             return false;

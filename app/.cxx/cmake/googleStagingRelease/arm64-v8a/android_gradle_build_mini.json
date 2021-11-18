@@ -1,19 +1,33 @@
 {
   "buildFiles": [
-    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/platforms.cmake",
-    "/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/android.toolchain.cmake",
-    "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp/CMakeLists.txt"
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp/CMakeLists.txt"
   ],
-  "cleanCommands": [
-    "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleStagingRelease/arm64-v8a\" clean"
+  "cleanCommandsComponents": [
+    [
+      "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+      "-C",
+      "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/googleStagingRelease/arm64-v8a",
+      "clean"
+    ]
   ],
-  "buildTargetsCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja  -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleStagingRelease/arm64-v8a\" {LIST_OF_TARGETS_TO_BUILD}",
+  "buildTargetsCommandComponents": [
+    "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+    "-C",
+    "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/googleStagingRelease/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
   "libraries": {
     "StringsValues-Release-arm64-v8a": {
       "artifactName": "StringsValues",
-      "buildCommand": "/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja -C \"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/googleStagingRelease/arm64-v8a\" StringsValues",
+      "buildCommandComponents": [
+        "/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+        "-C",
+        "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/googleStagingRelease/arm64-v8a",
+        "StringsValues"
+      ],
       "abi": "arm64-v8a",
-      "output": "/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/googleStagingRelease/obj/arm64-v8a/libStringsValues.so"
+      "output": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/googleStagingRelease/obj/arm64-v8a/libStringsValues.so",
+      "runtimeFiles": []
     }
   }
 }

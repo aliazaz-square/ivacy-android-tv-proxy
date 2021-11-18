@@ -116,4 +116,6 @@ public final class Constants {
     public static final String LAST_CONNECTED_TIME = "lastConnectedTime";
     public static final String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS";
 
+    public static final String CONNECTED_START_TIME = "connectedStartTime";
+
 }

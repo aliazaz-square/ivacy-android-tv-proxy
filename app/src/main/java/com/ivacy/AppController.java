@@ -15,7 +15,6 @@ import android.util.Log;
 import androidx.multidex.MultiDex;
 import androidx.multidex.MultiDexApplication;
 
-import com.crashlytics.android.Crashlytics;
 import com.google.android.gms.analytics.GoogleAnalytics;
 import com.google.android.gms.analytics.Tracker;
 import com.google.firebase.FirebaseApp;
@@ -33,7 +32,6 @@ import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.mixpanel.android.mpmetrics.MixpanelAPI;
 
-import io.fabric.sdk.android.Fabric;
 import timber.log.Timber;
 
 public class AppController extends MultiDexApplication {
@@ -93,19 +91,19 @@ public class AppController extends MultiDexApplication {
             if (BuildConfig.DEBUG) {
                 Timber.plant(new Timber.DebugTree());
             }else{
-                Fabric.with(this, new Crashlytics());
-
-                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
-                    Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
-                }
-
-                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
-                    Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
-                }
-
-                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getClientId())) {
-                    Crashlytics.setUserIdentifier(ConnectionProfile.getConnectingProfile().getClientId());
-                }
+//                Fabric.with(this, new Crashlytics());
+//
+//                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
+//                    Crashlytics.setUserEmail(ConnectionProfile.getConnectingProfile().getEmail());
+//                }
+//
+//                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getsVPNUserName())) {
+//                    Crashlytics.setUserName(ConnectionProfile.getConnectingProfile().getsVPNUserName());
+//                }
+//
+//                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getClientId())) {
+//                    Crashlytics.setUserIdentifier(ConnectionProfile.getConnectingProfile().getClientId());
+//                }
             }
 
             FirebaseAnalytics.getInstance(this);

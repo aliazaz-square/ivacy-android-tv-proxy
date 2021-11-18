@@ -16,8 +16,8 @@ CMAKE SERVER: {
     "major": 1,
     "minor": 1
   },
-  "sourceDirectory": "/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp",
-  "buildDirectory": "/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a",
+  "sourceDirectory": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp",
+  "buildDirectory": "/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a",
   "generator": "Ninja"
 }
 
@@ -37,16 +37,18 @@ CMAKE SERVER: {
   "type": "configure",
   "cacheArguments": [
     "",
+    "-DCMAKE_FIND_ROOT_PATH\u003d/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/prefab/arm64-v8a/prefab",
     "-DCMAKE_BUILD_TYPE\u003dDebug",
-    "-DCMAKE_TOOLCHAIN_FILE\u003d/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/android.toolchain.cmake",
+    "-DCMAKE_TOOLCHAIN_FILE\u003d/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake",
     "-DANDROID_ABI\u003darm64-v8a",
-    "-DANDROID_NDK\u003d/home/muneeb/Android/Sdk/ndk-bundle",
+    "-DANDROID_NDK\u003d/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle",
     "-DANDROID_PLATFORM\u003dandroid-17",
     "-DCMAKE_ANDROID_ARCH_ABI\u003darm64-v8a",
-    "-DCMAKE_ANDROID_NDK\u003d/home/muneeb/Android/Sdk/ndk-bundle",
+    "-DCMAKE_ANDROID_NDK\u003d/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle",
     "-DCMAKE_EXPORT_COMPILE_COMMANDS\u003dON",
-    "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY\u003d/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/samsungAndroidtvDebug/obj/arm64-v8a",
-    "-DCMAKE_MAKE_PROGRAM\u003d/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
+    "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY\u003d/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/samsungAndroidtvDebug/obj/arm64-v8a",
+    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY\u003d/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/samsungAndroidtvDebug/obj/arm64-v8a",
+    "-DCMAKE_MAKE_PROGRAM\u003d/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/bin/ninja",
     "-DCMAKE_SYSTEM_NAME\u003dAndroid",
     "-DCMAKE_SYSTEM_VERSION\u003d17"
   ]
@@ -58,12 +60,68 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
-CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working C compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang","type":"message"}
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineSystem.cmake:94 (include)\n  CMakeLists.txt\n\n","title":"Warning","type":"message"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
 
-CMAKE SERVER: Check for working C compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
-CMAKE SERVER: Check for working C compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineSystem.cmake:94 (include)
+  CMakeLists.txt
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineSystem.cmake:94 (include)
+  CMakeLists.txt
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working C compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: Check for working C compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+CMAKE SERVER: Check for working C compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
 CMAKE SERVER: 
 
 CMAKE SERVER: [== "CMake Server" ==[
@@ -76,12 +134,12 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
-CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working C compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works","type":"message"}
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working C compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works","type":"message"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
 
-CMAKE SERVER: Check for working C compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works
-CMAKE SERVER: Check for working C compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works
+CMAKE SERVER: Check for working C compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works
+CMAKE SERVER: Check for working C compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -- works
 CMAKE SERVER: 
 
 CMAKE SERVER: [== "CMake Server" ==[
@@ -92,6 +150,34 @@ CMAKE SERVER: ]== "CMake Server" ==]
 
 CMAKE SERVER: Detecting C compiler ABI info
 CMAKE SERVER: Detecting C compiler ABI info
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
 CMAKE SERVER: 
 
 CMAKE SERVER: [== "CMake Server" ==[
@@ -124,6 +210,34 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
 CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":96,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
@@ -132,9 +246,65 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
 CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":126,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
 
 CMAKE SERVER: 
 
@@ -158,12 +328,40 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
-CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working CXX compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++","type":"message"}
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working CXX compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++","type":"message"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
 
-CMAKE SERVER: Check for working CXX compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
-CMAKE SERVER: Check for working CXX compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
+CMAKE SERVER: Check for working CXX compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
+CMAKE SERVER: Check for working CXX compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
 CMAKE SERVER: 
 
 CMAKE SERVER: [== "CMake Server" ==[
@@ -176,12 +374,12 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
-CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working CXX compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works","type":"message"}
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"Check for working CXX compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works","type":"message"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
 
-CMAKE SERVER: Check for working CXX compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works
-CMAKE SERVER: Check for working CXX compiler: /home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works
+CMAKE SERVER: Check for working CXX compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works
+CMAKE SERVER: Check for working CXX compiler: /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ -- works
 CMAKE SERVER: 
 
 CMAKE SERVER: [== "CMake Server" ==[
@@ -192,6 +390,34 @@ CMAKE SERVER: ]== "CMake Server" ==]
 
 CMAKE SERVER: Detecting CXX compiler ABI info
 CMAKE SERVER: Detecting CXX compiler ABI info
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
 CMAKE SERVER: 
 
 CMAKE SERVER: [== "CMake Server" ==[
@@ -224,9 +450,65 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
 CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":237,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
 
 CMAKE SERVER: 
 
@@ -240,9 +522,65 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
 CMAKE SERVER: {"cookie":"","inReplyTo":"configure","progressCurrent":287,"progressMaximum":1000,"progressMessage":"Configuring","progressMinimum":0,"type":"progress"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: 
+
+CMAKE SERVER: [== "CMake Server" ==[
+
+CMAKE SERVER: {"cookie":"","inReplyTo":"configure","message":"CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):\n  An old version of CMake is being used that cannot automatically detect\n  compiler attributes.  Compiler identification is being bypassed.  Some\n  values may be wrong or missing.  Update to CMake 3.19 or newer to use\n  CMake's built-in compiler identification.\nCall Stack (most recent call first):\n  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)\n  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)\n\n","title":"Warning","type":"message"}
+
+CMAKE SERVER: ]== "CMake Server" ==]
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
+
+CMAKE SERVER: CMake Warning at /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake:416 (message):
+  An old version of CMake is being used that cannot automatically detect
+  compiler attributes.  Compiler identification is being bypassed.  Some
+  values may be wrong or missing.  Update to CMake 3.19 or newer to use
+  CMake's built-in compiler identification.
+Call Stack (most recent call first):
+  /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake:55 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake:6 (include)
+  /home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/CMakeTmp/CMakeLists.txt:2 (project)
 
 CMAKE SERVER: 
 
@@ -329,7 +667,7 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
-CMAKE SERVER: {"buildFiles":[{"isCMake":true,"isTemporary":false,"sources":["/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineSystem.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystem.cmake.in","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystemSpecificInitialize.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Initialize.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCCompiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine-C.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android/Determine-Compiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeFindBinUtils.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-FindBinUtils.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompiler.cmake.in","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCXXCompiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine-CXX.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android/Determine-Compiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeFindBinUtils.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-FindBinUtils.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompiler.cmake.in","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystemSpecificInformation.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeGenericSystem.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Linux.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/UnixPaths.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCInformation.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeLanguageInformation.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/CMakeCommonCompilerMacros.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/GNU.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/CMakeCommonCompilerMacros.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang-C.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCommonLanguageInclude.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCCompiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCompilerCommon.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompilerABI.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeParseImplicitLinkInfo.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompilerABI.c","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompileFeatures.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Internal/FeatureTesting.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompiler.cmake.in","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXInformation.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeLanguageInformation.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang-CXX.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCommonLanguageInclude.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCXXCompiler.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCompilerCommon.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompilerABI.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeParseImplicitLinkInfo.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompilerABI.cpp","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompileFeatures.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Internal/FeatureTesting.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompiler.cmake.in"]},{"isCMake":false,"isTemporary":false,"sources":["CMakeLists.txt","/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/android.toolchain.cmake","/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/platforms.cmake","/home/muneeb/Android/Sdk/ndk-bundle/build/cmake/android.toolchain.cmake"]},{"isCMake":false,"isTemporary":true,"sources":["../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCCompiler.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCXXCompiler.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.c","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.c","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.c","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCCompiler.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCXXCompiler.cmake"]}],"cmakeRootDirectory":"/home/muneeb/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10","cookie":"","inReplyTo":"cmakeInputs","sourceDirectory":"/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp","type":"reply"}
+CMAKE SERVER: {"buildFiles":[{"isCMake":true,"isTemporary":false,"sources":["../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineSystem.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystem.cmake.in","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystemSpecificInitialize.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Initialize.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCCompiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine-C.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android/Determine-Compiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeFindBinUtils.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-FindBinUtils.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompiler.cmake.in","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCXXCompiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Determine-CXX.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android/Determine-Compiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeFindBinUtils.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-FindBinUtils.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompiler.cmake.in","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeSystemSpecificInformation.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeGenericSystem.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Linux.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/UnixPaths.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCInformation.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeLanguageInformation.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/CMakeCommonCompilerMacros.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/GNU.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/CMakeCommonCompilerMacros.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang-C.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCommonLanguageInclude.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCCompiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCompilerCommon.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompilerABI.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeParseImplicitLinkInfo.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompilerABI.c","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompileFeatures.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Internal/FeatureTesting.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-C-FeatureTests.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCCompiler.cmake.in","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXInformation.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeLanguageInformation.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang-CXX.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Platform/Android-Clang.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCommonLanguageInclude.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCXXCompiler.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeTestCompilerCommon.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompilerABI.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeParseImplicitLinkInfo.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompilerABI.cpp","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeDetermineCompileFeatures.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Internal/FeatureTesting.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-FeatureTests.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/Compiler/Clang-CXX-TestableFeatures.cmake","../../../../../../Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10/Modules/CMakeCXXCompiler.cmake.in"]},{"isCMake":false,"isTemporary":false,"sources":["CMakeLists.txt","../../../../../../Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake","../../../../../../Android/Sdk/ndk/ndk-bundle/build/cmake/android-legacy.toolchain.cmake","../../../../../../Android/Sdk/ndk/ndk-bundle/build/cmake/platforms.cmake","../../../../../../Android/Sdk/ndk/ndk-bundle/build/cmake/compiler_id.cmake","../../../../../../Android/Sdk/ndk/ndk-bundle/build/cmake/android.toolchain.cmake"]},{"isCMake":false,"isTemporary":true,"sources":["../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeSystem.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCCompiler.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCXXCompiler.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.c","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.c","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.c","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCCompiler.cmake","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/feature_tests.cxx","../../../.cxx/cmake/samsungAndroidtvDebug/arm64-v8a/CMakeFiles/3.10.2/CMakeCXXCompiler.cmake"]}],"cmakeRootDirectory":"/home/fahad-hassan/Android/Sdk/cmake/3.10.2.4988404/share/cmake-3.10","cookie":"","inReplyTo":"cmakeInputs","sourceDirectory":"/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp","type":"reply"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
 
@@ -343,7 +681,7 @@ CMAKE SERVER:
 
 CMAKE SERVER: [== "CMake Server" ==[
 
-CMAKE SERVER: {"configurations":[{"name":"Debug","projects":[{"buildDirectory":"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a","name":"Project","sourceDirectory":"/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp","targets":[{"artifacts":["/home/muneeb/Munib/IvacyAndroidTV/app/build/intermediates/cmake/samsungAndroidtvDebug/obj/arm64-v8a/libStringsValues.so"],"buildDirectory":"/home/muneeb/Munib/IvacyAndroidTV/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a","fileGroups":[{"compileFlags":"-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O0 -fno-limit-debug-info  -fPIC  ","defines":["StringsValues_EXPORTS"],"isGenerated":false,"language":"C","sources":["StringsValues.c"]}],"fullName":"libStringsValues.so","linkFlags":"-Wl,--exclude-libs,libgcc_real.a -Wl,--exclude-libs,libatomic.a -static-libstdc++ -Wl,--build-id -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments","linkLibraries":"-landroid -llog -latomic -lm","linkerLanguage":"C","name":"StringsValues","sourceDirectory":"/home/muneeb/Munib/IvacyAndroidTV/app/src/main/cpp","sysroot":"/home/muneeb/Android/Sdk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot","type":"SHARED_LIBRARY"}]}]}],"cookie":"","inReplyTo":"codemodel","type":"reply"}
+CMAKE SERVER: {"configurations":[{"name":"Debug","projects":[{"buildDirectory":"/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a","name":"Project","sourceDirectory":"/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp","targets":[{"artifacts":["/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/build/intermediates/cmake/samsungAndroidtvDebug/obj/arm64-v8a/libStringsValues.so"],"buildDirectory":"/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/.cxx/cmake/samsungAndroidtvDebug/arm64-v8a","fileGroups":[{"compileFlags":"-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O0 -fno-limit-debug-info  -fPIC  ","defines":["StringsValues_EXPORTS"],"isGenerated":false,"language":"C","sources":["StringsValues.c"]}],"fullName":"libStringsValues.so","linkFlags":"-static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments","linkLibraries":"-landroid -llog -latomic -lm","linkerLanguage":"C","name":"StringsValues","sourceDirectory":"/home/fahad-hassan/AndroidStudioProjects/ivacy-android-tv-proxy/app/src/main/cpp","sysroot":"/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle/toolchains/llvm/prebuilt/linux-x86_64/sysroot","type":"SHARED_LIBRARY"}]}]}],"cookie":"","inReplyTo":"codemodel","type":"reply"}
 
 CMAKE SERVER: ]== "CMake Server" ==]
 

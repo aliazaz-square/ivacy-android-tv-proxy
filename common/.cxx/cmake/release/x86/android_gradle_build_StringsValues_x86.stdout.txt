@@ -1,2 +1,0 @@
-ninja: Entering directory `/home/muneeb/Munib/IvacyAndroidTV/common/.cxx/cmake/release/x86'
-ninja: no work to do.

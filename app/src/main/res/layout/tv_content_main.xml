@@ -105,33 +105,33 @@
                     android:id="@+id/llCountrySelection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_below="@+id/llPurposeSelection"
+                    android:layout_marginLeft="150dp"
                     android:layout_marginTop="@dimen/small_margin"
                     android:layout_marginRight="150dp"
-                    android:layout_below="@+id/llPurposeSelection"
+                    android:background="@drawable/blue_round_button"
                     android:focusable="true"
                     android:gravity="center"
-                    android:layout_marginLeft="150dp"
-                    android:background="@drawable/blue_round_button"
                     tools:showIn="@layout/tv_app_bar_main">
 
                     <Button
                         android:id="@+id/btCountrySelection"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingRight="@dimen/mid_margin"
-                        android:paddingLeft="@dimen/mid_margin"
-                        android:drawableRight="@drawable/ic_drop_down_tv"
-                        android:text="@string/automatic"
-                        android:layout_marginBottom="@dimen/mid_margin"
+                        android:layout_marginLeft="@dimen/mid_margin"
                         android:layout_marginTop="@dimen/mid_margin"
                         android:layout_marginRight="@dimen/mid_margin"
-                        android:layout_marginLeft="@dimen/mid_margin"
+                        android:layout_marginBottom="@dimen/mid_margin"
+                        android:background="@drawable/white_round_btn"
+                        android:drawableRight="@drawable/ic_drop_down_tv"
+                        android:font='@{"Muli-Regular"}'
+                        android:gravity="left|center_vertical"
+                        android:paddingLeft="@dimen/mid_margin"
+                        android:paddingRight="@dimen/mid_margin"
+                        android:text="@string/automatic"
                         android:textAllCaps="false"
                         android:textColor="#565656"
-                        android:font='@{"Muli-Regular"}'
-                        android:textSize="@dimen/large_font"
-                        android:gravity="left|center_vertical"
-                        android:background="@drawable/white_round_btn"/>
+                        android:textSize="@dimen/large_font" />
 
                 </LinearLayout>
 
@@ -159,7 +159,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerInParent="true"
-                        android:background="@drawable/ic_connect_button_tv"/>
+                        android:background="@drawable/ic_connect_button_tv" />
 
 
                     <TextView

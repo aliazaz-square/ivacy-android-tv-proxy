@@ -1,5 +1,5 @@
 {
-  "ndkFolder": "/home/muneeb/Android/Sdk/ndk-bundle",
+  "ndkFolder": "/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle",
   "messages": [
     {
       "level": "INFO",
@@ -7,7 +7,7 @@
     },
     {
       "level": "INFO",
-      "message": "ndk.dir in local.properties is /home/muneeb/Android/Sdk/ndk-bundle"
+      "message": "ndk.dir in local.properties is /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle"
     },
     {
       "level": "INFO",
@@ -15,31 +15,27 @@
     },
     {
       "level": "INFO",
-      "message": "sdkFolder is /home/muneeb/Android/Sdk"
+      "message": "sdkFolder is /home/fahad-hassan/Android/Sdk"
     },
     {
       "level": "INFO",
-      "message": "Considering /home/muneeb/Android/Sdk/ndk-bundle by ndk.dir"
+      "message": "Considering /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle by ndk.dir"
     },
     {
       "level": "INFO",
-      "message": "Considering /home/muneeb/Android/Sdk/ndk-bundle in SDK ndk-bundle folder"
+      "message": "Considering /home/fahad-hassan/Android/Sdk/ndk-bundle in SDK ndk-bundle folder"
     },
     {
       "level": "INFO",
-      "message": "Considering /home/muneeb/Android/Sdk/ndk/21.2.6472646 in SDK ndk folder"
+      "message": "Considering /home/fahad-hassan/Android/Sdk/ndk/ndk-bundle in SDK ndk folder"
     },
     {
       "level": "INFO",
-      "message": "Considering /home/muneeb/Android/Sdk/ndk/20.0.5594570 in SDK ndk folder"
+      "message": "Rejected /home/fahad-hassan/Android/Sdk/ndk-bundle in SDK ndk-bundle folder because that location has no source.properties"
     },
     {
       "level": "INFO",
-      "message": "Considering /home/muneeb/Android/Sdk/ndk/21.3.6528147 in SDK ndk folder"
-    },
-    {
-      "level": "INFO",
-      "message": "Found requested ndk.dir (/home/muneeb/Android/Sdk/ndk-bundle) which has version 21.0.6113669"
+      "message": "Found requested ndk.dir (/home/fahad-hassan/Android/Sdk/ndk/ndk-bundle) which has version 23.0.7599858"
     }
   ]
 }

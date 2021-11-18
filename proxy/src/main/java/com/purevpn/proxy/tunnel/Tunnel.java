@@ -18,12 +18,12 @@ public abstract class Tunnel {
 
     public static long SessionCount;
     protected InetSocketAddress m_DestAddress;
-    private SocketChannel m_InnerChannel;
+    protected SocketChannel m_InnerChannel;
     private ByteBuffer m_SendRemainBuffer;
-    private Selector m_Selector;
+    protected Selector m_Selector;
     private Tunnel m_BrotherTunnel;
     private boolean m_Disposed;
-    private InetSocketAddress m_ServerEP;
+    protected InetSocketAddress m_ServerEP;
 
     public Tunnel(SocketChannel innerChannel, Selector selector) {
         this.m_InnerChannel = innerChannel;
