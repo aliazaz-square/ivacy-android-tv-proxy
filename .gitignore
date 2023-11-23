@@ -47,3 +47,5 @@ captures/
 /.cxx/
 
 /libflashlight/build/
+/app/.cxx/
+/common/.cxx/
