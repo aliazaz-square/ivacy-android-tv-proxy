@@ -12,8 +12,8 @@ gradle.projectsEvaluated {
 
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion "29.0.3"
+    compileSdkVersion 33
+    buildToolsVersion "33.0.0"
 
     lintOptions {
         abortOnError false
@@ -36,7 +36,7 @@ android {
     defaultConfig {
         applicationId "com.ivacy"
         minSdkVersion 15
-        targetSdkVersion 29
+        targetSdkVersion 33
         versionCode 34
         versionName "5.0.8"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

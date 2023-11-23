@@ -1,3 +1,41 @@
-include ':app', ':dataLayerModule',':proxy',':libflashlight',':common'
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        google()
+        maven {
+            url 'https://dl.bintray.com/vigidroid/maven'
+        }
+        maven {
+            url 'https://www.jitpack.io'
+            credentials { username authToken }
+        }
+        maven { url "https://plugins.gradle.org/m2/" }
+        mavenCentral()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        mavenLocal()
+        google()
+        maven {
+            url "https://maven.google.com"
+        }
+        maven {
+            url 'https://www.jitpack.io'
+            credentials { username authToken }
+        }
+        maven {
+            url 'https://github.com/uPhyca/stetho-realm/raw/master/maven-repo'
+        }
+        maven {
+            url "https://dl.bintray.com/vigidroid/maven"
+        }
+        maven { url "https://plugins.gradle.org/m2/" }
+        mavenCentral()
+    }
+}
+
+include ':app', ':dataLayerModule', ':proxy', ':libflashlight', ':common'
 
 //, ':AtomSdk-1.0.5'
