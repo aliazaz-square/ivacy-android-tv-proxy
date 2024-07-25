@@ -22,7 +22,7 @@
                 android:id="@+id/tvThankyou"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:text="@string/thank_you"
                 android:gravity="center"
                 android:layout_marginLeft="@dimen/medium_margin"
@@ -40,7 +40,7 @@
                 android:layout_marginLeft="@dimen/medium_margin"
                 android:layout_marginRight="@dimen/medium_margin"
                 android:layout_marginBottom="@dimen/medium_margin"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/success_text"
                 android:textColor="#666666"
                 android:textSize="@dimen/medium_font" />
@@ -59,7 +59,7 @@
                 android:paddingTop="@dimen/medium_margin"
                 android:paddingBottom="@dimen/medium_margin"
                 android:gravity="center"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/ok"
                 android:textColor="#4D4D4D"
                 android:textSize="@dimen/large_font" />
@@ -76,7 +76,7 @@
                 android:id="@+id/tvRequestChannel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:text="@string/request_channel_dailog"
                 android:gravity="center"
                 android:layout_marginLeft="@dimen/medium_margin"
@@ -94,7 +94,7 @@
                 android:layout_marginLeft="@dimen/medium_margin"
                 android:layout_marginRight="@dimen/medium_margin"
                 android:layout_marginBottom="@dimen/medium_margin"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/request_channel_dailog_desc"
                 android:textColor="#666666"
                 android:textSize="@dimen/medium_font" />
@@ -107,7 +107,7 @@
                 android:layout_marginLeft="@dimen/medium_margin"
                 android:layout_marginRight="@dimen/medium_margin"
                 android:layout_marginBottom="@dimen/small_margin"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/channel_name"
                 android:textColor="#B3B3B3"
                 android:textSize="@dimen/small_font" />
@@ -118,7 +118,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="#000"
                 android:background="@null"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:singleLine="true"
                 android:textCursorDrawable="@drawable/color_cursor"
                 android:layout_marginLeft="@dimen/medium_margin"
@@ -142,7 +142,7 @@
                 android:layout_marginLeft="@dimen/medium_margin"
                 android:layout_marginRight="@dimen/medium_margin"
                 android:layout_marginBottom="@dimen/small_margin"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/location"
                 android:textColor="#B3B3B3"
                 android:textSize="@dimen/small_font" />
@@ -153,7 +153,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="#000"
                 android:background="@null"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:singleLine="true"
                 android:textCursorDrawable="@drawable/color_cursor"
                 android:layout_marginLeft="@dimen/medium_margin"
@@ -183,7 +183,7 @@
                     android:gravity="center_horizontal"
                     android:paddingTop="@dimen/medium_margin"
                     android:paddingBottom="@dimen/medium_margin"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/cancel"
                     android:textColor="#B3B3B3"
                     android:textSize="@dimen/large_font" />
@@ -204,7 +204,7 @@
                     android:paddingTop="@dimen/medium_margin"
                     android:paddingBottom="@dimen/medium_margin"
                     android:gravity="center_horizontal"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/ok"
                     android:textColor="#B3B3B3"
                     android:textSize="@dimen/large_font" />

@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="left"
                 android:padding="@dimen/medium_margin"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:text="@string/turn_on_multi_port"
                 android:textColor="#000"
                 android:textSize="@dimen/small_font"
@@ -90,7 +90,7 @@
                             android:paddingTop="@dimen/small_margin"
                             android:paddingRight="@dimen/small_margin"
                             android:paddingLeft="@dimen/medium_margin"
-                            android:font='@{"Muli-Bold"}'
+                            app:fontTypeface='@{"Muli-Bold"}'
                             android:text="@string/automatic_port"
                             android:textColor="#1C4866"
                             android:background="#fff"
@@ -109,7 +109,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="left"
                                 android:padding="@dimen/medium_margin"
-                                android:font='@{"Muli-Light"}'
+                                app:fontTypeface='@{"Muli-Light"}'
                                 android:text="@string/select_port_automatically"
                                 android:textColor="#575757"
                                 android:textSize="@dimen/xm_medium_font"
@@ -130,7 +130,7 @@
                             android:gravity="left"
                             android:paddingLeft="@dimen/medium_margin"
                             android:paddingRight="@dimen/medium_margin"
-                            android:font='@{"Muli-Light"}'
+                            app:fontTypeface='@{"Muli-Light"}'
                             android:text="@string/automatic_port_desc"
                             android:textColor="#575757"
                             android:textSize="@dimen/small_font"
@@ -157,7 +157,7 @@
                             android:paddingBottom="@dimen/small_margin"
                             android:paddingRight="@dimen/small_margin"
                             android:paddingLeft="@dimen/medium_margin"
-                            android:font='@{"Muli-Bold"}'
+                            app:fontTypeface='@{"Muli-Bold"}'
                             android:text="@string/manual"
                             android:textColor="#1C4866"
                             android:background="#fff"
@@ -174,7 +174,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="left"
                                 android:paddingLeft="@dimen/medium_margin"
-                                android:font='@{"Muli-Light"}'
+                                app:fontTypeface='@{"Muli-Light"}'
                                 android:text="@string/enter_port_number"
                                 android:textColor="#3b3b3b"
                                 android:textSize="@dimen/xm_medium_font"
@@ -187,7 +187,7 @@
                                 android:textColor="#575757"
                                 android:background="@null"
                                 android:singleLine="true"
-                                android:font='@{"Muli-Light"}'
+                                app:fontTypeface='@{"Muli-Light"}'
                                 android:paddingLeft="@dimen/tiny_margin"
                                 android:textCursorDrawable="@drawable/color_cursor"
                                 android:layout_marginLeft="@dimen/medium_margin"
@@ -219,7 +219,7 @@
                             android:layout_marginTop="@dimen/medium_margin"
                             android:paddingLeft="@dimen/medium_margin"
                             android:paddingRight="@dimen/medium_margin"
-                            android:font='@{"Muli-Light"}'
+                            app:fontTypeface='@{"Muli-Light"}'
                             android:text="@string/manual_port_desc"
                             android:textColor="#575757"
                             android:textSize="@dimen/small_font"
@@ -254,7 +254,7 @@
                         android:layout_marginTop="@dimen/mid_margin"
                         android:paddingLeft="@dimen/large_margin"
                         android:paddingRight="@dimen/large_margin"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="@string/multi_port_desc"
                         android:textColor="#575757"
                         android:textSize="@dimen/xm_small_font"

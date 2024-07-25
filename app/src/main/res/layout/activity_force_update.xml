@@ -38,7 +38,7 @@
             android:id="@+id/tvHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:font='@{"Muli-Light"}'
+            app:fontTypeface='@{"Muli-Light"}'
             android:text="@string/lbl_new_version"
             android:textColor="#F27624"
             android:layout_gravity="center_horizontal"
@@ -48,7 +48,7 @@
                 android:id="@+id/tvDesc"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/desc_new_version"
                 android:textColor="#575757"
                 android:gravity="center_horizontal"
@@ -60,7 +60,7 @@
                 android:id="@+id/tvWhatsNew"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/desc_whats_new"
                 android:layout_marginTop="20dp"
                 android:layout_marginLeft="20dp"
@@ -71,7 +71,7 @@
                 android:id="@+id/tvWhatsNewDesc"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:layout_margin="10dp"
                 android:text="@string/desc_whats_new_release"
                 android:layout_gravity="center_horizontal"
@@ -91,7 +91,7 @@
                 android:layout_height="40dp"
                 android:layout_marginRight="@dimen/small_margin"
                 android:background="@drawable/orange_outline"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:gravity="center"
                 android:stateListAnimator="@null"
                 android:text="@string/no_thanks"
@@ -106,7 +106,7 @@
                 android:layout_height="40dp"
                 android:layout_marginLeft="@dimen/small_margin"
                 android:background="@drawable/orange_round_btn"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:gravity="center"
                 android:stateListAnimator="@null"
                 android:text="@string/update_now"

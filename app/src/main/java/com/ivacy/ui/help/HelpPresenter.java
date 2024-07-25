@@ -15,7 +15,6 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.github.nitrico.fontbinder.FontBinder;
 import com.google.gson.Gson;
 import com.ivacy.R;
 import com.ivacy.common.Utilities;
@@ -124,7 +123,7 @@ public class HelpPresenter implements HelpContract.Presenter {
             public View getView(int position, View convertView, ViewGroup parent) {
                 TextView textView = (TextView) super.getView(position, convertView, parent);
                 textView.setTextColor(Color.parseColor("#575757"));
-                textView.setTypeface(FontBinder.get("Muli-Regular"));
+                textView.setTypeface(com.purevpn.common.Utilities.INSTANCE.getFontsAssets(getContext().getAssets(), "Muli-Regular"));
                 //textView.setCompoundDrawables(null, null, mActivity.getResources().getDrawable(R.drawable.chevron_right), null);
                 return textView;
             }};

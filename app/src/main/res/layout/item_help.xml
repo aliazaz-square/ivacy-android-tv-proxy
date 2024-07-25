@@ -9,7 +9,7 @@
         android:layout_height="wrap_content"
         android:textSize="@dimen/medium_font"
         android:textColor="#575757"
-        android:font='@{"Muli-Regular"}'
+        app:fontTypeface='@{"Muli-Regular"}'
         android:padding="@dimen/medium_margin"
         android:gravity="center_vertical"
         android:drawableRight="@drawable/ic_arrow_left"/>

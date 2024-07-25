@@ -46,7 +46,7 @@
                     android:id="@+id/tvFeedbackDesc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/feedback_desc"
                     android:gravity="center"
                     android:paddingLeft="@dimen/medium_margin"
@@ -85,7 +85,7 @@
                         android:id="@+id/tvOne"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="1"
                         android:layout_marginTop="@dimen/small_margin"
                         android:textAllCaps="true"
@@ -111,7 +111,7 @@
                         android:id="@+id/tvTwo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="2"
                         android:layout_marginTop="@dimen/small_margin"
                         android:textAllCaps="true"
@@ -137,7 +137,7 @@
                         android:id="@+id/tvThree"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="3"
                         android:layout_marginTop="@dimen/small_margin"
                         android:textAllCaps="true"
@@ -163,7 +163,7 @@
                         android:id="@+id/tvFour"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="4"
                         android:layout_marginTop="@dimen/small_margin"
                         android:textAllCaps="true"
@@ -189,7 +189,7 @@
                         android:id="@+id/tvFive"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="5"
                         android:layout_marginTop="@dimen/small_margin"
                         android:textAllCaps="true"
@@ -213,7 +213,7 @@
                     android:id="@+id/tvAddNote"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/add_note"
                     android:gravity="center"
                     android:visibility="gone"
@@ -225,7 +225,7 @@
                     android:inputType="textMultiLine"
                     android:lines="12"
                     android:minLines="10"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:gravity="top|left"
                     android:maxLines="10"
                     android:focusable="true"
@@ -255,7 +255,7 @@
                     android:gravity="center"
                     android:layout_gravity="center"
                     android:stateListAnimator="@null"
-                    android:font='@{"Muli-Bold"}'
+                    app:fontTypeface='@{"Muli-Bold"}'
                     android:text="@string/submit"
                     android:layout_marginRight="@dimen/large_margin"
                     android:layout_marginLeft="@dimen/large_margin"

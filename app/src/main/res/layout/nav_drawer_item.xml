@@ -28,7 +28,7 @@
             android:layout_toRightOf="@+id/ivItemIcon"
             android:layout_marginLeft="@dimen/m_large_margin"
             android:text="Item Name"
-            android:font='@{"Muli-Regular"}'
+            app:fontTypeface='@{"Muli-Regular"}'
             android:textColor="#000"
             android:textSize="@dimen/small_font"
             />
@@ -51,7 +51,7 @@
             android:layout_centerVertical="true"
             android:visibility="gone"
             android:padding="@dimen/medium_margin"
-            android:font='@{"Muli-Regular"}'
+            app:fontTypeface='@{"Muli-Regular"}'
             android:layout_marginBottom="@dimen/x_tiny_margin"
             android:layout_marginLeft="@dimen/medium_margin"
             android:textColor="#8c8f90"

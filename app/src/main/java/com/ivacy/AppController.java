@@ -47,7 +47,7 @@ public class AppController extends MultiDexApplication {
 
     synchronized public Tracker getDefaultTracker() {
         if (mTracker == null) {
-            GoogleAnalytics analytics = GoogleAnalytics.getInstance(this);
+            GoogleAnalytics analytics = GoogleAnalytics.getInstance(getBaseContext());
             // Setting mTracker to Analytics Tracker declared in our xml Folder
             mTracker = analytics.newTracker(R.xml.analytics_tracker);
         }
@@ -73,8 +73,6 @@ public class AppController extends MultiDexApplication {
         instance = this;
 
         try {
-            getDefaultTracker();
-
             ApiUrls mApiUrls = ApiUrls.getInstance(getApplicationContext());
             ApiUrls.setInstance(getApplicationContext(), mApiUrls);
 
@@ -82,11 +80,12 @@ public class AppController extends MultiDexApplication {
                     .applicationModule(new ApplicationModule(this))
                     .ivacyNetworkModule(new IvacyNetworkModule(mApiUrls.getBaseUrl())).build();
 
-            mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey());
+            mixpanelAPI = MixpanelAPI.getInstance(this, getMixpanelKey(), false);
             MixPanelHelper.identify(ConnectionProfile.getConnectingProfile());
 
-
             FirebaseApp.initializeApp(this);
+
+            getDefaultTracker();
 
             if (BuildConfig.DEBUG) {
                 Timber.plant(new Timber.DebugTree());
@@ -168,6 +167,7 @@ public class AppController extends MultiDexApplication {
 
         }catch (Exception  e){
             //e.printStackTrace();
+            Log.e(TAG, e.getMessage() );
         }
 
     }

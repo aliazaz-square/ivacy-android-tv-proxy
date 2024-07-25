@@ -23,9 +23,10 @@ import com.ivacy.uiTV.splash.SplashTVActivity;
 import com.ivacy.uiTV.supportTicket.SupportTicketTVActivity;
 
 import dagger.Component;
+import dagger.android.AndroidInjectionModule;
 
 @Singleton
-@Component(modules = {PicassoModule.class, DataSourceModule.class, SharedPrefModule.class})
+@Component(modules = {AndroidInjectionModule.class, PicassoModule.class, DataSourceModule.class, SharedPrefModule.class})
 public interface AppComponent {
 
     void injectActionBarActivity(BaseActionBarActivity activity);

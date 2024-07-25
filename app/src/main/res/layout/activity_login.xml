@@ -56,7 +56,7 @@
                     android:id="@+id/tvIvacy"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Bold"}'
+                    app:fontTypeface='@{"Muli-Bold"}'
                     android:text="@string/ivacy"
                     android:layout_marginTop="@dimen/small_margin"
                     android:textAllCaps="true"
@@ -74,7 +74,7 @@
                 android:singleLine="true"
                 android:layout_marginTop="@dimen/medium_margin"
                 android:background="@null"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:hint="@string/username"
                 android:layout_marginBottom="@dimen/small_margin"
                 android:gravity="center"
@@ -104,7 +104,7 @@
                 android:singleLine="true"
                 android:layout_marginBottom="@dimen/small_margin"
                 android:gravity="center"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:textCursorDrawable="@drawable/color_cursor"
                 android:layout_marginLeft="@dimen/m_large_margin"
                 android:layout_marginRight="@dimen/m_large_margin"
@@ -127,7 +127,7 @@
                 android:layout_marginTop="@dimen/mid_margin"
                 android:background="@drawable/orange_round_btn"
                 android:gravity="center"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:text="@string/sign_in"
                 android:stateListAnimator="@null"
                 android:layout_marginRight="@dimen/large_margin"
@@ -147,7 +147,7 @@
                     android:id="@+id/tvForgetPass"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/forget_password"
                     android:textColor="#575757"
                     android:textSize="@dimen/medium_font" />
@@ -164,7 +164,7 @@
                     android:id="@+id/tvBuyNow"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:text="@string/buy_now"
                     android:textAllCaps="true"
                     android:textColor="#27ABF7"

@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.FragmentManager;
 
-import com.github.nitrico.fontbinder.FontBinder;
+
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.ivacy.AppController;
 import com.ivacy.R;
@@ -24,6 +24,7 @@ import com.ivacy.common.fragments.DialogClickListener;
 import com.ivacy.common.fragments.DialogListener;
 import com.ivacy.common.logger.Log;
 import com.ivacy.common.logger.LogWrapper;
+import com.purevpn.common.Utilities;
 import com.squareup.picasso.Picasso;
 
 import javax.inject.Inject;
@@ -104,7 +105,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
             toolbar.setTitle(heading);
             TextView tvtemp = getToolbarTitleView(this, toolbar);
             if (tvtemp != null)
-                tvtemp.setTypeface(FontBinder.get("Muli-Light"));
+                tvtemp.setTypeface(Utilities.INSTANCE.getFontsAssets(getAssets(), "Muli-Light"));
             setSupportActionBar(toolbar);
             if (getSupportActionBar() != null)
                 getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -119,7 +120,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
             toolbar.setTitle(heading);
             TextView tvtemp = getToolbarTitleView(this, toolbar);
             if (tvtemp != null){
-                tvtemp.setTypeface(FontBinder.get("Muli-Light"));
+                tvtemp.setTypeface(Utilities.INSTANCE.getFontsAssets(getAssets(), "Muli-Light"));
                 tvtemp.setTextSize(25);
             }
             setSupportActionBar(toolbar);
@@ -136,7 +137,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
         toolbar.setTitle(heading);
         TextView tvtemp = getToolbarTitleView(this, toolbar);
         if (tvtemp != null)
-            tvtemp.setTypeface(FontBinder.get("Muli-Light"));
+            tvtemp.setTypeface(Utilities.INSTANCE.getFontsAssets(getAssets(), "Muli-Light"));
         if (showbackNavigation) {
             setSupportActionBar(toolbar);
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -148,7 +149,7 @@ public class BaseActionBarActivity extends AppCompatActivity {
         toolbar.setTitle(heading);
         TextView tvtemp = getToolbarTitleView(this, toolbar);
         if (tvtemp != null)
-            tvtemp.setTypeface(FontBinder.get("Muli-Light"));
+            tvtemp.setTypeface(Utilities.INSTANCE.getFontsAssets(getAssets(), "Muli-Light"));
 
     }
 

@@ -27,7 +27,7 @@
                 android:background="@drawable/orange_round_btn"
                 android:gravity="center"
                 android:stateListAnimator="@null"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:text="@string/open_support_ticket"
                 android:layout_marginRight="@dimen/large_margin"
                 android:layout_marginLeft="@dimen/large_margin"
@@ -39,7 +39,7 @@
                 android:id="@+id/tvContact"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:font='@{"Muli-SemiBold"}'
+                app:fontTypeface='@{"Muli-SemiBold"}'
                 android:text="@string/contact_support_agent"
                 android:layout_marginTop="@dimen/medium_margin"
                 android:textColor="#27ABF7"

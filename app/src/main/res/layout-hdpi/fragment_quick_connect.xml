@@ -31,7 +31,7 @@
                     android:id="@+id/tvYourLocation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:layout_marginTop="@dimen/small_margin"
                     android:layout_gravity="center_horizontal"
                     android:textColor="#a1d0ff"
@@ -41,7 +41,7 @@
                     android:id="@+id/tvLocation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_marginTop="@dimen/tiny_margin"
                     android:layout_gravity="center_horizontal"
                     android:textColor="#fff"
@@ -51,7 +51,7 @@
                     android:id="@+id/tvIpLocation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_marginTop="@dimen/tiny_margin"
                     android:layout_gravity="center_horizontal"
                     android:textColor="#fff"
@@ -62,7 +62,7 @@
                     android:id="@+id/tvChronometer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_marginTop="@dimen/tiny_margin"
                     android:layout_gravity="center_horizontal"
                     android:textColor="#fff"
@@ -91,7 +91,7 @@
                     android:id="@+id/tvTapToConnect"
                     android:layout_width="wrap_content"
                     android:layout_height="45dp"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_gravity="bottom|center_horizontal"
                     android:text="@string/tap_to_connect"
                     android:textColor="@android:color/white"
@@ -126,7 +126,7 @@
                     android:id="@+id/tvConnectTo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/connect_to"
                     android:layout_marginBottom="@dimen/_3sdp"
                     android:layout_centerHorizontal="true"
@@ -157,7 +157,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:layout_marginLeft="@dimen/medium_margin"
                         android:text="Automatic"
                         android:textColor="#000"
@@ -169,7 +169,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/Xlarge_font"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:gravity="top"
                         android:layout_marginBottom="@dimen/x_tiny_margin"
                         android:layout_marginRight="@dimen/m_large_margin"

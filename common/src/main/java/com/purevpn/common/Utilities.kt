@@ -8,9 +8,11 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.content.res.AssetManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Point
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.net.ConnectivityManager
 import android.os.Build
@@ -207,7 +209,8 @@ object Utilities {
         val stringBuilder = StringBuilder()
         var firstIterate = true
         for (key in params.keys) {
-            stringBuilder.append(if (firstIterate) "?" else "&").append(key).append("=").append(URLEncoder.encode(params[key], "UTF-8"))
+            stringBuilder.append(if (firstIterate) "?" else "&").append(key).append("=")
+                .append(URLEncoder.encode(params[key], "UTF-8"))
             firstIterate = false
         }
         return stringBuilder.toString()
@@ -278,8 +281,10 @@ object Utilities {
 
     fun removedSharePreference(context: Context) {
         try {
-            val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                    Context.MODE_PRIVATE)
+            val sp = context.applicationContext.getSharedPreferences(
+                PACKAGE_NAME,
+                Context.MODE_PRIVATE
+            )
             val editor = sp.edit()
             editor.clear()
             editor.apply()
@@ -291,8 +296,10 @@ object Utilities {
 
     fun saveData(context: Context, key: String, value: String) {
         try {
-            val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                    Context.MODE_PRIVATE)
+            val sp = context.applicationContext.getSharedPreferences(
+                PACKAGE_NAME,
+                Context.MODE_PRIVATE
+            )
             sp.edit().putString(key, value).apply()
         } catch (e: Exception) {
 
@@ -306,20 +313,26 @@ object Utilities {
 
 
     fun saveBoolean(context: Context, key: String, value: Boolean) {
-        val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                Context.MODE_PRIVATE)
+        val sp = context.applicationContext.getSharedPreferences(
+            PACKAGE_NAME,
+            Context.MODE_PRIVATE
+        )
         sp.edit().putBoolean(key, value).apply()
     }
 
     fun saveInt(context: Context, key: String, value: Int) {
-        val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                Context.MODE_PRIVATE)
+        val sp = context.applicationContext.getSharedPreferences(
+            PACKAGE_NAME,
+            Context.MODE_PRIVATE
+        )
         sp.edit().putInt(key, value).apply()
     }
 
     fun saveLong(context: Context, key: String, value: Long) {
-        val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                Context.MODE_PRIVATE)
+        val sp = context.applicationContext.getSharedPreferences(
+            PACKAGE_NAME,
+            Context.MODE_PRIVATE
+        )
         sp.edit().putLong(key, value).apply()
     }
 
@@ -334,15 +347,19 @@ object Utilities {
     }
 
     fun getSavedIntDefaultValueOne(context: Context, key: String): Int {
-        val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                Context.MODE_PRIVATE)
+        val sp = context.applicationContext.getSharedPreferences(
+            PACKAGE_NAME,
+            Context.MODE_PRIVATE
+        )
         return sp.getInt(key, 1)
     }
 
     fun getSaveData(context: Context, key: String): String? {
         try {
-            val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                    Context.MODE_PRIVATE)
+            val sp = context.applicationContext.getSharedPreferences(
+                PACKAGE_NAME,
+                Context.MODE_PRIVATE
+            )
             return sp.getString(key, null)
         } catch (e: Exception) {
             return ""
@@ -362,21 +379,27 @@ object Utilities {
     }
 
     fun getSavedBoolean(context: Context, key: String): Boolean {
-        val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                Context.MODE_PRIVATE)
+        val sp = context.applicationContext.getSharedPreferences(
+            PACKAGE_NAME,
+            Context.MODE_PRIVATE
+        )
         return sp.getBoolean(key, false)
     }
 
     fun getSavedBooleanDefaultTrue(context: Context, key: String): Boolean {
-        val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                Context.MODE_PRIVATE)
+        val sp = context.applicationContext.getSharedPreferences(
+            PACKAGE_NAME,
+            Context.MODE_PRIVATE
+        )
         return sp.getBoolean(key, true)
     }
 
 
     fun clearSharedPreferences(context: Context) {
-        val sp = context.applicationContext.getSharedPreferences(PACKAGE_NAME,
-                Context.MODE_PRIVATE)
+        val sp = context.applicationContext.getSharedPreferences(
+            PACKAGE_NAME,
+            Context.MODE_PRIVATE
+        )
         sp.edit().clear().apply()
     }
 
@@ -430,7 +453,8 @@ object Utilities {
         val stringBuilder = StringBuilder()
         var firstIterate = true
         for (key in params.keys) {
-            stringBuilder.append(if (firstIterate) "?" else "&").append(key).append("=").append(URLEncoder.encode(params[key], "UTF-8"))
+            stringBuilder.append(if (firstIterate) "?" else "&").append(key).append("=")
+                .append(URLEncoder.encode(params[key], "UTF-8"))
             firstIterate = false
         }
         return stringBuilder.toString()
@@ -439,8 +463,10 @@ object Utilities {
     @SuppressLint("HardwareIds")
     fun getDeviceId(context: Context?): String {
         if (context != null)
-            return Settings.Secure.getString(context.contentResolver,
-                    Settings.Secure.ANDROID_ID)
+            return Settings.Secure.getString(
+                context.contentResolver,
+                Settings.Secure.ANDROID_ID
+            )
 
         return ""
     }
@@ -704,7 +730,8 @@ object Utilities {
         var info: PackageInfo? = null
         try {
             info = manager.getPackageInfo(
-                    PACKAGE_NAME, 0)
+                PACKAGE_NAME, 0
+            )
         } catch (e: PackageManager.NameNotFoundException) {
             e.printStackTrace()
         }
@@ -762,7 +789,11 @@ object Utilities {
         }
     }
 
-    fun getImagesFromInternalStorage(activity: AppCompatActivity, path: String, fileExtension: String): String? {
+    fun getImagesFromInternalStorage(
+        activity: AppCompatActivity,
+        path: String,
+        fileExtension: String
+    ): String? {
         val file = File(activity.filesDir, path + fileExtension)
         return if (file.exists()) {
             file.absolutePath
@@ -784,7 +815,7 @@ object Utilities {
             val config = android.content.res.Configuration()
             config.locale = myLocale
             activity.baseContext.resources
-                    .updateConfiguration(config, activity.baseContext.resources.displayMetrics)
+                .updateConfiguration(config, activity.baseContext.resources.displayMetrics)
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -837,7 +868,11 @@ object Utilities {
         }
     }
 
-    fun <T> loadHashMap(context: Context, key_map: String, classOfT: Class<Any>): HashMap<String, Any>? {
+    fun <T> loadHashMap(
+        context: Context,
+        key_map: String,
+        classOfT: Class<Any>
+    ): HashMap<String, Any>? {
         val outputMap = HashMap<String, Any>()
         val pSharedPref = context.getSharedPreferences(PACKAGE_NAME, Context.MODE_PRIVATE)
         try {
@@ -874,8 +909,12 @@ object Utilities {
         BY_CHANNELS("Country")
     }
 
-    open fun internetConnectivityAvailable(context: Context, connectivityListener: ConnectivityListener) {
-        val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    open fun internetConnectivityAvailable(
+        context: Context,
+        connectivityListener: ConnectivityListener
+    ) {
+        val connectivityManager =
+            context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val activeNetworkInfo = connectivityManager.activeNetworkInfo
         if (activeNetworkInfo != null && activeNetworkInfo.isConnected) {
             connectivityListener.onConnected()
@@ -1023,7 +1062,11 @@ object Utilities {
                 bitmap = BitmapFactory.decodeByteArray(image_data, 0, image_data.size, options)
                 var fileOutputStream: OutputStream? = null
                 fileOutputStream = FileOutputStream(file)
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) // saving the Bitmap to a file compressed as a JPEG with 85% compression rate
+                bitmap.compress(
+                    Bitmap.CompressFormat.PNG,
+                    100,
+                    fileOutputStream
+                ) // saving the Bitmap to a file compressed as a JPEG with 85% compression rate
                 fileOutputStream.flush()// Not really required
                 fileOutputStream.close()// do not forget to close the stream
             } else {
@@ -1031,8 +1074,10 @@ object Utilities {
             }
             return bitmap
         } else {
-            bitmap = BitmapFactory.decodeResource(context.resources,
-                    R.drawable.no_image)
+            bitmap = BitmapFactory.decodeResource(
+                context.resources,
+                R.drawable.no_image
+            )
         }
 
         return bitmap
@@ -1056,6 +1101,10 @@ object Utilities {
         }
 
         return -1
+    }
+
+    fun getFontsAssets(assetManager: AssetManager, fontName: String): Typeface? {
+        return Typeface.createFromAsset(assetManager, "fonts/${fontName}.ttf");
     }
 
 }

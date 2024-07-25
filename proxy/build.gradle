@@ -3,20 +3,17 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-parcelize'
 
 repositories {
-
-    flatDir {
-        dirs 'src/main/libs'
-    }
     mavenCentral()
 }
 
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion "29.0.3"
+    compileSdk 33
+    buildToolsVersion = "33.0.2"
+
     defaultConfig {
-        minSdkVersion 15
-        targetSdkVersion 29
+        minSdkVersion 22
+        targetSdkVersion 33
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
@@ -27,6 +24,12 @@ android {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
         }
     }
 

@@ -57,7 +57,7 @@
                         android:layout_alignParentBottom="true"
                         android:textSize="@dimen/x_small_font"
                         android:layout_marginBottom="@dimen/small_margin"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="@string/app_version" />
 
                 </RelativeLayout>

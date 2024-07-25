@@ -24,7 +24,7 @@
                     android:id="@+id/quick"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/quick_connect_tv"
                     android:textAllCaps="false"
                     android:focusable="false"
@@ -37,7 +37,7 @@
                     android:id="@+id/fast"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-SemiBold"}'
+                    app:fontTypeface='@{"Muli-SemiBold"}'
                     android:text="@string/fast_unrestricted_access"
                     android:layout_marginTop="@dimen/small_mix_margin"
                     android:layout_marginBottom="@dimen/small_mix_margin"
@@ -73,7 +73,7 @@
                         android:textAllCaps="false"
                         android:focusable="true"
                         android:textColor="#fff"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:background="@drawable/orange_btn_with_focused"
                         android:textSize="@dimen/medium_font"
                         android:gravity="left|center_vertical"/>
@@ -93,7 +93,7 @@
                         android:textAllCaps="false"
                         android:focusable="true"
                         android:textColor="#fff"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:textSize="@dimen/medium_font"
                         android:gravity="left|center_vertical"
                         android:background="@drawable/orange_btn_with_focused"
@@ -124,7 +124,7 @@
                         android:layout_marginBottom="@dimen/mid_margin"
                         android:background="@drawable/white_round_btn"
                         android:drawableRight="@drawable/ic_drop_down_tv"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:gravity="left|center_vertical"
                         android:paddingLeft="@dimen/mid_margin"
                         android:paddingRight="@dimen/mid_margin"
@@ -179,7 +179,7 @@
                         android:id="@+id/tvTapToConnect"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:layout_gravity="bottom|center_horizontal"
                         android:text="@string/tap_to_connect"
                         android:layout_marginTop="@dimen/small_margin"
@@ -192,7 +192,7 @@
                         android:id="@+id/tvChronometer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:visibility="gone"
                         android:layout_gravity="bottom|center_horizontal"
                         android:layout_marginTop="@dimen/small_margin"
@@ -217,7 +217,7 @@
                         android:id="@+id/tvLocation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:textAllCaps="false"
                         android:layout_below="@+id/quick"
                         android:focusable="false"
@@ -249,7 +249,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="@string/copyright_tv"
                         android:textAllCaps="false"
                         android:focusable="false"
@@ -268,7 +268,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="@string/ivacy_url_tv"
                         android:textAllCaps="false"
                         android:focusable="false"

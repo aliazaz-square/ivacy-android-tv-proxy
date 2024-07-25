@@ -26,14 +26,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            android:font='@{"Muli-Regular"}'
+            app:fontTypeface='@{"Muli-Regular"}'
             android:textSize="@dimen/small_font"  />
 
         <TextView
             android:id="@+id/tvCountryName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:font='@{"Muli-Regular"}'
+            app:fontTypeface='@{"Muli-Regular"}'
             android:text="@{country.name}"
             android:layout_marginBottom="@dimen/small_margin"
             android:ellipsize="marquee"

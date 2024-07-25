@@ -15,7 +15,7 @@
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:layout_alignParentRight="true"
-            android:font='@{"Muli-Light"}'
+            app:fontTypeface='@{"Muli-Light"}'
             android:layout_margin="@dimen/medium_margin"
             android:background="@drawable/ic_action_crossblue"
             android:textColor="#575757" />
@@ -74,7 +74,7 @@
                    android:checked="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:gravity="center_vertical"
                     android:drawableLeft="@drawable/check_mark_blue"
                     android:drawablePadding="10dp"
@@ -92,7 +92,7 @@
                     android:checked="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:gravity="center_vertical"
                     android:drawableLeft="@drawable/check_mark_blue"
                     android:drawablePadding="10dp"
@@ -110,7 +110,7 @@
                     android:checked="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:gravity="center_vertical"
                     android:drawableLeft="@drawable/check_mark_blue"
                     android:drawablePadding="10dp"
@@ -128,7 +128,7 @@
                     android:checked="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:gravity="center_vertical"
                     android:drawableLeft="@drawable/check_mark_blue"
                     android:drawablePadding="10dp"
@@ -146,7 +146,7 @@
                     android:checked="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:gravity="center_vertical"
                     android:drawablePadding="10dp"
                     android:textSize="@dimen/large_font"
@@ -163,7 +163,7 @@
                     android:checked="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:drawablePadding="10dp"
                     android:paddingTop="5dp"
                     android:textSize="@dimen/large_font"
@@ -182,7 +182,7 @@
                 android:background="@drawable/orange_outline"
                 android:gravity="center"
                 android:layout_marginTop="@dimen/large_margin"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:text="@string/login_now"
                 android:layout_marginRight="@dimen/large_margin"
                 android:layout_marginLeft="@dimen/large_margin"
@@ -198,7 +198,7 @@
                 android:layout_marginBottom="@dimen/medium_margin"
                 android:background="@drawable/orange_round_btn"
                 android:gravity="center"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:text="@string/buy_now"
                 android:stateListAnimator="@null"
                 android:layout_marginRight="@dimen/large_margin"

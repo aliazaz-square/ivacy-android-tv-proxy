@@ -31,7 +31,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/medium_margin"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:textColor="#a1d0ff"
                     android:textSize="@dimen/small_font" />
 
@@ -41,7 +41,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/tiny_margin"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:textColor="#fff"
                     android:textSize="@dimen/small_font" />
 
@@ -51,7 +51,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/tiny_margin"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:textColor="#fff"
                     android:textSize="@dimen/small_font" />
 
@@ -61,7 +61,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/tiny_margin"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:textColor="#fff"
                     android:textSize="@dimen/small_font" />
             </LinearLayout>
@@ -86,7 +86,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
                     android:gravity="center"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_gravity="bottom|center_horizontal"
                     android:text="@string/tap_to_connect"
                     android:textColor="@android:color/white"
@@ -121,7 +121,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerHorizontal="true"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/connect_to"
                     android:textColor="#fff"
                     android:layout_marginBottom="@dimen/_3sdp"
@@ -152,7 +152,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="@dimen/medium_margin"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:gravity="center"
                         android:text="Automatic"
                         android:textColor="#000"
@@ -166,7 +166,7 @@
                         android:layout_marginBottom="@dimen/x_tiny_margin"
                         android:layout_marginLeft="@dimen/m_large_margin"
                         android:layout_marginRight="@dimen/m_large_margin"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:text="@string/arrow"
                         android:textColor="#f27624"
                         android:textSize="@dimen/Xlarge_font" />

@@ -61,7 +61,7 @@
                     android:id="@+id/tvHassleFree"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_gravity="center_horizontal"
                     android:text="@string/buy_hassle_free"
                     android:textColor="#fff"
@@ -72,7 +72,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/small_margin"
-                    android:font='@{"Muli-SemiBold"}'
+                    app:fontTypeface='@{"Muli-SemiBold"}'
                     android:text="@string/money_back"
                     android:textColor="#fff"
                     android:textSize="@dimen/medium_font" />

@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1.0"
             android:visibility="gone"
-            android:font='@{"Muli-Light"}'
+            app:fontTypeface='@{"Muli-Light"}'
             android:text="@{country.CountryId}"
             android:layout_marginLeft="@dimen/small_margin"
             android:layout_marginRight="@dimen/small_margin"
@@ -42,7 +42,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1.0"
-            android:font='@{"Muli-Light"}'
+            app:fontTypeface='@{"Muli-Light"}'
             android:text="@{country.CountryName}"
             android:layout_marginLeft="@dimen/small_margin"
             android:layout_marginRight="@dimen/small_margin"

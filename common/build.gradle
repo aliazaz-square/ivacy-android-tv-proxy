@@ -3,11 +3,11 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 
 android {
-    compileSdkVersion 29
+    compileSdk 33
 
     defaultConfig {
-        minSdkVersion 15
-        targetSdkVersion 29
+        minSdkVersion 22
+        targetSdkVersion 33
         versionCode 1
         versionName "1.0"
 
@@ -44,40 +44,41 @@ android {
 }
 
 dependencies {
-    api fileTree(dir: 'libs', include: ['*.jar'])
-    api fileTree(include: ['*.jar'], dir: 'libs')
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
 
-    api "com.squareup.picasso:picasso:$rootProject.ext.picassoVersion"
-    api "com.google.guava:guava:$rootProject.ext.guava"
+    implementation "com.squareup.picasso:picasso:$rootProject.ext.picassoVersion"
+    implementation ("com.google.guava:guava:$rootProject.ext.guava") {
+        exclude group: 'com.google.guava', module: 'listenablefuture'
+    }
 
-    api "com.android.support.constraint:constraint-layout:$rootProject.ext.constraint"
+    implementation "com.android.support.constraint:constraint-layout:$rootProject.ext.constraint"
 
-    api "com.google.code.gson:gson:$rootProject.ext.gsonVersion"
-    api "com.jakewharton.timber:timber:$rootProject.ext.timber"
-    api "com.squareup.okhttp3:logging-interceptor:$rootProject.ext.loggingInterceptor"
+    implementation "com.google.code.gson:gson:$rootProject.ext.gsonVersion"
+    implementation "com.jakewharton.timber:timber:$rootProject.ext.timber"
+    implementation "com.squareup.okhttp3:logging-interceptor:$rootProject.ext.loggingInterceptor"
 
-    api "com.thefinestartist:finestwebview:$rootProject.ext.finestwebview"
-    api "com.mcxiaoke.volley:library:$rootProject.ext.volley"
-    api "com.airbnb.android:lottie:$rootProject.ext.lottie"
-    api "cz.msebera.android:httpclient:$rootProject.ext.httpclient"
-    api "io.reactivex.rxjava2:rxkotlin:$rootProject.ext.rxkotlin"
-    api "io.reactivex.rxjava2:rxandroid:$rootProject.ext.rxandroid"
-    api "io.reactivex.rxjava2:rxjava:$rootProject.ext.rxjava"
-    api "com.squareup.retrofit2:converter-gson:$rootProject.ext.retrofitVersion"
-    api "com.squareup.retrofit2:converter-moshi:$rootProject.ext.retrofitVersion"
-    api "com.squareup.retrofit2:adapter-rxjava:$rootProject.ext.retrofitVersion"
-    api "com.squareup.retrofit2:converter-moshi:$rootProject.ext.retrofitVersion"
-    api "com.squareup.retrofit2:adapter-rxjava2:$rootProject.ext.retrofitVersion"
-    api "com.squareup.retrofit2:retrofit:$rootProject.ext.retrofitVersion"
-    api "com.android.support:preference-leanback-v17:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:appcompat-v7:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:support-v4:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:cardview-v7:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:recyclerview-v7:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:support-core-utils:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:support-v4:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:leanback-v17:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:design:$rootProject.ext.supportLibraryVersion"
-    api "com.android.support:support-v13:$rootProject.ext.supportLibraryVersion"
-    api 'com.squareup.okhttp3:okhttp:3.11.0'
+    //implementation "com.thefinestartist:finestwebview:$rootProject.ext.finestwebview"
+    implementation "com.mcxiaoke.volley:library:$rootProject.ext.volley"
+    implementation "com.airbnb.android:lottie:$rootProject.ext.lottie"
+    implementation "cz.msebera.android:httpclient:$rootProject.ext.httpclient"
+    implementation "io.reactivex.rxjava2:rxkotlin:$rootProject.ext.rxkotlin"
+    implementation "io.reactivex.rxjava2:rxandroid:$rootProject.ext.rxandroid"
+    implementation "io.reactivex.rxjava2:rxjava:$rootProject.ext.rxjava"
+    implementation "com.squareup.retrofit2:converter-gson:$rootProject.ext.retrofitVersion"
+    implementation "com.squareup.retrofit2:converter-moshi:$rootProject.ext.retrofitVersion"
+    implementation "com.squareup.retrofit2:adapter-rxjava:$rootProject.ext.retrofitVersion"
+    implementation "com.squareup.retrofit2:converter-moshi:$rootProject.ext.retrofitVersion"
+    implementation "com.squareup.retrofit2:adapter-rxjava2:$rootProject.ext.retrofitVersion"
+    implementation "com.squareup.retrofit2:retrofit:$rootProject.ext.retrofitVersion"
+    implementation "com.android.support:preference-leanback-v17:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:appcompat-v7:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:support-v4:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:cardview-v7:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:recyclerview-v7:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:support-core-utils:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:support-v4:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:leanback-v17:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:design:$rootProject.ext.supportLibraryVersion"
+    implementation "com.android.support:support-v13:$rootProject.ext.supportLibraryVersion"
+    implementation 'com.squareup.okhttp3:okhttp:3.11.0'
 }

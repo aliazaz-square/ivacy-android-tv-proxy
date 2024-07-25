@@ -43,7 +43,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            android:font='@{"Muli-Regular"}'
+            app:fontTypeface='@{"Muli-Regular"}'
             android:text="@{channel.code}"
             android:textSize="@dimen/small_font"  />
 
@@ -52,7 +52,7 @@
             android:id="@+id/tvChannelName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:font='@{"Muli-Regular"}'
+            app:fontTypeface='@{"Muli-Regular"}'
             android:text="@{channel.name}"
             android:layout_marginBottom="@dimen/small_margin"
 

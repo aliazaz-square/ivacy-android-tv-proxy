@@ -12,7 +12,7 @@
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:background="@drawable/white_dashed_round_btn"
-            android:font='@{"Muli-Light"}'
+            app:fontTypeface='@{"Muli-Light"}'
             android:gravity="top|center_horizontal"
             android:paddingBottom="@dimen/medium_margin"
             android:paddingLeft="@dimen/m_large_margin"
@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="$ 4.08"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:layout_gravity="center_vertical"
                 android:textColor="@android:color/black"
                 android:textSize="@dimen/medium_font"
@@ -64,7 +64,7 @@
                 android:text="@string/per_month"
                 android:textSize="@dimen/xm_medium_font"
                 android:layout_marginLeft="5dp"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:layout_gravity="center_vertical"/>
 
         </LinearLayout>
@@ -92,7 +92,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="@string/billed_usd"
                 android:textColor="#73ffffff"
                 android:textSize="@dimen/small_font" />
@@ -104,7 +104,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="2dp"
                 android:layout_marginTop="2dp"
-                android:font='@{"Muli-Light"}'
+                app:fontTypeface='@{"Muli-Light"}'
                 android:text="49.0"
                 android:textColor="#73ffffff"
                 android:textSize="@dimen/small_font" />

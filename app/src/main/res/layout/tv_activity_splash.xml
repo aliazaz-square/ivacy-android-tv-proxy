@@ -33,7 +33,7 @@
                     android:id="@+id/tvIvacy"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Bold"}'
+                    app:fontTypeface='@{"Muli-Bold"}'
                     android:text="@string/ivacy"
                     android:textAllCaps="true"
                     android:textColor="#2b2e35"
@@ -52,7 +52,7 @@
                     android:id="@+id/tvPMC"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/privacy_made_simple"
                     android:textColor="#575757"
                     android:textSize="@dimen/xm_large_font" />

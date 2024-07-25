@@ -9,7 +9,7 @@
         android:layout_height="wrap_content"
         android:textSize="@dimen/medium_font"
         android:textColor="#1e1e1e"
-        android:font='@{"Muli-Regular"}'
+        app:fontTypeface='@{"Muli-Regular"}'
         android:gravity="center_vertical"
         android:theme="@style/SCBSwitch"
         android:checkMark="?android:attr/listChoiceIndicatorSingle"

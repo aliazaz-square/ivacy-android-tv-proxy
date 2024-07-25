@@ -54,7 +54,7 @@
                         android:id="@+id/tvRegenerate"
                         android:layout_width="wrap_content"
                         android:layout_height="40dp"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="@string/regenerate_qr_code"
                         android:textColor="#000000"
                         android:visibility="gone"
@@ -76,7 +76,7 @@
                     android:id="@+id/lblDesc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:paddingLeft="@dimen/mid_margin"
                     android:paddingRight="@dimen/mid_margin"
                     android:text="@string/scan_qr_code"
@@ -125,7 +125,7 @@
                     android:paddingLeft="@dimen/mid_margin"
                     android:layout_marginTop="@dimen/large_margin"
                     android:background="@drawable/selecter_edittext"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:hint="@string/username"
                     android:paddingRight="@dimen/mid_margin"
                     android:layout_marginBottom="@dimen/small_margin"
@@ -151,7 +151,7 @@
                     android:singleLine="true"
                     android:layout_marginBottom="@dimen/small_margin"
                     android:gravity="center"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:textCursorDrawable="@drawable/color_cursor"
                     android:layout_marginLeft="@dimen/m_large_margin"
                     android:layout_marginRight="@dimen/m_large_margin"
@@ -164,7 +164,7 @@
                     android:layout_marginTop="@dimen/mid_margin"
                     android:background="@drawable/orange_btn_with_focused"
                     android:gravity="center"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:text="@string/login_now"
                     android:layout_marginRight="@dimen/large_margin"
                     android:layout_marginLeft="@dimen/large_margin"
@@ -183,7 +183,7 @@
                         android:id="@+id/tvForgetPass"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Light"}'
+                        app:fontTypeface='@{"Muli-Light"}'
                         android:text="@string/forget_password"
                         android:textColor="#575757"
                         android:paddingRight="@dimen/medium_margin"

@@ -225,7 +225,7 @@ public class LocalVpnService extends VpnService implements Runnable {
 
                 Intent disconnectVPN = new Intent(this, getClassLoader().loadClass(notificationConfigs.getNotificationDisconnectClass()));
                 disconnectVPN.setAction(ProxyManager.ACTION_STOP_SERVICE);
-                PendingIntent disconnectPendingIntent = PendingIntent.getActivity(this, 0, disconnectVPN, 0);
+                PendingIntent disconnectPendingIntent = PendingIntent.getActivity(this, 0, disconnectVPN, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                 nbuilder.addAction(notificationConfigs.getNotificationDisconnectIcon(),
                         notificationConfigs.getNotificationDisconnectText(), disconnectPendingIntent);
@@ -546,7 +546,7 @@ public class LocalVpnService extends VpnService implements Runnable {
         }
 
         Intent intent = new Intent(this, GrantPermissionsActivity.class);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent, 0);
+        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         builder.setConfigureIntent(pendingIntent);
 
         builder.setSession(ProxyConfig.Instance.getSessionName());

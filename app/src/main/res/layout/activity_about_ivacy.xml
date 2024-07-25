@@ -54,7 +54,7 @@
                     android:id="@+id/tvIvacy"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Bold"}'
+                    app:fontTypeface='@{"Muli-Bold"}'
                     android:text="@string/ivacy"
                     android:layout_marginTop="@dimen/medium_margin"
                     android:textAllCaps="true"
@@ -73,7 +73,7 @@
                     android:id="@+id/tvAboutDesc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:text="@string/about_desc"
                     android:gravity="center"
                     android:paddingLeft="@dimen/medium_margin"
@@ -111,7 +111,7 @@
                     android:layout_toRightOf="@+id/ivItemIcon"
                     android:layout_marginLeft="@dimen/m_large_margin"
                     android:text="@string/terms_and_condition"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:textColor="#000"
                     android:textSize="@dimen/small_font"
                     />
@@ -125,7 +125,7 @@
                     android:layout_alignParentRight="true"
                     android:layout_centerVertical="true"
                     android:padding="@dimen/medium_margin"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:layout_marginRight="@dimen/small_margin"
                     android:layout_marginBottom="@dimen/x_tiny_margin"
                     android:layout_marginLeft="@dimen/medium_margin"
@@ -156,7 +156,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginLeft="@dimen/m_large_margin"
                     android:text="@string/privacy_and_policy"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:textColor="#000"
                     android:textSize="@dimen/small_font"
                     />
@@ -171,7 +171,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginRight="@dimen/small_margin"
                     android:padding="@dimen/medium_margin"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:layout_marginBottom="@dimen/x_tiny_margin"
                     android:layout_marginLeft="@dimen/medium_margin"
                     android:textColor="#8c8f90"

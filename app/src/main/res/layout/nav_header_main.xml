@@ -38,7 +38,7 @@
                     android:id="@+id/tvUserId"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Regular"}'
+                    app:fontTypeface='@{"Muli-Regular"}'
                     android:text="asad.akhtar@gaditek.com"
                     android:textSize="@dimen/x_small_font" />
 
@@ -54,7 +54,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/x_small_font"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:text="@string/goto_profile" />
 
                     <TextView
@@ -62,7 +62,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/large_font"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:layout_marginBottom="@dimen/xm_tiny_margin"
                         android:layout_marginLeft="@dimen/medium_margin"
                         android:text="@string/arrow" />
@@ -99,7 +99,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:textSize="@dimen/x_small_font"
-                android:font='@{"Muli-Regular"}'
+                app:fontTypeface='@{"Muli-Regular"}'
                 android:gravity="center"
                 android:layout_marginTop="12dp"
                 android:textColor="#fff"

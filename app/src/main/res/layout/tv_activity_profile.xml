@@ -42,7 +42,7 @@
                     android:id="@+id/lblPremium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_marginBottom="@dimen/small_margin"
                     android:paddingRight="@dimen/m_large_margin"
                     android:focusable="false"
@@ -65,7 +65,7 @@
                         android:id="@+id/tvEmail"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:inputType="textEmailAddress"
                         android:focusable="false"
                         android:textSize="@dimen/large_font"
@@ -75,7 +75,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/email_address"
-                        android:font='@{"Muli-Regular"}'
+                        app:fontTypeface='@{"Muli-Regular"}'
                         android:textSize="@dimen/medium_font"
                         android:focusable="false"
                         android:paddingBottom="@dimen/small_margin"
@@ -110,7 +110,7 @@
                                     android:layout_width="0dp"
                                     android:layout_weight="1.0"
                                     android:layout_height="wrap_content"
-                                    android:font='@{"Muli-Regular"}'
+                                    app:fontTypeface='@{"Muli-Regular"}'
                                     android:layout_marginTop="@dimen/tiny_margin"
                                     android:focusable="false"
                                     android:inputType="textPassword"
@@ -122,7 +122,7 @@
                                     android:layout_width="0dp"
                                     android:layout_weight="1.0"
                                     android:layout_height="wrap_content"
-                                    android:font='@{"Muli-Regular"}'
+                                    app:fontTypeface='@{"Muli-Regular"}'
                                     android:gravity="right"
                                     android:focusable="false"
                                     android:layout_marginTop="@dimen/tiny_margin"
@@ -135,7 +135,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:font='@{"Muli-Regular"}'
+                                app:fontTypeface='@{"Muli-Regular"}'
                                 android:text="@string/password"
                                 android:focusable="false"
                                 android:textSize="@dimen/medium_font"
@@ -154,7 +154,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/account_status"
-                    android:font='@{"Muli-Light"}'
+                    app:fontTypeface='@{"Muli-Light"}'
                     android:layout_marginBottom="@dimen/small_margin"
                     android:layout_marginTop="@dimen/medium_margin"
                     android:paddingRight="@dimen/m_large_margin"
@@ -205,7 +205,7 @@
                                     android:layout_weight="1.0"
                                     android:text="@string/lbl_plan"
                                     android:layout_height="wrap_content"
-                                    android:font='@{"Muli-Regular"}'
+                                    app:fontTypeface='@{"Muli-Regular"}'
                                     android:layout_marginTop="@dimen/tiny_margin"
                                     android:textSize="@dimen/large_font"
                                     android:focusable="false"
@@ -218,7 +218,7 @@
                                     android:layout_width="0dp"
                                     android:layout_weight="1.0"
                                     android:layout_height="wrap_content"
-                                    android:font='@{"Muli-Regular"}'
+                                    app:fontTypeface='@{"Muli-Regular"}'
                                     android:gravity="right"
                                     android:focusable="false"
                                     android:layout_marginTop="@dimen/tiny_margin"
@@ -260,7 +260,7 @@
                                     android:layout_weight="1.0"
                                     android:text="@string/expiry_date"
                                     android:layout_height="wrap_content"
-                                    android:font='@{"Muli-Regular"}'
+                                    app:fontTypeface='@{"Muli-Regular"}'
                                     android:layout_marginTop="@dimen/tiny_margin"
                                     android:textSize="@dimen/large_font"
                                     android:focusable="false"
@@ -271,7 +271,7 @@
                                     android:layout_width="0dp"
                                     android:layout_weight="1.0"
                                     android:layout_height="wrap_content"
-                                    android:font='@{"Muli-Regular"}'
+                                    app:fontTypeface='@{"Muli-Regular"}'
                                     android:gravity="right"
                                     android:focusable="false"
                                     android:layout_marginTop="@dimen/tiny_margin"
@@ -295,7 +295,7 @@
                     android:background="@drawable/orange_btn_with_focused"
                     android:gravity="center"
                     android:layout_gravity="left"
-                    android:font='@{"Muli-Bold"}'
+                    app:fontTypeface='@{"Muli-Bold"}'
                     android:text="@string/log_out"
                     android:layout_marginBottom="@dimen/medium_margin"
                     android:layout_marginRight="@dimen/large_margin"

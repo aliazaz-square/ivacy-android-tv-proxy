@@ -97,9 +97,13 @@ public class MixPanelHelper {
 //        AppController.getInstance().getMixpanelAPI()
 //                .getPeople().initPushHandling("1030884229546");
 
-        if (!TextUtils.isEmpty(Utilities.getSaveData(AppController.getInstance(), Constants.DEVICE_TOKEN))) {
+        /*if (!TextUtils.isEmpty(Utilities.getSaveData(AppController.getInstance(), Constants.DEVICE_TOKEN))) {
             AppController.getInstance().getMixpanelAPI()
                     .getPeople().setPushRegistrationId(Utilities.getSaveData(AppController.getInstance(), Constants.DEVICE_TOKEN));
+        }*/
+        if (!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
+            AppController.getInstance().getMixpanelAPI()
+                    .getPeople().set("$email", ConnectionProfile.getConnectingProfile().getEmail());
         }
 
         Utilities.saveBoolean(
