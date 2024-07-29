@@ -7,11 +7,11 @@ import androidx.annotation.NonNull;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.EventsBean;
-import com.datalayermodule.models.failovers.FailoverModel;
 import com.ivacy.data.models.Header;
 import com.ivacy.data.models.Server;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
+import com.ivacy.data.retrofitResponses.CutOffModel;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
 import com.ivacy.data.retrofitResponses.IpToLocationResponse;
@@ -19,8 +19,6 @@ import com.ivacy.data.retrofitResponses.MessageResponse;
 import com.ivacy.data.retrofitResponses.ProductPlanResponse;
 import com.ivacy.data.retrofitResponses.PskModel;
 import com.ivacy.data.retrofitResponses.QRCodeVerificationStatusResponse;
-import com.ivacy.data.retrofitResponses.ServerResponse;
-import com.ivacy.data.retrofitResponses.SmartConnectResponse;
 import com.ivacy.data.retrofitResponses.UserResponse;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 
@@ -75,5 +73,7 @@ public interface RemoteDataInterface {
     void captureQRCode(String sQRCode, String sAppVersion, String sDeviceToken, ProgressDialog progress, @NonNull GeneralCallback<Header> callback);
 
     void getQRCodeVerificationStatus(String sQRCode, @NonNull GeneralCallback<QRCodeVerificationStatusResponse> callback);
+
+    void getCutOffAnnouncement(String clientId, String suuid, ProgressDialog progress, @NonNull GeneralCallback<CutOffModel> callback);
 
 }

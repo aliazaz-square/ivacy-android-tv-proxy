@@ -162,6 +162,12 @@ public class Utilities {
         }
     }
 
+    public static void setObjectToSharedPreferences(Context context, Object value){
+        SharedPreferences sp = context.getApplicationContext().getSharedPreferences(context.getPackageName(),
+                Context.MODE_PRIVATE);
+        sp.edit().putString(value.getClass().getSimpleName(), new Gson().toJson(value)).apply();
+    }
+
     public static void saveBoolean(Context context, String key, boolean value) {
         SharedPreferences sp = context.getApplicationContext().getSharedPreferences(context.getPackageName(),
                 Context.MODE_PRIVATE);
@@ -210,6 +216,16 @@ public class Utilities {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    public <T> T getObjectFromSharedPreferences(Context context, Class<T> value) {
+        SharedPreferences sp = context.getApplicationContext().getSharedPreferences(context.getPackageName(),
+                Context.MODE_PRIVATE);
+        String data = sp.getString(value.getSimpleName(), "");
+        if (!data.isEmpty() && !data.isBlank()) {
+            return new Gson().fromJson(data, value);
+        }
+        return null;
     }
 
     public static boolean getSavedBoolean(Context context, String key) {

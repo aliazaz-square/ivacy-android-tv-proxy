@@ -10,11 +10,9 @@ import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
-import com.datalayermodule.db.dbModels.channels.ChannelsRepository;
 import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.EventsBean;
-import com.datalayermodule.models.failovers.FailoverModel;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.ivacy.AppController;
@@ -26,6 +24,8 @@ import com.ivacy.data.models.Server;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
+import com.ivacy.data.retrofitResponses.CutOffModel;
+import com.ivacy.data.retrofitResponses.CutOffModelResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
 import com.ivacy.data.retrofitResponses.IpToLocationResponse;
@@ -40,7 +40,6 @@ import com.ivacy.data.source.IvacyApi;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.ui.Constants;
 
-import java.io.File;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -58,6 +57,7 @@ import retrofit2.Response;
 
 public class RemoteDataSource implements RemoteDataInterface {
     public static final String PRM_CLIENT_ID = "iClientId";
+    public static final String PRM_SUUID = "sUuid";
     public static final String PRM_DEVICE_TYPE = "sDeviceType";
     public static final String PRM_LOCALE = "sLocale";
     public static final String PRM_SIGNATURE = "sSignature";
@@ -1297,6 +1297,62 @@ public class RemoteDataSource implements RemoteDataInterface {
             e.printStackTrace();
         }
         return "";
+    }
+
+    @Override
+    public void getCutOffAnnouncement(String clientId, String suuid, final ProgressDialog progress, @NonNull final GeneralCallback<CutOffModel> callback) {
+
+        if (!Utilities.connection(context) || !isNetworkConnected()) {
+            try {
+                if (progress != null) {
+                    progress.dismiss();
+                }
+            } catch (Exception e) {
+
+            }
+            try {
+                Utilities.toast(context, context.getString(R.string.connect_internet_message));
+            } catch (Exception e) {
+
+            }
+            callback.onNetworkError(context.getString(R.string.connect_internet_message));
+            return;
+        }
+
+        HashMap<String, String> params = new HashMap<>();
+        params.put(PRM_CLIENT_ID, clientId);
+        params.put(PRM_SUUID, suuid);
+        mApi.getCutOffAnnouncement(mApiUrls.getCutoffEndpoint(), getGeneralParams(params)).enqueue(new Callback<CutOffModelResponse>() {
+            @Override
+            public void onResponse(Call<CutOffModelResponse> call, Response<CutOffModelResponse> response) {
+                try {
+                    if (progress != null) {
+                        progress.dismiss();
+                    }
+                } catch (Exception e) {
+
+                }
+                if (response.isSuccessful()) {
+                    if (response.body()!=null && response.body().getHeader()!=null) {
+                        if (response.body().getHeader().getCode() == 1)
+                            callback.onSuccess(response.body().getBody());
+                        else callback.onError(response.body().getHeader().getMessage());
+                    }else{
+                        callback.onError(API_FAIL_ERROR);
+                    }
+                } else {
+                    callback.onError(API_FAIL_ERROR);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<CutOffModelResponse> call, Throwable t) {
+                if (progress != null) {
+                    progress.dismiss();
+                }
+                callback.onNetworkError(t.getMessage());
+            }
+        });
     }
 
 }

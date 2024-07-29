@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.MenuItem;
 import android.view.View;
 
 import androidx.appcompat.app.ActionBar;
@@ -26,9 +25,9 @@ import com.ivacy.common.StopWatch;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.common.mixpanel.MixpanelValidator;
+import com.ivacy.data.retrofitResponses.CutOffResultantModel;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.databinding.TvActivityMainBinding;
-import com.ivacy.ui.ConnectionProfile;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.main.MainActivityContract;
 import com.ivacy.ui.main.MainActivityPresenter;
@@ -36,7 +35,6 @@ import com.squareup.picasso.Picasso;
 
 import java.net.NetworkInterface;
 import java.net.SocketException;
-import java.util.Calendar;
 import java.util.Collections;
 
 import javax.inject.Inject;
@@ -129,6 +127,9 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
         onClickInit();
 
+        //Cutoff banner working
+        callCutOffAPI();
+        getCutOffBannerFromStorage();
     }
 
     @Override
@@ -451,6 +452,19 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
         }
 
         return false;
+    }
+
+    public void callCutOffAPI(){
+        mTvPresenter.callCutOffAPI();
+    }
+
+    public void getCutOffBannerFromStorage(){
+        mTvPresenter.getCutOffBannerFromStorage();
+    }
+
+    @Override
+    public void callCutOffBanner(CutOffResultantModel cutOffModel) {
+
     }
 
 }

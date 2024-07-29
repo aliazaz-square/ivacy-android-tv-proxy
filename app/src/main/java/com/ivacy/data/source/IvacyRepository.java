@@ -1,7 +1,6 @@
 package com.ivacy.data.source;
 
 import android.app.ProgressDialog;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -13,6 +12,7 @@ import com.ivacy.data.models.Header;
 import com.ivacy.data.models.Server;
 import com.ivacy.data.models.UserModel;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
+import com.ivacy.data.retrofitResponses.CutOffModel;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
 import com.ivacy.data.retrofitResponses.IpToLocationResponse;
@@ -162,6 +162,11 @@ public class IvacyRepository implements RemoteDataInterface {
     @Override
     public void getQRCodeVerificationStatus(String sQRCode, @NonNull GeneralCallback<QRCodeVerificationStatusResponse> callback) {
         mRemoteDataSource.getQRCodeVerificationStatus(sQRCode, callback);
+    }
+
+    @Override
+    public void getCutOffAnnouncement(String clientId, String suuid, ProgressDialog progress, @NonNull GeneralCallback<CutOffModel> callback) {
+        mRemoteDataSource.getCutOffAnnouncement(clientId, suuid, progress, callback);
     }
 
     @Override

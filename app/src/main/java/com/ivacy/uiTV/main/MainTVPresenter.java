@@ -1,5 +1,7 @@
 package com.ivacy.uiTV.main;
 
+import static com.ivacy.inappUtils.UtilsKt.convertIntoDate;
+
 import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -28,8 +30,10 @@ import com.ivacy.ConnectionDetails;
 import com.ivacy.R;
 import com.ivacy.common.StopWatch;
 import com.ivacy.common.Utilities;
+import com.ivacy.common.activities.BaseActionBarActivity;
 import com.ivacy.common.animation.RotateAnimation;
-import com.ivacy.data.models.Server;
+import com.ivacy.data.retrofitResponses.CutOffModel;
+import com.ivacy.data.retrofitResponses.CutOffResultantModel;
 import com.ivacy.data.source.IvacyRepository;
 import com.ivacy.data.source.callbacks.GeneralCallback;
 import com.ivacy.data.source.remote.RemoteDataSource;
@@ -52,14 +56,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONException;
 
-import java.net.NetworkInterface;
-import java.net.SocketException;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.UUID;
 
 import br.com.zbra.androidlinq.Linq;
@@ -78,7 +78,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     final String CONNECTED_NOTIFICATION_CHANNEL_ID = "connected_notify_001";
     final int CONNECTED_NOTIFICATION_ID = 1001;
     boolean disableConnectButton = false;
-    Activity activity;
+    BaseActionBarActivity activity;
     IvacyRepository repository;
     int connectionAttempts = 0;
     boolean isUTCShownToUser = false;
@@ -910,4 +910,87 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     public void onPacketReceived(@NonNull String overallReceived, @NonNull String overallSent, @NonNull String bytesReceived, @NonNull String bytesSent) {
 
     }
+
+
+    @Override
+    public void callCutOffAPI() {
+        if (activity.progressDailog != null && !activity.isFinishing()) {
+            activity.progressDailog.show();
+        }
+
+        String clientId = Utilities.getSaveData(activity, Constants.CLIENT_ID);
+        repository.getCutOffAnnouncement(
+                clientId,
+                ConnectionProfile.getConnectingProfile().getUuid(),
+                activity.progressDailog,
+                new GeneralCallback<CutOffModel>(){
+
+                    @Override
+                    public void onError(String message) {
+                        Log.e("response-ee", message );
+
+                    }
+
+                    @Override
+                    public void onError(int code, String message) {
+                        Log.e("response-e", message );
+
+                    }
+
+                    @Override
+                    public void onNetworkError(String message) {
+                        Log.e("response-n", message );
+                    }
+
+                    @Override
+                    public void onSuccess(CutOffModel responseObject) {
+                        Log.e("response-s", responseObject.getPreCutOffDateTime().toString() );
+                        Date currentTime = new Date();
+                        Date preCutOffTime = convertIntoDate(responseObject.getPreCutOffDateTime());
+                        Date postCutOffTime = convertIntoDate(responseObject.getPostCutOffDateTime());
+
+                        if (currentTime.after(postCutOffTime) || currentTime.equals(postCutOffTime)) {
+                            CutOffResultantModel updatedCutOffModel = getUpdatedCutOffModel(
+                                    true,
+                                    com.datalayermodule.common.Constants.CUTOFF_ANNOUNCEMENT_TYPE.POST_CUTOFF,
+                                    responseObject
+                            );
+                            notifyUpdatedCutOffModel(updatedCutOffModel);
+                        } else if (currentTime.after(preCutOffTime) || currentTime.equals(preCutOffTime)) {
+                            CutOffResultantModel updatedCutOffModel = getUpdatedCutOffModel(
+                                    true,
+                                    com.datalayermodule.common.Constants.CUTOFF_ANNOUNCEMENT_TYPE.PRE_CUTOFF,
+                                    responseObject
+                            );
+                            notifyUpdatedCutOffModel(updatedCutOffModel);
+                        }
+                    }
+                }
+        );
+    }
+
+    @Override
+    public void getCutOffBannerFromStorage() {
+
+    }
+
+    private CutOffResultantModel getUpdatedCutOffModel(
+            boolean showCutOffBanner,
+            com.datalayermodule.common.Constants.CUTOFF_ANNOUNCEMENT_TYPE cutoffAnnouncementType,
+            CutOffModel cutOffModel
+    ) {
+        return new CutOffResultantModel(
+                showCutOffBanner,
+                cutOffModel.getConnectionCount(),
+                cutOffModel.getMemberAreaUrl(),
+                cutoffAnnouncementType
+        );
+    }
+
+    private void notifyUpdatedCutOffModel(CutOffResultantModel updatedCutOffModel){
+        Utilities.setObjectToSharedPreferences(activity,updatedCutOffModel);
+        Utilities.saveInt(activity, Constants.CUTOFF_CONNECTION_COUNT, updatedCutOffModel.getConnectionCount());
+        mView.callCutOffBanner(updatedCutOffModel);
+    }
+
 }

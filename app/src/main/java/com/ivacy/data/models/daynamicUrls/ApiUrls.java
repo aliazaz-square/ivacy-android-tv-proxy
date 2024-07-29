@@ -10,7 +10,7 @@ import com.ivacy.ui.Constants;
 public class ApiUrls {
 
     String base_url = "https://apiv3.ivacy.com/",
-            base_url_old ="https://apiv2.ivacy.com/",
+            base_url_old = "https://apiv2.ivacy.com/",
             user_registerDevice = "registerDevice",
             user_login = "login",
             user_signup = "signUp",
@@ -21,23 +21,24 @@ public class ApiUrls {
             password_forgotPassword = "forgotPassword",
             notification_getJson = "sendPushNotification",
             notification_checkForUpdate = "checkForUpdate",
-            home_getAllData =  "getAllData",
+            home_getAllData = "getAllData",
             home_createTicketInZendesk = "createTicketInZendesk",
             home_generatePsk = "generatePsk",
             home_getHelpContent = "getHelpContentForApp",
             feedback_requestChannel = "requestChannel",
             feedback_appFeedback = "captureSurvey",
             capture_qrcode = "captureQRCode",
-            verify_qrcode =  "verifyQRCode",
-            insertEmailForVerification =   "insertEmailForVerification",
-            getVerificationStatus =   "getVerificationStatus",
-            verify_email =   "verifyEmail",
-            getQRCodeVerificationStatus =   "getQRCodeVerificationStatus",
-            home_getAllChannels =  "proxy/v1/channels",
-            home_getAllCountries =  "proxy/v1/countries",
-            home_getServer =  "proxy/v1/server",
-            home_getChannelServer =  "proxy/v1/netflix",
-            home_getMixpanelEvents =  "mixpanel/events";
+            verify_qrcode = "verifyQRCode",
+            insertEmailForVerification = "insertEmailForVerification",
+            getVerificationStatus = "getVerificationStatus",
+            verify_email = "verifyEmail",
+            getQRCodeVerificationStatus = "getQRCodeVerificationStatus",
+            home_getAllChannels = "proxy/v1/channels",
+            home_getAllCountries = "proxy/v1/countries",
+            home_getServer = "proxy/v1/server",
+            home_getChannelServer = "proxy/v1/netflix",
+            home_getMixpanelEvents = "mixpanel/events",
+            cutoff_endpoint = "getCutOffTime";
 
 
     private static ApiUrls instance;
@@ -146,5 +147,9 @@ public class ApiUrls {
 
     public String getHome_getMixpanelEvents() {
         return home_getMixpanelEvents;
+    }
+
+    public String getCutoffEndpoint() {
+        return cutoff_endpoint;
     }
 }

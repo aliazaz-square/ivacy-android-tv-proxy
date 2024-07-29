@@ -118,4 +118,7 @@ public final class Constants {
 
     public static final String CONNECTED_START_TIME = "connectedStartTime";
 
+    public static final String SERVER_DATE_FORMAT = "yyyy-MM-dd hh:mm:ss";
+    public static final String CUTOFF_CONNECTION_COUNT = "CUTOFF_CONNECTION_COUNT";
+
 }

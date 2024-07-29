@@ -6,6 +6,7 @@ import com.datalayermodule.models.ChannelsBean;
 import com.datalayermodule.models.CountriesBean;
 import com.datalayermodule.models.EventsBean;
 import com.ivacy.data.retrofitResponses.CheckUpdateResponse;
+import com.ivacy.data.retrofitResponses.CutOffModelResponse;
 import com.ivacy.data.retrofitResponses.GuidResponse;
 import com.ivacy.data.retrofitResponses.HelpContentResponse;
 import com.ivacy.data.retrofitResponses.MessageResponse;
@@ -126,5 +127,9 @@ public interface IvacyApi {
     @FormUrlEncoded
     @POST
     Call<QRCodeVerificationStatusResponse> getQRCodeVerificationStatus(@Url String url, @FieldMap Map<String, String> params);
+
+    @Keep
+    @GET
+    Call<CutOffModelResponse> getCutOffAnnouncement(@Url String url, @QueryMap Map<String, String> params);
 
 }
