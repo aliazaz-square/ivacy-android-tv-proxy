@@ -136,6 +136,10 @@
             android:name="com.google.android.gms.analytics.globalConfigResource"
             android:resource="@xml/analytics_tracker" />
 
+        <meta-data
+            android:name="com.google.android.play.billingclient.version"
+            android:value="5.2.1" />
+
         <receiver
             android:name="com.google.android.gms.analytics.AnalyticsReceiver"
             android:enabled="true">

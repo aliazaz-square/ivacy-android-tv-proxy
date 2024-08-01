@@ -9,7 +9,6 @@ import android.app.Activity;
 import android.app.Service;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
-import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.multidex.MultiDex;
@@ -19,10 +18,8 @@ import com.google.android.gms.analytics.GoogleAnalytics;
 import com.google.android.gms.analytics.Tracker;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.ivacy.common.Common;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.mixpanel.MixPanelHelper;
-import com.ivacy.common.mixpanel.MixpanelValidator;
 import com.ivacy.data.models.daynamicUrls.ApiUrls;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
 import com.ivacy.data.source.ApiUrlRequest;
@@ -62,7 +59,7 @@ public class AppController extends MultiDexApplication {
     }
 
     public static AppController get(Service service) {
-        return (AppController)service.getApplication();
+        return (AppController) service.getApplication();
     }
 
     public static AppController getInstance() {
@@ -91,8 +88,13 @@ public class AppController extends MultiDexApplication {
             getDefaultTracker();
 
             if (BuildConfig.DEBUG) {
-                Timber.plant(new Timber.DebugTree());
-            }else{
+                Timber.plant(new Timber.DebugTree() {
+                    @Override
+                    protected String createStackElementTag(StackTraceElement element) {
+                        return super.createStackElementTag(element) + " | " + element.getLineNumber();
+                    }
+                });
+            } else {
 //                Fabric.with(this, new Crashlytics());
 //
 //                if(!TextUtils.isEmpty(ConnectionProfile.getConnectingProfile().getEmail())) {
@@ -117,7 +119,7 @@ public class AppController extends MultiDexApplication {
 
                 @Override
                 public void onSuccess(String response) {
-                    if(response!=null) {
+                    if (response != null) {
                         try {
                             ApiUrls apiUrls = Utilities.getObjectFromGSON(response, ApiUrls.class);
 
@@ -126,7 +128,7 @@ public class AppController extends MultiDexApplication {
                             component = DaggerAppComponent.builder()
                                     .applicationModule(new ApplicationModule(getApplicationContext()))
                                     .ivacyNetworkModule(new IvacyNetworkModule(apiUrls.getBaseUrl())).build();
-                        }catch (Exception e){
+                        } catch (Exception e) {
                             e.printStackTrace();
                         }
                     }
@@ -143,17 +145,17 @@ public class AppController extends MultiDexApplication {
             new ApiUrlRequest().getFeedbackPolicy(new ApiUrlRequest.ApiRequestInterface() {
                 @Override
                 public void onStart() {
-                    Log.e("onstart","onstart1");
+                    Log.e("onstart", "onstart1");
                 }
 
                 @Override
                 public void onSuccess(String response) {
-                    if(response!=null) {
-                        try{
+                    if (response != null) {
+                        try {
                             Utilities.saveData(getApplicationContext(), Constants.FEEDBACK_POLICY, response);
                             FeedbackPolicyResponse feedbackPolicyResponse = Utilities.getObjectFromGSON(response, FeedbackPolicyResponse.class);
-                            FeedbackPolicyResponse.setInstance(getApplicationContext(),feedbackPolicyResponse);
-                        }catch (Exception e){
+                            FeedbackPolicyResponse.setInstance(getApplicationContext(), feedbackPolicyResponse);
+                        } catch (Exception e) {
                             e.printStackTrace();
                         }
                     }
@@ -162,15 +164,14 @@ public class AppController extends MultiDexApplication {
 
                 @Override
                 public void onFail(String error) {
-                    Log.e("onerror",error+"1");
+                    Log.e("onerror", error + "1");
                 }
             });
 
 
-
-        }catch (Exception  e){
+        } catch (Exception e) {
             //e.printStackTrace();
-            Log.e(TAG, e.getMessage() );
+            Log.e(TAG, e.getMessage());
         }
 
     }
