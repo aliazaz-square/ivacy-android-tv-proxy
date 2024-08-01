@@ -44,6 +44,9 @@ public class AppController extends MultiDexApplication {
 
     private Tracker mTracker;
 
+    //Connection count
+    public static Integer totalConnectionCount = 0;
+
 
     synchronized public Tracker getDefaultTracker() {
         if (mTracker == null) {

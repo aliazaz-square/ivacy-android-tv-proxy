@@ -252,16 +252,24 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="select_country">Select Country</string>
     <string name="select_channel">Select Channel</string>
     <string name="scan_qr_code">Open the Ivacy app on your phone and scan the QR code\n for quick access</string>
+    <string name="cutoff_scan_qr_code">Scan the QR code and migrate to PureVPN.</string>
     <string name="start_streaming">Start Streaming</string>
     <string name="anonymous">Anonymous</string>
     <string name="plan_upgrade_mesg">Kindly Upgrade Your VPN Plan</string>
     <string name="after_connected_message">Secure Streaming Now Enabled</string>
-    <string name="copyright_tv">© 2006 - 2020</string>
+    <string name="copyright_tv">© 2006 - 2024</string>
     <string name="ivacy_url_tv">www.ivacy.com</string>
     <string name="non_premium_user_message">You must be a Premium user to use Ivacy TV app. Become a premium user www.ivacy.com/order</string>
     <string name="regenerate_qr_code">Retry</string>
     <string name="qr_code_expired">QR Code Expired</string>
 
     <string name="permission_denied">Permission Denied</string>
+
+    <string name="pre_announcement_title">Ivacy is now powered by PureVPN!</string>
+    <string name="pre_announcement_body">Get enhanced security and a wider range of features with your current Ivacy subscription.</string>
+    <string name="pre_announcement_btn_txt">EXPLORE</string>
+    <string name="post_announcement_body"><![CDATA[The Ivacy app expires in 45 days. Upgrade to PureVPN for continued service & better security.]]></string>
+    <string name="post_announcement_title">Important Update Required!</string>
+    <string name="post_announcement_btn_txt">Get PureVPN Now</string>
 
 </resources>

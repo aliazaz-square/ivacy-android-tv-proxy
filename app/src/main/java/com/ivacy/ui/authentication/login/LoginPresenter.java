@@ -301,7 +301,7 @@ public class LoginPresenter implements LoginContract.Presenter {
         try {
             qrCode = prefix + getQrCode(dateTime, String.valueOf(randSeed));
             Version currentVersion = new Version(Utilities.getAppVersion(mTvActivity));
-            mView.setQRImageToImageView(TextToImageEncode(qrCode));
+            mView.setQRImageToImageView(Utilities.TextToImageEncode(mTvActivity, 500, qrCode));
             sendQrCodeToServer(currentVersion.get());
             qrCOdeVerficationCount = 0;
             successfulLogin = false;
@@ -474,6 +474,10 @@ public class LoginPresenter implements LoginContract.Presenter {
 
     }
 
+
+    /*
+    * QR Code
+    * */
     private void sendQrCodeToServer(final String version){
         if (!Utilities.connection(mTvActivity) || !Utilities.isNetworkConnected()) {
             Utilities.toast(mTvActivity, mTvActivity.getString(R.string.connect_internet_message));
@@ -588,41 +592,5 @@ public class LoginPresenter implements LoginContract.Presenter {
             e.printStackTrace();
         }
         return "";
-    }
-
-    public final static int QRcodeWidth = 500 ;
-
-    private Bitmap TextToImageEncode(String Value) throws WriterException {
-        BitMatrix bitMatrix;
-        try {
-            bitMatrix = new MultiFormatWriter().encode(
-                    Value,
-                    BarcodeFormat.DATA_MATRIX.QR_CODE,
-                    QRcodeWidth, QRcodeWidth, null
-            );
-
-        } catch (IllegalArgumentException Illegalargumentexception) {
-
-            return null;
-        }
-        int bitMatrixWidth = bitMatrix.getWidth();
-
-        int bitMatrixHeight = bitMatrix.getHeight();
-
-        int[] pixels = new int[bitMatrixWidth * bitMatrixHeight];
-
-        for (int y = 0; y < bitMatrixHeight; y++) {
-            int offset = y * bitMatrixWidth;
-
-            for (int x = 0; x < bitMatrixWidth; x++) {
-
-                pixels[offset + x] = bitMatrix.get(x, y) ?
-                        mTvActivity.getResources().getColor(R.color.black):mTvActivity.getResources().getColor(R.color.white);
-            }
-        }
-        Bitmap bitmap = Bitmap.createBitmap(bitMatrixWidth, bitMatrixHeight, Bitmap.Config.ARGB_4444);
-
-        bitmap.setPixels(pixels, 0, 500, 0, 0, bitMatrixWidth, bitMatrixHeight);
-        return bitmap;
     }
 }

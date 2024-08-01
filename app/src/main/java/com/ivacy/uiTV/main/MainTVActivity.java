@@ -21,6 +21,7 @@ import com.google.android.gms.analytics.Tracker;
 import com.ivacy.AppController;
 import com.ivacy.ConnectionDetails;
 import com.ivacy.R;
+import com.ivacy.common.GenericDialog;
 import com.ivacy.common.StopWatch;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.activities.BaseActionBarActivity;
@@ -31,6 +32,7 @@ import com.ivacy.databinding.TvActivityMainBinding;
 import com.ivacy.ui.Constants;
 import com.ivacy.ui.main.MainActivityContract;
 import com.ivacy.ui.main.MainActivityPresenter;
+import com.purevpn.proxy.ProxyManager;
 import com.squareup.picasso.Picasso;
 
 import java.net.NetworkInterface;
@@ -38,6 +40,9 @@ import java.net.SocketException;
 import java.util.Collections;
 
 import javax.inject.Inject;
+
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
 
 /**
  * Created by asad on 1/23/18.
@@ -94,6 +99,7 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this, R.layout.tv_activity_main);
+        Utilities.saveBoolean(getApplicationContext(), Constants.APP_OPEN, false);
 
         if (ISFIRETVSTICK || isAmazonDevice) {
             binding.iAppBar.contentMain.rlBg.setBackgroundResource(R.drawable.bg_1080);
@@ -129,12 +135,12 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
         //Cutoff banner working
         callCutOffAPI();
-        getCutOffBannerFromStorage();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        getCutOffBannerFromStorage();
         //using tracker variable to set Screen Name
         mTracker.setScreenName(getClass().getName());
         //sending the screen to analytics using ScreenViewBuilder() method
@@ -454,17 +460,30 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
         return false;
     }
 
-    public void callCutOffAPI(){
+    public void callCutOffAPI() {
         mTvPresenter.callCutOffAPI();
     }
 
-    public void getCutOffBannerFromStorage(){
+    public void getCutOffBannerFromStorage() {
         mTvPresenter.getCutOffBannerFromStorage();
     }
 
     @Override
     public void callCutOffBanner(CutOffResultantModel cutOffModel) {
+        if (cutOffModel.getType() == com.datalayermodule.common.Constants.CUTOFF_ANNOUNCEMENT_TYPE.POST_CUTOFF &&
+                (
+                        ProxyManager.INSTANCE.isConnected() ||
+                                connectionButtonState == ConnectionButtonState.CONNECTED ||
+                                connectionButtonState == ConnectionButtonState.CONNECTING)
+        )
+            ProxyManager.INSTANCE.disconnect(getApplicationContext());
 
+        GenericDialog.INSTANCE.showAnnouncementAlertDialog(this, cutOffModel.getType(), () -> {
+            GenericDialog.INSTANCE.showCutOffAnnouncementAlertDialog(
+                    MainTVActivity.this,
+                    cutOffModel.getType(),
+                    cutOffModel.getMemberAreaUrl());
+            return null;
+        });
     }
-
 }

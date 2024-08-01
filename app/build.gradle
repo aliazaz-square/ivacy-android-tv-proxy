@@ -36,8 +36,8 @@ android {
         applicationId "com.ivacy"
         minSdkVersion 22
         targetSdkVersion 33
-        versionCode 34
-        versionName "5.0.8"
+        versionCode 35
+        versionName "5.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
     }
@@ -116,8 +116,8 @@ android {
             applicationId "com.ivacy.androidtv.vpn.proxy"
             minSdkVersion 22
             targetSdkVersion 33
-            versionCode 11
-            versionName "2.0.1"
+            versionCode 12
+            versionName "2.1.0"
             testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
             multiDexEnabled true
         }
@@ -290,6 +290,9 @@ dependencies {
     implementation 'com.github.zbra-solutions:android-linq:1.1.0'
 
     //implementation 'com.google.firebase:firebase-crashlytics:17.2.2'
+
+    //Browser
+    implementation "androidx.browser:browser:$rootProject.ext.browserVersion"
 
 }
 

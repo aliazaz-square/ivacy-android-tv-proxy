@@ -38,7 +38,8 @@
     <color name="orange_color">#F27624</color>
     <color name="green_color">#007f00</color>
 
-
+    <color name="btn_color">#FF8839</color>
+    <color name="body_text_color">#8B8B8B</color>
 
 
 </resources>

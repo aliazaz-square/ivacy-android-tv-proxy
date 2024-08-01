@@ -184,7 +184,7 @@ public class LocalVpnService extends VpnService implements Runnable {
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
         intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         return PendingIntent.getActivity(context, 1000001, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private void startAsForegroundService(String contentText) {

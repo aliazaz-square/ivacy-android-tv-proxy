@@ -14,6 +14,7 @@ import com.datalayermodule.models.EventsBean;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.common.Common;
+import com.ivacy.common.LOCAL_FILENAME;
 import com.ivacy.common.Utilities;
 import com.ivacy.common.Version;
 import com.ivacy.common.activities.BaseActionBarActivity;
@@ -49,36 +50,22 @@ import java.io.InputStream;
 
 public class SplashActivityPresenter implements SplashActivityContract.Presenter {
 
-    public enum LOCAL_FILENAME {
-        CHANNELS("channels.json"),
-        COUNTRIES("countries.json"),
-        EVENTS("events.json");
-
-        private String name;
-
-        LOCAL_FILENAME(String name) {
-            this.name = name;
-        }
-
-        public String getName() {
-            return name;
-        }
-    }
-
     private final SplashActivityContract.View mView;
     IvacyRepository ivacyRepository;
     BaseActionBarActivity baseActivity;
     Activity activity;
     private ActivitySplashBinding binding;
     private TvActivitySplashBinding tvBinding;
+    Context applicationContext;
 
 
-    public SplashActivityPresenter(SplashActivityContract.View mView, SplashTVActivity tvActivity, TvActivitySplashBinding tvBinding, IvacyRepository ivacyRepository) {
+    public SplashActivityPresenter(Context applicationContext, SplashActivityContract.View mView, SplashTVActivity tvActivity, TvActivitySplashBinding tvBinding, IvacyRepository ivacyRepository) {
         this.mView = mView;
         this.activity = tvActivity;
         this.ivacyRepository = ivacyRepository;
         this.tvBinding = tvBinding;
         baseActivity = tvActivity;
+        this.applicationContext = applicationContext;
     }
 
     @Override
@@ -116,7 +103,6 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
     @Override
     public void getAllDataDBPopulate(final Context context, final boolean tv) {
-
         if(IvacyNetworkModule.okHttpClient!=null){
             try {
                 IvacyNetworkModule.okHttpClient.connectionPool().evictAll();
@@ -125,10 +111,9 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             }
         }
 
-        copyAssetFileIfExist(context, LOCAL_FILENAME.EVENTS.getName());
-        copyAssetFileIfExist(context, LOCAL_FILENAME.COUNTRIES.getName());
-        copyAssetFileIfExist(context, LOCAL_FILENAME.CHANNELS.getName());
-
+        copyAssetFileIfExist(context, LOCAL_FILENAME.EVENTS.getValue());
+        copyAssetFileIfExist(context, LOCAL_FILENAME.COUNTRIES.getValue());
+        copyAssetFileIfExist(context, LOCAL_FILENAME.CHANNELS.getValue());
 
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -149,15 +134,18 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             }
         }, 2000);
 
+        refreshLocalData();
+    }
 
+    private void refreshLocalData(){
         ivacyRepository.getAllEvents(new GeneralCallback<EventsBean>() {
             @Override
             public void onSuccess(final EventsBean responseObject) {
 
-                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.EVENTS.getName(), Common.objectToString(responseObject));
+                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.EVENTS.getValue(), Common.objectToString(responseObject));
 
                 try {
-                    MixpanelValidator.build(activity);
+                    MixpanelValidator.build(applicationContext);
                 }catch (Exception e){
 
                 }
@@ -184,7 +172,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             @Override
             public void onSuccess(final CountriesBean responseObject) {
 
-                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getName(), Common.objectToString(responseObject));
+                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.COUNTRIES.getValue(), Common.objectToString(responseObject));
 
             }
 
@@ -209,7 +197,7 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
             @Override
             public void onSuccess(final ChannelsBean responseObject) {
 
-                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getName(), Common.objectToString(responseObject));
+                ivacyRepository.refreshLocalDataSource(LOCAL_FILENAME.CHANNELS.getValue(), Common.objectToString(responseObject));
             }
 
             @Override
@@ -227,8 +215,6 @@ public class SplashActivityPresenter implements SplashActivityContract.Presenter
 
             }
         });
-
-
     }
 
     @Override

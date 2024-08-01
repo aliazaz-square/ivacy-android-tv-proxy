@@ -420,7 +420,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                 7458,
                 "proxy_notification_channel",
                 "Ivacy",
-                "Connected to "+connectedTo,
+                "Connected to " + connectedTo,
                 "Connecting...",
                 "Packets",
                 "Disconnected",
@@ -863,6 +863,7 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     if (isRunning != null && isRunning) {
                         //Log.e("connected", "connected");
                         vpnStatus = MainTVActivity.ConnectionButtonState.CONNECTED;
+                        AppController.totalConnectionCount++;
 
                         onConnected();
                     }
@@ -923,28 +924,28 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                 clientId,
                 ConnectionProfile.getConnectingProfile().getUuid(),
                 activity.progressDailog,
-                new GeneralCallback<CutOffModel>(){
+                new GeneralCallback<CutOffModel>() {
 
                     @Override
                     public void onError(String message) {
-                        Log.e("response-ee", message );
+                        Log.e("response-ee", message);
 
                     }
 
                     @Override
                     public void onError(int code, String message) {
-                        Log.e("response-e", message );
+                        Log.e("response-e", message);
 
                     }
 
                     @Override
                     public void onNetworkError(String message) {
-                        Log.e("response-n", message );
+                        Log.e("response-n", message);
                     }
 
                     @Override
                     public void onSuccess(CutOffModel responseObject) {
-                        Log.e("response-s", responseObject.getPreCutOffDateTime().toString() );
+                        Log.e("response-s", responseObject.getPreCutOffDateTime().toString());
                         Date currentTime = new Date();
                         Date preCutOffTime = convertIntoDate(responseObject.getPreCutOffDateTime());
                         Date postCutOffTime = convertIntoDate(responseObject.getPostCutOffDateTime());
@@ -963,6 +964,13 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                                     responseObject
                             );
                             notifyUpdatedCutOffModel(updatedCutOffModel);
+                        } else {
+                            CutOffResultantModel updatedCutOffModel = getUpdatedCutOffModel(
+                                    false,
+                                    null,
+                                    responseObject
+                            );
+                            Utilities.setObjectToSharedPreferences(activity, updatedCutOffModel);
                         }
                     }
                 }
@@ -971,6 +979,14 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
 
     @Override
     public void getCutOffBannerFromStorage() {
+        boolean appOpen = Utilities.getSavedBoolean(activity, Constants.APP_OPEN);
+        if (!appOpen) return;
+        if (AppController.totalConnectionCount < Utilities.getSavedInt(activity, Constants.CUTOFF_CONNECTION_COUNT))
+            return;
+        AppController.totalConnectionCount = 0;
+        CutOffResultantModel cutOffModel = Utilities.getObjectFromSharedPreferences(activity, CutOffResultantModel.class);
+        if (cutOffModel != null && cutOffModel.isShowBanner())
+            mView.callCutOffBanner(cutOffModel);
 
     }
 
@@ -987,8 +1003,8 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
         );
     }
 
-    private void notifyUpdatedCutOffModel(CutOffResultantModel updatedCutOffModel){
-        Utilities.setObjectToSharedPreferences(activity,updatedCutOffModel);
+    private void notifyUpdatedCutOffModel(CutOffResultantModel updatedCutOffModel) {
+        Utilities.setObjectToSharedPreferences(activity, updatedCutOffModel);
         Utilities.saveInt(activity, Constants.CUTOFF_CONNECTION_COUNT, updatedCutOffModel.getConnectionCount());
         mView.callCutOffBanner(updatedCutOffModel);
     }

@@ -78,5 +78,6 @@ ext {
     rxandroid = '2.1.0'
     rxjava = '2.2.0'
     constraint = '1.1.0'
+    browserVersion = '1.5.0'
 
 }

@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.graphics.Bitmap;
 import android.graphics.Point;
 import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
@@ -35,6 +36,10 @@ import android.widget.Toast;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.MultiFormatWriter;
+import com.google.zxing.WriterException;
+import com.google.zxing.common.BitMatrix;
 import com.ivacy.AppController;
 import com.ivacy.R;
 import com.ivacy.data.retrofitResponses.FeedbackPolicyResponse;
@@ -162,7 +167,7 @@ public class Utilities {
         }
     }
 
-    public static void setObjectToSharedPreferences(Context context, Object value){
+    public static void setObjectToSharedPreferences(Context context, Object value) {
         SharedPreferences sp = context.getApplicationContext().getSharedPreferences(context.getPackageName(),
                 Context.MODE_PRIVATE);
         sp.edit().putString(value.getClass().getSimpleName(), new Gson().toJson(value)).apply();
@@ -218,7 +223,7 @@ public class Utilities {
         }
     }
 
-    public <T> T getObjectFromSharedPreferences(Context context, Class<T> value) {
+    public static <T> T getObjectFromSharedPreferences(Context context, Class<T> value) {
         SharedPreferences sp = context.getApplicationContext().getSharedPreferences(context.getPackageName(),
                 Context.MODE_PRIVATE);
         String data = sp.getString(value.getSimpleName(), "");
@@ -375,8 +380,8 @@ public class Utilities {
     public static long getTwoDateAndTimesDiff(String dateStart, String dateStop) {
 
 
-        Log.e("dateStart",dateStart+"");
-        Log.e("dateStop",dateStop+"");
+        Log.e("dateStart", dateStart + "");
+        Log.e("dateStop", dateStop + "");
 
         //HH converts hour in 24 hours format (0-23), day calculation
         SimpleDateFormat format = new SimpleDateFormat(Constants.DATE_TIME_FORMAT, Locale.US);
@@ -496,7 +501,6 @@ public class Utilities {
         reader.close();
         return sb.toString();
     }
-
 
 
     public static String getStringFromFile(File filePath, String fileName) {
@@ -826,10 +830,10 @@ public class Utilities {
 
 
     public static boolean isVPNConnected(Context context) {
-            if (ProxyManager.INSTANCE.isConnected()) {
-                return true;
-            }
-            return false;
+        if (ProxyManager.INSTANCE.isConnected()) {
+            return true;
+        }
+        return false;
 
     }
 
@@ -851,6 +855,40 @@ public class Utilities {
             return false;
         }
 
+    }
+
+    public static Bitmap TextToImageEncode(Context context, int QRcodeWidth, String Value) throws WriterException {
+        BitMatrix bitMatrix;
+        try {
+            bitMatrix = new MultiFormatWriter().encode(
+                    Value,
+                    BarcodeFormat.DATA_MATRIX.QR_CODE,
+                    QRcodeWidth, QRcodeWidth, null
+            );
+
+        } catch (IllegalArgumentException Illegalargumentexception) {
+
+            return null;
+        }
+        int bitMatrixWidth = bitMatrix.getWidth();
+
+        int bitMatrixHeight = bitMatrix.getHeight();
+
+        int[] pixels = new int[bitMatrixWidth * bitMatrixHeight];
+
+        for (int y = 0; y < bitMatrixHeight; y++) {
+            int offset = y * bitMatrixWidth;
+
+            for (int x = 0; x < bitMatrixWidth; x++) {
+
+                pixels[offset + x] = bitMatrix.get(x, y) ?
+                        context.getResources().getColor(R.color.black) : context.getResources().getColor(R.color.white);
+            }
+        }
+        Bitmap bitmap = Bitmap.createBitmap(bitMatrixWidth, bitMatrixHeight, Bitmap.Config.ARGB_4444);
+
+        bitmap.setPixels(pixels, 0, 500, 0, 0, bitMatrixWidth, bitMatrixHeight);
+        return bitmap;
     }
 
 

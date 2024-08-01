@@ -97,7 +97,7 @@ public class IvacyNetworkModule {
         return new HttpLoggingInterceptor.Logger() {
             @Override
             public void log(String message) {
-                //Timber.d(message);
+                Timber.d(message);
             }
         };
     }
