@@ -470,6 +470,7 @@ public class MainTVActivity extends BaseActionBarActivity implements MainActivit
 
     @Override
     public void callCutOffBanner(CutOffResultantModel cutOffModel) {
+        AppController.totalConnectionCount = 0;
         if (cutOffModel.getType() == com.datalayermodule.common.Constants.CUTOFF_ANNOUNCEMENT_TYPE.POST_CUTOFF &&
                 (
                         ProxyManager.INSTANCE.isConnected() ||

@@ -268,8 +268,10 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="pre_announcement_title">Ivacy is now powered by PureVPN!</string>
     <string name="pre_announcement_body">Get enhanced security and a wider range of features with your current Ivacy subscription.</string>
     <string name="pre_announcement_btn_txt">EXPLORE</string>
-    <string name="post_announcement_body"><![CDATA[The Ivacy app expires in 45 days. Upgrade to PureVPN for continued service & better security.]]></string>
+    <string name="post_announcement_body"><![CDATA[The Ivacy app expires in 45 days. Migrate to PureVPN for continued service & better security.]]></string>
     <string name="post_announcement_title">Important Update Required!</string>
     <string name="post_announcement_btn_txt">Get PureVPN Now</string>
+    <string name="exit_app">Do you want to exit Ivacy-VPN?</string>
+    <string name="yes">Yes</string>
 
 </resources>

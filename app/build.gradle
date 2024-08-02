@@ -116,7 +116,7 @@ android {
             applicationId "com.ivacy.androidtv.vpn.proxy"
             minSdkVersion 22
             targetSdkVersion 33
-            versionCode 14
+            versionCode 16
             versionName "2.1.0"
             testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
             multiDexEnabled true

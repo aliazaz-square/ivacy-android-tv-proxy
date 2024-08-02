@@ -929,18 +929,19 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
                     @Override
                     public void onError(String message) {
                         Log.e("response-ee", message);
-
+                        fetchCutOffModel();
                     }
 
                     @Override
                     public void onError(int code, String message) {
                         Log.e("response-e", message);
-
+                        fetchCutOffModel();
                     }
 
                     @Override
                     public void onNetworkError(String message) {
                         Log.e("response-n", message);
+                        fetchCutOffModel();
                     }
 
                     @Override
@@ -981,13 +982,15 @@ public class MainTVPresenter implements MainTVContract.Presenter, ConnectivityLi
     public void getCutOffBannerFromStorage() {
         boolean appOpen = Utilities.getSavedBoolean(activity, Constants.APP_OPEN);
         if (!appOpen) return;
-        if (AppController.totalConnectionCount < Utilities.getSavedInt(activity, Constants.CUTOFF_CONNECTION_COUNT))
+        if (AppController.totalConnectionCount <= Utilities.getSavedInt(activity, Constants.CUTOFF_CONNECTION_COUNT))
             return;
-        AppController.totalConnectionCount = 0;
+        fetchCutOffModel();
+    }
+
+    private void fetchCutOffModel(){
         CutOffResultantModel cutOffModel = Utilities.getObjectFromSharedPreferences(activity, CutOffResultantModel.class);
         if (cutOffModel != null && cutOffModel.isShowBanner())
             mView.callCutOffBanner(cutOffModel);
-
     }
 
     private CutOffResultantModel getUpdatedCutOffModel(

@@ -1,7 +1,9 @@
 package com.ivacy.common
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.Context
+import android.content.Intent
 import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +13,7 @@ import com.datalayermodule.common.Constants
 import com.ivacy.R
 import com.ivacy.databinding.DialogCutoffAnnouncementBinding
 import com.ivacy.databinding.DialogCutoffAnnouncementQrScanBinding
+import com.ivacy.databinding.DialogExitBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -121,7 +124,7 @@ enum class GenericDialog {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 val bitmap = Utilities.TextToImageEncode(context, 500, qrUrl)
-                withContext(Dispatchers.Main){
+                withContext(Dispatchers.Main) {
                     bi.pbQrCode.visibility = View.GONE
                     bi.ivQrCode.visibility = View.VISIBLE
                     bi.ivQrCode.setImageBitmap(bitmap)
@@ -133,11 +136,39 @@ enum class GenericDialog {
             }
         }
 
-        bi.btnNegative.visibility =
-            if (cutoffAnnouncementType == Constants.CUTOFF_ANNOUNCEMENT_TYPE.PRE_CUTOFF) View.VISIBLE else View.INVISIBLE
-
         bi.btnNegative.setOnClickListener {
+            if (cutoffAnnouncementType == Constants.CUTOFF_ANNOUNCEMENT_TYPE.PRE_CUTOFF)
+                dismissDialog()
+            else showExitDialog(context, cutoffAnnouncementType, qrUrl)
+        }
+
+        mDialog?.setCancelable(false)
+        showDialog()
+    }
+
+    private fun showExitDialog(
+        context: Context,
+        cutoffAnnouncementType: Constants.CUTOFF_ANNOUNCEMENT_TYPE,
+        qrUrl: String
+    ) {
+        if (null != mDialog && mDialog!!.isShowing)
             dismissDialog()
+
+        mDialog = Dialog(context, R.style.MaterialAlertDialog_Theme_MyApp)
+        val bi: DialogExitBinding = DataBindingUtil.inflate(
+            LayoutInflater.from(context),
+            R.layout.dialog_exit,
+            null,
+            false
+        )
+        mDialog?.setContentView(bi.root)
+
+        bi.btnPositive.setOnClickListener {
+            (context as Activity).finish()
+            dismissDialog()
+        }
+        bi.btnNegative.setOnClickListener {
+            showCutOffAnnouncementAlertDialog(context, cutoffAnnouncementType, qrUrl)
         }
 
         mDialog?.setCancelable(false)
